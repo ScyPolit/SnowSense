@@ -1,0 +1,55 @@
+{
+    "kind": "Live direct-provider integration; synthetic speech fixture, not a physical microphone test",
+    "platform": "WindowsPlayer",
+    "transport": "direct_cloud",
+    "transcript": "怎么刹车？",
+    "completed": true,
+    "passed": true,
+    "checks": [
+        {
+            "name": "direct_transport_and_private_configuration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "speech_fixture_available",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "native_asr_recognises_fixture",
+            "passed": true,
+            "detail": "怎么刹车？"
+        },
+        {
+            "name": "direct_model_response",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tts_download_decode_and_play",
+            "passed": true,
+            "detail": "audioSeconds=7.20"
+        },
+        {
+            "name": "speech_interrupt_stops_audio",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "direct_command_opens_real_equipment_ui",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "direct_competition_waits_for_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "manual_navigation_cancels_old_direct_action",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

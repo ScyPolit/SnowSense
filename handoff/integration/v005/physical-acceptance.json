@@ -1,0 +1,7 @@
+{
+  "version": "0.5.0",
+  "target": "No PC runtime or USB forwarding; online AI via headset Wi-Fi",
+  "status": "native automatic probe and unplugged user acceptance pending",
+  "windows_direct": "9 real-provider integration checks passed",
+  "limits": "Synthetic speech fixture tests are separate from physical microphone and unplugged operation."
+}

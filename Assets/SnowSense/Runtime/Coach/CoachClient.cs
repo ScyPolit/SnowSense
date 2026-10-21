@@ -16,7 +16,7 @@ namespace SnowSense.Coach
         void Ask(string utterance, string contextJson);
         void Cancel();
     }
-    public sealed class CoachClient : MonoBehaviour, ICoachClient
+    public sealed partial class CoachClient : MonoBehaviour, ICoachClient
     {
         [SerializeField] private string bridgeUrl = "http://127.0.0.1:8787/coach";
         private Coroutine request;
@@ -29,6 +29,7 @@ namespace SnowSense.Coach
         public int WakeRequests { get; private set; }
         public string ActiveMicrophone => microphone ?? "";
         public long LastResponseCode { get; private set; }
+        public string LastTranscript {get;private set;}="";
         public event Action<CoachState, string> StateChanged;
         public event Action<string> MicrophoneStatusChanged;
         public Func<AppUiAction, string> ExecuteAppAction;
@@ -41,6 +42,7 @@ namespace SnowSense.Coach
         private void Awake()
         {
             sessionId = Guid.NewGuid().ToString("N");
+            InitializeDirectAi();
             speaker = gameObject.AddComponent<AudioSource>(); speaker.spatialBlend = 0; speaker.playOnAwake = false;
             try
             {
@@ -55,6 +57,7 @@ namespace SnowSense.Coach
         }
         private IEnumerator Start()
         {
+            if(directSelected) {SetState(ConfigurationReady?CoachState.Idle:CoachState.Offline,ConfigurationReady?"":directMessage);yield break;}
             using var web = UnityWebRequest.Get(BaseUrl + "/health"); web.timeout = 5;
             yield return web.SendWebRequest();
             SetState(web.result == UnityWebRequest.Result.Success ? CoachState.Idle : CoachState.Offline, web.result == UnityWebRequest.Result.Success ? "" : "教练服务离线，本地滑行仍可使用");
@@ -66,7 +69,7 @@ namespace SnowSense.Coach
         public void BeginListening(string contextJson) { WakeRequests++; Cancel(); if (isActiveAndEnabled) request = StartCoroutine(RecordAndAsk(contextJson, false)); }
         public void TestMicrophone() { Cancel(); if (isActiveAndEnabled) request = StartCoroutine(RecordAndAsk("{}", true)); }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        internal void UseAcceptanceEndpoint(string url) { Cancel(); StopAllCoroutines(); bridgeUrl = url; }
+        internal void UseAcceptanceEndpoint(string url) { Cancel(); StopAllCoroutines(); directSelected=false; bridgeUrl = url; }
 #endif
         public void Cancel()
         {
@@ -92,7 +95,7 @@ namespace SnowSense.Coach
             }
 #endif
             var names = Microphone.devices;
-            if (names.Length == 0) { MicrophoneStatusChanged?.Invoke("unavailable"); SetState(CoachState.Offline, "未检测到麦克风，请检查串流音频或设备权限"); request = null; yield break; }
+            if (names.Length == 0) { MicrophoneStatusChanged?.Invoke("unavailable"); SetState(CoachState.Offline, "未检测到麦克风，请检查设备麦克风和录音权限"); request = null; yield break; }
             microphone = names[0];
             foreach (var name in names) if (name.IndexOf("pico", StringComparison.OrdinalIgnoreCase) >= 0 || name.IndexOf("streaming", StringComparison.OrdinalIgnoreCase) >= 0) { microphone = name; break; }
             recording = Microphone.Start(microphone, false, 12, 16000);
@@ -123,17 +126,26 @@ namespace SnowSense.Coach
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             if (testOnly) File.WriteAllBytes(Path.Combine(Application.persistentDataPath,"last-mic-test.wav"),wav);
 #endif
-            SetState(CoachState.Transcribing, "正在识别你的问题…");
-            activeWeb = JsonPost("/asr", new AudioBody { audio_base64 = Convert.ToBase64String(wav), context = contextJson ?? "{}", session_id = sessionId });
-            yield return activeWeb.SendWebRequest();
-            if (!TryResponse(activeWeb, out var result)) { activeWeb.Dispose(); activeWeb = null; request = null; yield break; }
-            activeWeb.Dispose(); activeWeb = null;
-            if (string.IsNullOrWhiteSpace(result.text)) { SetState(CoachState.Error, "语音识别结果为空"); request = null; yield break; }
-            if (testOnly) { SetState(CoachState.Idle, "麦克风识别：" + result.text); request = null; yield break; }
-            yield return TextAndSpeech(result.text, contextJson);
+            yield return TranscribeAndAsk(wav,contextJson,testOnly);
+        }
+        private IEnumerator TranscribeAndAsk(byte[] wav,string context,bool testOnly)
+        {
+            SetState(CoachState.Transcribing,"正在识别你的问题…");string transcript=null;
+            if(directSelected) yield return DirectTranscribe(wav,s=>transcript=s);
+            else {
+                activeWeb=JsonPost("/asr",new AudioBody{audio_base64=Convert.ToBase64String(wav),context=context??"{}",session_id=sessionId});
+                yield return activeWeb.SendWebRequest();LastAsrCode=activeWeb.responseCode;
+                if(!TryResponse(activeWeb,out var response)) {activeWeb.Dispose();activeWeb=null;request=null;yield break;}
+                transcript=response.text;activeWeb.Dispose();activeWeb=null;
+            }
+            if(string.IsNullOrWhiteSpace(transcript)) {if(State!=CoachState.Error&&State!=CoachState.Offline)SetState(CoachState.Error,"语音识别结果为空");request=null;yield break;}
+            LastTranscript=transcript;
+            if(testOnly) {SetState(CoachState.Idle,"麦克风识别："+transcript);request=null;yield break;}
+            yield return TextAndSpeech(transcript,context);
         }
         private IEnumerator TextAndSpeech(string utterance, string context)
         {
+            if(directSelected) {yield return DirectTextAndSpeech(utterance,context);yield break;}
             SetState(CoachState.Thinking, "教练思考中…");
             activeWeb = JsonPost("/coach", new RequestBody { text = utterance, context = context ?? "{}", app_actions = true, session_id = sessionId });
             yield return activeWeb.SendWebRequest();

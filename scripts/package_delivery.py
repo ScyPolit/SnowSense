@@ -8,8 +8,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument('--version',default='0.4.0')
-parser.add_argument('--evidence',default='handoff/integration/v004')
+parser.add_argument('--version',default='0.5.0')
+parser.add_argument('--evidence',default='handoff/integration/v005')
 args=parser.parse_args()
 if not re.fullmatch(r'\d+\.\d+\.\d+',args.version):
     raise ValueError('Version must be numeric major.minor.patch')
@@ -17,6 +17,7 @@ VERSION=args.version
 DEST = ROOT / "handoff" / "release"
 DEST.mkdir(parents=True, exist_ok=True)
 blocked = {"Library", "Temp", "Logs", "obj", "Builds", ".venv", ".secrets", "__pycache__", ".pytest_cache", ".git"}
+private_files = {".env", "mobile-ai-config.json", "mobile-ai-import.json", "ai-credentials.bin", "ai-credentials.pending"}
 secrets = []
 local_secret = ROOT / ".secrets/provider-credentials.json"
 if local_secret.exists():
@@ -30,7 +31,7 @@ if gateway_config.exists():
 
 def include(path):
     parts = path.relative_to(ROOT).parts
-    return not any(part in blocked for part in parts) and path.name != ".env" and not path.name.endswith((".log", ".pyc"))
+    return not any(part in blocked for part in parts) and path.name not in private_files and not path.name.endswith((".log", ".pyc"))
 
 def add_checked(archive, path, name):
     data = path.read_bytes()
@@ -60,7 +61,7 @@ if (windows / "SnowSense.exe").exists():
         for path in sorted(windows.rglob("*")):
             if (path.is_file()
                     and not any("DoNotShip" in p or p in blocked for p in path.relative_to(windows).parts)
-                    and path.name != ".env"
+                    and path.name not in private_files
                     and not path.name.endswith((".log", ".pyc"))):
                 add_checked(archive, path, "Windows/" + path.relative_to(windows).as_posix())
         add_checked(archive, ROOT / "DELIVERY.md", "DELIVERY.md")

@@ -39,6 +39,10 @@ __pycache__/
 .env
 .env.*
 !.env.example
+**/mobile-ai-config.json
+**/mobile-ai-import.json
+**/ai-credentials.bin
+**/ai-credentials.pending
 /tools/*
 !/tools/*.cmd
 !/tools/openclaw/

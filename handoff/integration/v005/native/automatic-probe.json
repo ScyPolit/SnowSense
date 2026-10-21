@@ -1,0 +1,9 @@
+{
+  "kind": "Live direct-provider integration; synthetic speech fixture, not a physical microphone test",
+  "platform": "Android",
+  "transport": "",
+  "transcript": "",
+  "completed": false,
+  "passed": false,
+  "checks": []
+}

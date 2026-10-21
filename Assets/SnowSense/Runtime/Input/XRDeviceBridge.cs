@@ -28,6 +28,10 @@ namespace SnowSense.Input
             public bool headValid, headTrackedFeature, headPositionAvailable, headRotationAvailable, inputSystemTracked;
             public int trackingFlags, inputTrackingFlags;
             public string coachState, activeMicrophone;
+            public string coachTransport;
+            public bool coachConfigurationReady;
+            public long coachAsrCode,coachModelCode,coachTtsCode,coachAudioCode;
+            public float coachSpeechSeconds;
             public int coachWakeRequests;
             public float microphoneRms;
             public long coachResponseCode;
@@ -204,6 +208,7 @@ namespace SnowSense.Input
                     headLocalPosition = headCamera ? headCamera.transform.localPosition : Vector3.zero, headLocalRotation = headCamera ? headCamera.transform.localRotation : Quaternion.identity, skierPosition = transform.position,
                     coachState = coach ? coach.State.ToString() : "", activeMicrophone = coach ? coach.ActiveMicrophone : "", coachWakeRequests = coach ? coach.WakeRequests : 0, microphoneRms = coach ? coach.MicrophoneRms : 0, coachResponseCode = coach ? coach.LastResponseCode : 0 };
                 headDevice.TryGetFeatureUsages(headFeatures); report.headFeatures = string.Join(",", headFeatures.ConvertAll(f => f.name));
+                if(coach) {report.coachTransport=coach.Transport;report.coachConfigurationReady=coach.ConfigurationReady;report.coachAsrCode=coach.LastAsrCode;report.coachModelCode=coach.LastModelCode;report.coachTtsCode=coach.LastTtsCode;report.coachAudioCode=coach.LastAudioCode;report.coachSpeechSeconds=coach.LastSpeechSeconds;}
                 report.userPresenceAvailable=headDevice.TryGetFeatureValue(CommonUsages.userPresence,out report.userPresent);
                 report.frameSamples=frameCount;
                 if(frameCount>0) {var sorted=new float[frameCount];Array.Copy(frameTimes,sorted,frameCount);Array.Sort(sorted);float sum=0;foreach(var ms in sorted)sum+=ms;report.meanFrameMs=sum/frameCount;report.p95FrameMs=sorted[Mathf.Clamp(Mathf.CeilToInt(frameCount*.95f)-1,0,frameCount-1)];}

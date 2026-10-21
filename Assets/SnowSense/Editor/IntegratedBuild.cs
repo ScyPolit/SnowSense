@@ -45,8 +45,9 @@ namespace SnowSense.Editor
             }
             if (!AssetDatabase.LoadAssetAtPath<EquipmentCatalog>("Assets/SnowSense/Settings/EquipmentCatalog.asset")) ResortArtBuilder.Build();
             ConfigureRendering(); ConfigureXR();
-            PlayerSettings.companyName = "SnowSense"; PlayerSettings.productName = "雪境智感"; PlayerSettings.bundleVersion = "0.4.0";
-            PlayerSettings.Android.bundleVersionCode = 400;
+            PlayerSettings.companyName = "SnowSense"; PlayerSettings.productName = "雪境智感"; PlayerSettings.bundleVersion = "0.5.0";
+            PlayerSettings.Android.bundleVersionCode = 500;
+            PlayerSettings.Android.forceInternetPermission = true;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.snowsense.ski");
             PlayerSettings.runInBackground = true; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080;
             PlayerSettings.colorSpace = ColorSpace.Linear;
