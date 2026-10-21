@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-10-21T07:06:12.832963+00:00",
+  "version": "v003",
+  "runtime_qa": "passed",
+  "required_screenshots": 43,
+  "unitypackage_assets": 87,
+  "production_asset_identity": "verified",
+  "independent_import_validation": "passed; Unity AssetDatabase.ImportPackage in a separate project",
+  "scope": "eight base pages, three HUD modes, all coach/microphone/button states, geometry and LOD gallery",
+  "physical_acceptance": "separate user confirmation from integrated APK/PCVR; no new XR or runtime presentation change",
+  "limits": "No CPU/GPU frame-time or sustained-refresh certification; device-test page/toast are integrated scene extensions"
+}

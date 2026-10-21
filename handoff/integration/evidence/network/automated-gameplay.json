@@ -1,0 +1,15 @@
+{
+    "kind": "automated desktop gameplay, not physical XR acceptance",
+    "checks": [
+        {
+            "name": "unreachable_coach_explicit_failure",
+            "passed": true,
+            "detail": "state=Error, HTTP=502"
+        },
+        {
+            "name": "integrated_scene_references",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

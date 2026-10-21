@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "synthetic, physical headset acceptance recorded separately",
+    "question": "这个应用怎么刹车？",
+    "http": 200,
+    "seconds": 10.05,
+    "state": "online",
+    "transcript": "这个应用怎么刹车？",
+    "reply": "双手同时扣住两个扳机就能刹车，速度会从当前 12 km/h 稳步降下来。握得越久刹车越强，松开就恢复滑行。教程模式下先原地练几次扣扳机的节奏即可。",
+    "model": "openclaw/ski-coach",
+    "timings": {
+      "asr_seconds": 0.4220000000204891,
+      "model_seconds": 5.452999999979511,
+      "tts_seconds": 4.172000000020489
+    }
+  },
+  {
+    "kind": "synthetic, physical headset acceptance recorded separately",
+    "question": "怎么用左摇杆转向？",
+    "http": 200,
+    "seconds": 8.56,
+    "state": "online",
+    "transcript": "怎么用左摇杆转向？",
+    "reply": "轻推左摇杆就能转向：往左推身体朝左弯，往右推朝右弯。你现在 tutorial 模式、时速 12 公里，幅度给小一点，慢慢压过旗门。回正时把摇杆松回中间。",
+    "model": "openclaw/ski-coach",
+    "timings": {
+      "asr_seconds": 0.5,
+      "model_seconds": 4.984000000054948,
+      "tts_seconds": 3.077999999979511
+    }
+  },
+  {
+    "kind": "synthetic, physical headset acceptance recorded separately",
+    "question": "怎样触雪撑杖？",
+    "http": 200,
+    "seconds": 12.25,
+    "state": "online",
+    "transcript": "怎样触雪撑杖？",
+    "reply": "教程模式下保持12公里慢速：松开扳机让雪板滑行，双手握紧手柄，杖尖触雪后向斜后方短促撑杖，不要抬脚或大幅挥臂。已通过3门，继续用左摇杆平顺转向下一个旗门。",
+    "model": "openclaw/ski-coach",
+    "timings": {
+      "asr_seconds": 0.5320000000065193,
+      "model_seconds": 7.76500000001397,
+      "tts_seconds": 3.952999999979511
+    }
+  }
+]

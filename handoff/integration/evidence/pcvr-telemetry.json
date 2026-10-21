@@ -1,0 +1,110 @@
+{
+  "utc": "2026-10-21T05:59:18.8100997Z",
+  "platform": "WindowsPlayer",
+  "xrDevice": "OpenXR Display",
+  "screen": "main_menu",
+  "microphone": "麦克风 (PicoStreamingMicrophone), 麦克风 (ToDesk Virtual Audio), 麦克风阵列 (Realtek(R) Audio), 麦克风阵列 (Pico Streaming Speaker)",
+  "headDevice": "Head Tracking - OpenXR",
+  "headFeatures": "UserPresence,IsTracked,TrackingState,DevicePosition,DeviceRotation,DeviceVelocity,DeviceAngularVelocity,CenterEyePosition,CenterEyeRotation,CenterEyeVelocity,CenterEyeAngularVelocity,LeftEyePosition,LeftEyeRotation,LeftEyeVelocity,LeftEyeAngularVelocity,RightEyePosition,RightEyeRotation,RightEyeVelocity,RightEyeAngularVelocity",
+  "leftHapticRoute": "未发送",
+  "rightHapticRoute": "未发送",
+  "xrActive": true,
+  "hmdTracked": true,
+  "leftHapticAccepted": false,
+  "rightHapticAccepted": false,
+  "headValid": true,
+  "headTrackedFeature": true,
+  "headPositionAvailable": true,
+  "headRotationAvailable": true,
+  "inputSystemTracked": true,
+  "trackingFlags": 15,
+  "inputTrackingFlags": 15,
+  "coachState": "Idle",
+  "activeMicrophone": "",
+  "coachWakeRequests": 0,
+  "microphoneRms": 0.0,
+  "coachResponseCode": 0,
+  "headLocalPosition": {
+    "x": 0.06100701540708542,
+    "y": 1.5054084062576294,
+    "z": -0.14053863286972046
+  },
+  "skierPosition": {
+    "x": 0.0,
+    "y": 0.11999999731779099,
+    "z": 0.0
+  },
+  "headLocalRotation": {
+    "x": -0.8754859566688538,
+    "y": 0.022625192999839783,
+    "z": -0.4714914858341217,
+    "w": -0.10348103195428848
+  },
+  "fps": 27.9003849029541,
+  "leftHapticRequests": 0,
+  "rightHapticRequests": 0,
+  "left": {
+    "name": "Oculus Touch Controller OpenXR",
+    "valid": true,
+    "tracked": false,
+    "primary": false,
+    "secondary": false,
+    "gripButton": false,
+    "trigger": 0.0,
+    "grip": 0.0,
+    "battery": 0.0,
+    "stick": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+    },
+    "primaryPresses": 1,
+    "secondaryPresses": 1,
+    "triggerPresses": 2,
+    "gripPresses": 0,
+    "movementSamples": 285,
+    "hapticSupported": true
+  },
+  "right": {
+    "name": "Oculus Touch Controller OpenXR",
+    "valid": true,
+    "tracked": false,
+    "primary": false,
+    "secondary": false,
+    "gripButton": false,
+    "trigger": 0.0,
+    "grip": 0.0,
+    "battery": 0.0,
+    "stick": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "position": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "rotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+    },
+    "primaryPresses": 0,
+    "secondaryPresses": 0,
+    "triggerPresses": 1,
+    "gripPresses": 2,
+    "movementSamples": 195,
+    "hapticSupported": true
+  }
+}

@@ -1,0 +1,17 @@
+雪境智感 0.3.0 — 最终集成验收
+
+已完成源工程、Windows PCVR、PICO 4 APK、语音桥接、启动与部署脚本。
+LLM 地址：http://ddns.trdyun.xyz:10003/v1。
+用户已分别确认原生 APK、PCVR 的画面/手柄/左右振动/语音/滑行与结算正常，并再次确认最终 APK 正常。
+最终 Android：GLES3 MultiPass，ARM64 IL2CPP，URP 兼容模式，MSAA1，renderScale1，关闭 optimizedFramePacing。
+交付为实测 Development 演示构建。APK 语音依赖本机 OpenClaw/桥接、联网及 USB 8787 转发。
+
+服务测试：11 通过；正常玩法：35 通过；离线玩法：36 通过；单独网络错误检查：2 通过。
+短时菜单渲染观察：40 秒，31 个新样本，相关错误行 0；不代表持续 90 Hz 或滑行帧时间认证。
+合成语音回归：3/3 成功，约 8.6–12.3 秒；未达到 2–5 秒目标。
+无脚部/全身追踪、压力传感器、运动平台及风机，未伪造这些外设数据。
+
+运行说明：DELIVERY.md。
+发布文件：handoff/release。
+证据：handoff/integration/evidence；归档包包含筛选后的最终报告与截图。
+密钥、虚拟环境、Unity 缓存及运行日志不进入发布包。

@@ -1,0 +1,6 @@
+{
+  "name": "SnowSense.Runtime",
+  "rootNamespace": "SnowSense",
+  "references": ["Unity.InputSystem", "SnowSense.Presentation", "Unity.TextMeshPro", "Unity.ugui", "Unity.XR.CoreUtils", "Unity.XR.OpenXR", "Unity.XR.Management"],
+  "autoReferenced": true
+}

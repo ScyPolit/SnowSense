@@ -1,0 +1,10 @@
+Standalone Unity runtime capture. isPreview=true.
+PASS: World-space GraphicRaycaster -> Button -> CommandRequested exactly once
+PASS: All 9 contract coach states + unknown fallback
+PASS: All 6 microphone states; no-result/no-history view
+PASS: Slider sends a single settings patch; ApplyState emits no command
+PASS: All 5 button states captured; disabled button emits no command
+PASS: Unknown field and absent/null optional state do not crash
+PASS: No visible text overflow or missing glyphs in tested states
+Command event count: 2
+Headset readability and stereo: NOT TESTED

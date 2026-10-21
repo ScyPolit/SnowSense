@@ -1,0 +1,230 @@
+{
+  "kind": "short native render observation with ADB wake events; not physical wear or CPU/GPU certification",
+  "started_utc": "2026-10-21T06:29:18.827962+00:00",
+  "seconds": 40,
+  "samples": [
+    {
+      "utc": "2026-10-21T06:29:21.0022830Z",
+      "fps": 89.21978759765625,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Offline"
+    },
+    {
+      "utc": "2026-10-21T06:29:21.9464120Z",
+      "fps": 91.41944885253906,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:22.9478650Z",
+      "fps": 88.83455657958984,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:24.9552890Z",
+      "fps": 88.8379135131836,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:25.9586410Z",
+      "fps": 89.61410522460938,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:26.9629020Z",
+      "fps": 85.96601104736328,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:27.9640530Z",
+      "fps": 90.17558288574219,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:28.9668800Z",
+      "fps": 93.91558074951172,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:29.9711590Z",
+      "fps": 88.4271469116211,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:31.9765350Z",
+      "fps": 91.74263763427734,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:32.9790470Z",
+      "fps": 90.64771270751953,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:33.9819530Z",
+      "fps": 91.17108917236328,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:36.8369520Z",
+      "fps": 0.4948940873146057,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:38.7691710Z",
+      "fps": 90.79772186279297,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:39.7724520Z",
+      "fps": 90.20819854736328,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:40.7751660Z",
+      "fps": 89.57350158691406,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:41.7788850Z",
+      "fps": 88.91935729980469,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:42.7817580Z",
+      "fps": 91.3506851196289,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:43.7843580Z",
+      "fps": 90.57586669921875,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:44.7868500Z",
+      "fps": 90.59295654296875,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:45.7879540Z",
+      "fps": 90.7239990234375,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:48.1253900Z",
+      "fps": 0.7331278920173645,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:50.1234690Z",
+      "fps": 92.52660369873047,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:51.1268810Z",
+      "fps": 91.2985610961914,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:52.1306910Z",
+      "fps": 88.97827911376953,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:53.1341610Z",
+      "fps": 88.50989532470703,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:54.1345700Z",
+      "fps": 90.41714477539062,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:55.1371250Z",
+      "fps": 88.30265808105469,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:56.1410480Z",
+      "fps": 87.89801025390625,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:58.1565060Z",
+      "fps": 86.11294555664062,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    },
+    {
+      "utc": "2026-10-21T06:29:59.5375740Z",
+      "fps": 0.7816832065582275,
+      "screen": "main_menu",
+      "hmdTracked": true,
+      "coachState": "Idle"
+    }
+  ],
+  "pid": "13059",
+  "error_lines": 0,
+  "fps_min": 0.4948940873146057,
+  "fps_median": 89.61410522460938,
+  "fps_max": 93.91558074951172,
+  "configuration": "OpenGLES3 MultiPass, Linear, URP compatibility, MSAA1, renderScale1, optimizedFramePacing=false"
+}

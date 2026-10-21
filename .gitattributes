@@ -1,0 +1,21 @@
+* text=auto
+*.cs text eol=lf
+*.asmdef text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text=auto
+*.ps1 text eol=lf
+*.py text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wav binary
+*.otf binary
+*.ttf binary
+*.dll binary
+*.so binary
+*.aar binary
+*.jar binary
+*.zip binary
+*.apk binary
+*.unitypackage binary

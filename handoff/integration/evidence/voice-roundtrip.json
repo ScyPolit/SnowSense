@@ -1,0 +1,12 @@
+{
+  "state": "online",
+  "transcript": "雪镜质感语音测试。",
+  "reply": "语音测试未成功：TTS 尚未配置（openai/xai 均未设置），无法生成音频。\n\n当前状态：教学模式，时速 8 km/h。建议保持放松姿势，目光锁定下一弯，左手摇杆转向，双手扳机刹车。如需语音，可运行 `openclaw configure --section tts` 配置。",
+  "model": "openclaw/ski-coach",
+  "timings": {
+    "asr_seconds": 0.48400000005494803,
+    "model_seconds": 12.015999999945052,
+    "tts_seconds": 5.202999999979511
+  },
+  "audio_bytes": 1244204
+}

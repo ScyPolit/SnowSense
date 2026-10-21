@@ -1,0 +1,29 @@
+雪境智感 — 开发状态
+更新时间：2026-10-21 12:06 +08:00
+
+已完成：
+- 核验目标机：Lenovo 83F4 / Intel Core Ultra 9 275HX / RTX 5060 Laptop / 32 GB / Windows 11。
+- 核验 SteamVR、PICO Connect 10.6.6；PICO 4 的 ADB、串流、扬声器和麦克风接口已检测。
+- OpenClaw 2026.10.5 与专用 Node 24.22.0 已安装在 D:\scyDevelop\tools\OpenClaw。
+- OpenClaw 本地 Gateway 已在 127.0.0.1:18789 启动并通过 health，HTTP Chat Completions 已启用，ski-coach 智能体已创建；模型提供商凭据仍未配置。
+- 语音桥接 FastAPI 已实现，5 项自动测试通过；本地 /health 可用，真实教练请求因缺少模型凭据明确返回错误。
+- Unity 主工程源代码骨架、程序化雪道、三模式状态、滑行/旗门/计分/排名、振动策略、教练客户端和编辑器构建脚本已创建。
+- Unity 6 LTS 6000.0.30f1、Windows Standalone/IL2CPP 与 Android Player 模块已安装；URP 17.0.3、Input System 1.11.2、XRI 3.0.7、XR Management 4.5.0、OpenXR 1.14.3 已解析并生成 packages-lock.json。
+- Unity 批处理脚本编译通过，程序化场景已生成；Windows 包 Builds/Windows/SnowSense.exe 构建成功并完成 10 秒启动冒烟测试。
+- Visual Studio 2022 Build Tools C++ 工作负载已安装在 D:\scyDevelop\tools\VisualStudio\2022\BuildTools。
+- Unity Hub 3.19.5 已安装在 D:\scyDevelop\tools\UnityHub-3.19.5。
+- 已冻结集成契约，并输出 alpine_01 雪道布局。
+
+进行中：
+- Android SDK、NDK、OpenJDK 和平台工具已补齐，adb 已识别 PICO 4；尚未生成并安装 APK。
+- 配置最终 XRI Rig、OpenXR 交互配置及 PICO 真机操作。
+
+尚未验证：
+- 头显内双目画面、双手柄姿态/按键、左右定向振动（需要用户佩戴并操作真机）。
+- OpenClaw 真实模型文字往返（需要用户在本机配置模型提供商凭据）。
+- 中文 ASR/TTS（需要相应服务凭据或后续本地方案）。
+
+设计方可立即使用：
+- handoff/shared/integration-contract.json
+- handoff/shared/track-layout.json
+- 仅向 Assets/Presentation 交付，保留全部 .meta/GUID，不改 Packages、ProjectSettings、XR Rig、碰撞雪面或旗门坐标。

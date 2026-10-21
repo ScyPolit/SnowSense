@@ -1,0 +1,4 @@
+Standalone Unity runtime capture. isPreview=true.
+Active screen: skiing
+Command event count: 1
+Headset readability and stereo: NOT TESTED

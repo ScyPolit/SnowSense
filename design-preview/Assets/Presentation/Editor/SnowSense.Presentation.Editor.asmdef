@@ -1,0 +1,24 @@
+{
+  "name": "SnowSense.Presentation.Editor",
+  "rootNamespace": "SnowSense.Presentation.Editor",
+  "references": [
+    "SnowSense.Presentation",
+    "SnowSense.Presentation.Preview",
+    "Unity.ugui",
+    "Unity.TextMeshPro",
+    "Unity.XR.Interaction.Toolkit",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

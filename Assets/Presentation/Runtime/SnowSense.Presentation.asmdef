@@ -1,0 +1,6 @@
+{
+  "name": "SnowSense.Presentation",
+  "rootNamespace": "SnowSense.Presentation",
+  "references": ["Unity.TextMeshPro", "Unity.ugui", "Unity.XR.Interaction.Toolkit"],
+  "autoReferenced": true
+}

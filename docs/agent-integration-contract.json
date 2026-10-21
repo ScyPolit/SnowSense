@@ -1,0 +1,110 @@
+{
+  "contract_version": "0.1.0-proposed",
+  "purpose": "两个智能体并行开发的初始交接契约，由开发负责人结合实际环境核验后冻结",
+  "project": "雪境智感",
+  "deadline": "2026-10-21T22:00:00+08:00",
+  "starting_point": "from_scratch_confirmed_by_user",
+  "ownership": {
+    "canonical_unity_project_and_editor": "development_agent",
+    "project_settings_packages_xr_and_gameplay": "development_agent",
+    "private_design_preview_project": "design_agent",
+    "design_delivery_namespace": "Assets/Presentation/",
+    "design_integration": "development_agent_imports_versioned_package",
+    "shared_contract_and_track_layout": "development_agent",
+    "status_development": "handoff/status-development.txt",
+    "status_design": "handoff/status-design.txt"
+  },
+  "environment_to_be_filled_by_development_agent": {
+    "canonical_project_absolute_path": null,
+    "unity_editor_version": null,
+    "urp_package_version": null,
+    "xri_package_version": null,
+    "openxr_package_version": null,
+    "font_and_asset_import_requirements": null,
+    "note": "本初稿不证明目标机已安装软件或已连接任何 MCP、头显、语音服务。"
+  },
+  "ui_boundary": {
+    "component_type": "SnowSense.Presentation.PresentationRoot",
+    "prefab_relative_path": "Assets/Presentation/Prefabs/PresentationRoot.prefab",
+    "event_signature": "public event System.Action<string, string> CommandRequested",
+    "event_arguments": ["commandName", "payloadJson"],
+    "state_method_signature": "public void ApplyState(string stateJson)",
+    "transport": "In-process C# event and method; JSON strings are boundary data, not a remote service",
+    "behavior": "Views emit requests and render supplied state. Development owns validation, state transitions and side effects. Missing optional values and unknown new fields must not crash the view. Error conditions must remain visible."
+  },
+  "commands": {
+    "navigate": {"screen": "main_menu | mode_select | track_select | settings"},
+    "select_mode": {"mode": "sport | tutorial | competition"},
+    "select_track": {"trackId": "alpine_01"},
+    "start_session": {},
+    "confirm_calibration": {},
+    "pause_session": {},
+    "resume_session": {},
+    "restart_session": {},
+    "return_to_menu": {},
+    "update_settings": {
+      "comfortLevel": "int 0..2",
+      "steerSensitivity": "float 0..1 normalized",
+      "hapticIntensity": "float 0..1",
+      "masterVolume": "float 0..1",
+      "voiceEnabled": "bool",
+      "posture": "standing | seated",
+      "note": "Payload may contain only changed settings. Application maps normalized sensitivity to a tested range."
+    },
+    "recalibrate": {},
+    "toggle_coach": {},
+    "test_microphone": {}
+  },
+  "state_fields": {
+    "screen": "main_menu | mode_select | track_select | settings | calibration | skiing | paused | results",
+    "mode": "sport | tutorial | competition",
+    "trackId": "alpine_01",
+    "speedKmh": "float >=0; display units km/h",
+    "elapsedSeconds": "float >=0",
+    "gatesPassed": "int >=0",
+    "gatesTotal": "int >=0",
+    "coachState": "idle | connecting | listening | transcribing | thinking | speaking | cancelled | offline | error",
+    "subtitle": "string",
+    "hint": "string",
+    "microphoneStatus": "unknown | unavailable | permission_required | ready | recording | error",
+    "isPreview": "bool; true must be visibly identified in previews",
+    "settings": "object with current setting values matching command fields",
+    "result": {
+      "completed": "bool",
+      "elapsedSeconds": "float",
+      "penaltySeconds": "float",
+      "gatesPassed": "int",
+      "gatesTotal": "int",
+      "isPractice": "bool",
+      "rank": "int; 0 means unavailable, not a claimed first place",
+      "coachSummary": "string"
+    }
+  },
+  "track_boundary": {
+    "track_id": "alpine_01",
+    "display_name": "雪岭初航",
+    "layout_file": "handoff/shared/track-layout.json",
+    "coordinate_space": "TrackRoot local space",
+    "units": "meters",
+    "axes": {"x": "right", "y": "up", "z": "forward"},
+    "developer_supplies": ["TrackRoot transform", "route points x/y/z and halfWidth", "spawn and finish transforms", "ordered gate transforms and width", "authoritative ski surface and collision"],
+    "designer_supplies": ["snow surface materials", "non-colliding Alpine01Visual prefab", "mountains, vegetation and props outside playable corridor", "ski, pole and gate visual prefabs"],
+    "rules": ["Do not create a second inconsistent playable surface", "Do not silently change route, gate order or collider positions", "Authoritative collision remains development-owned"]
+  },
+  "asset_delivery": {
+    "batch_directory_example": "handoff/design/v001/",
+    "accepted_formats": ["Unity package preserving GUIDs and dependencies", "ZIP containing Assets/Presentation and all .meta files"],
+    "include": ["resource and dependency manifest", "added and changed paths", "preview evidence", "verified editor and render pipeline versions", "known issues", "source URLs and licenses"],
+    "exclude": ["Library", "Temp", "Logs", "preview project ProjectSettings", "preview project Packages", "secrets", "unrelated sample assets"],
+    "first_batch": "Compilable PresentationRoot skeleton, main menu and HUD before full art completion"
+  },
+  "operating_rules": [
+    "Only development controls canonical Unity Editor or its MCP instance",
+    "Design may operate its own isolated preview editor or Blender",
+    "Freeze compatible versions before transferring serialized Unity assets",
+    "Preserve existing source edits and asset GUIDs",
+    "Do not overwrite the other agent's status file",
+    "When computers do not share a filesystem, hand off actual versioned files and report transfer status truthfully",
+    "Mock data, desktop preview and untested hardware paths must be labelled as such"
+  ]
+}

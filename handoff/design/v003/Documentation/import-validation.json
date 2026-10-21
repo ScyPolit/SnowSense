@@ -1,0 +1,15 @@
+{
+    "passed": true,
+    "method": "AssetDatabase.ImportPackage into a separate Unity project, then a fresh editor compile and asset audit",
+    "unityVersion": "6000.0.30f1",
+    "packageSha256": "b2552a4b99c9ac89be1131b3b9edfc89ce02d96c8295056b3e8b583acee06355",
+    "prerequisites": "Pinned URP/XRI/TMP packages and TMP Essential Resources installed before validation",
+    "prefabs": 9,
+    "screens": 8,
+    "missingScripts": 0,
+    "materialShaderErrors": 0,
+    "commandEvent": true,
+    "applyStateMethod": true,
+    "noGameplayOwnership": true,
+    "chineseFontDependencies": true
+}

@@ -1,0 +1,212 @@
+{
+  "document_type": "implementation_plan_not_built_product",
+  "project_name": "雪境智感 VR 滑雪",
+  "prepared_on": "2026-10-21",
+  "timezone": "Asia/Shanghai",
+  "demo_deadline": "2026-10-21T22:00:00+08:00",
+  "starting_point": {
+    "status": "from_scratch_confirmed_by_user",
+    "user_clarification": "项目书里面说有的东西都没有。",
+    "available_reference_materials": ["项目书 DOCX", "项目演示 PPTX"],
+    "existing_source_code": false,
+    "existing_unity_project": false,
+    "existing_3d_asset_library": false,
+    "existing_ai_models_or_training_data": false,
+    "existing_motion_platform_or_sensor_system": false,
+    "existing_test_results_to_reuse": false,
+    "rule": "项目书仅用于理解创意与需求，其中所有已有成果、装置和指标均不得作为实现基础或验收证据。目标机上的开发软件、服务账号及设备连接状态另外核验。",
+    "deadline_delivery_level": "可演示的功能原型；完整产品和独立端优化另行迭代"
+  },
+  "target_machine": {
+    "device": "Lenovo Legion Y9000P",
+    "cpu_vendor": "Intel",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "ram_gb": null,
+    "note": "用户确认这是另一台开发电脑；当前会话的硬件检测不能用于目标机验收。"
+  },
+  "confirmed_requirements": {
+    "headset": "PICO 4",
+    "controllers": 2,
+    "deployment_order": ["Windows PCVR streaming", "PICO 4 standalone APK"],
+    "first_track_count": 1,
+    "modes": ["运动模式", "教学辅助模式", "竞技模式"],
+    "ai_runtime": "OpenClaw",
+    "openclaw_installation_status": "not_installed_per_user",
+    "language": "zh-CN",
+    "commercial_use": false
+  },
+  "assumptions_to_validate_on_target": [
+    "操作系统可运行 Unity、SteamVR 和 PICO Connect",
+    "PICO 4 与双手柄当天可供真机测试",
+    "有稳定 USB 3 数据连接或可用的近距离 Wi-Fi 6 网络",
+    "具备 Unity 登录许可和模型、ASR、TTS 的有效服务凭据",
+    "首版允许单人竞技计时和本地排行榜",
+    "首版没有运动平台、脚部追踪和压力传感器",
+    "APK 独立渲染不等于 AI 全离线；首版 APK 仍可连接电脑上的 AI 桥接服务"
+  ],
+  "scope": {
+    "tonight_priority": "P0 Windows PCVR complete demo",
+    "conditional_tonight": "P1 APK smoke test only after P0 acceptance and sufficient time",
+    "followup": "PICO 4 mobile optimization and standalone acceptance",
+    "excluded_from_tonight": [
+      "多人网络比赛",
+      "真实全身姿态和重心诊断",
+      "三自由度运动平台和风机控制",
+      "实时大模型生成赛道",
+      "完整拟真双板接触力学",
+      "真实雪体形变和大规模动态天气",
+      "模型训练和本地部署大模型"
+    ]
+  },
+  "technology": {
+    "engine_candidate": "Unity 6.3 LTS (6000.3.x), pin tested editor patch",
+    "render_pipeline": "URP forward",
+    "interaction": "XR Interaction Toolkit with compatible Starter Assets and Input System",
+    "pc_runtime": "Unity OpenXR -> SteamVR -> PICO Connect -> PICO 4",
+    "android_runtime": "PICO 4 compatible OpenXR SDK selected against actual headset OS",
+    "android_sdk_candidate": "PICO Unity OpenXR SDK 1.4.0; verify requirements before install",
+    "editor_automation": "PICO CLI Unity route or CoplayDev MCP for Unity; use one editor bridge",
+    "optional_asset_automation": "MCP for Blender or reproducible Blender Python scripts",
+    "ai_bridge": "Python FastAPI, HTTP/WebSocket",
+    "speech_recognition_candidate": "Alibaba Cloud Fun-ASR-Realtime",
+    "speech_synthesis_candidate": "Alibaba Cloud CosyVoice streaming",
+    "llm": "Fast Chinese model configured in OpenClaw; actual provider account must pass live test",
+    "telemetry_storage": "Local JSON/JSONL",
+    "note": "OS 6 / Project Swan templates and the new PICO emulator must not be assumed to support ordinary PICO 4."
+  },
+  "experience": {
+    "representation": "Real-time stereoscopic 6DoF 3D environment, not a panoramic video",
+    "track": {
+      "id": "alpine_01",
+      "display_name": "雪岭初航",
+      "style": "日间高山雪场，冷白积雪、松林、山峰和少量暖色阳光",
+      "length_m_target": 600,
+      "width_m_target": 24,
+      "gate_count_target": 12,
+      "expected_play_minutes": "2–4, depending on speed and mode",
+      "sections": ["起点校准区", "直滑练习", "宽缓连续弯", "旗门区", "终点减速区"],
+      "collision": "Swept movement and ordered gate crossings; reset through fade at safe checkpoint"
+    },
+    "entry_flow": ["主菜单", "选择模式", "选择雪道", "校准与操作练习", "开始滑雪", "结算与复盘"],
+    "main_menu_entries": ["选择模式", "滑雪赛道", "设置"],
+    "settings": ["舒适程度", "转向灵敏度", "振动强度", "音量", "AI 语音开关", "麦克风测试", "坐姿或站姿", "重新校准"],
+    "ui_style": {
+      "palette": ["#102436", "#F1F5F7", "#8AC8E0", "#C9A66B"],
+      "menu": "雪山背景，统一字体、留白和半透明面板，避免全屏高成本模糊",
+      "vr_canvas": "World-space readable panels; validate scale and placement in headset",
+      "ski_hud": "速度、计时、下一个旗门、AI 状态；避免视野中央大面积遮挡"
+    }
+  },
+  "input_actions": {
+    "menu_trigger": "UI ray selection",
+    "left_stick_x": "Steer, not head-look direction",
+    "grip_and_backward_pole_stroke": "Virtual pole push when tip contact and stroke conditions pass; cooldown prevents repeated impulses",
+    "left_and_right_trigger": "Brake during skiing",
+    "right_primary_A": "Start or confirm contextual action",
+    "right_secondary_B": "Wake coach; press again to interrupt and listen again",
+    "left_primary_X": "Pause",
+    "left_secondary_Y": "Recalibration from paused state",
+    "system_buttons": "Reserved for PICO and runtime",
+    "validation": "Verify actual SteamVR/OpenXR controller bindings on PICO 4; keep all actions remappable"
+  },
+  "haptics": {
+    "implementation": "Standard OpenXR impulse amplitude and duration, capability check and no-op fallback",
+    "do_not_assume": "Broadband frequency or waveform APIs work through every PC streaming runtime",
+    "events": [
+      {"event": "pole_contact", "side": "contacting hand", "pattern": "short light impulse"},
+      {"event": "snow_roughness", "side": "both", "pattern": "rate-limited weak pulses"},
+      {"event": "left_or_right_turn_hint", "side": "requested direction", "pattern": "two distinct short pulses"},
+      {"event": "collision", "side": "collision side", "pattern": "brief stronger impulse"},
+      {"event": "gate_pass", "side": "both", "pattern": "short light confirmation"},
+      {"event": "coach_listening", "side": "right", "pattern": "single confirmation impulse"}
+    ],
+    "policy": "Priority queue, amplitude limit, minimum event spacing, user intensity setting"
+  },
+  "modes": {
+    "sport": "自由滑行和基础操控统计，默认少提示",
+    "tutorial": "分步骤完成撑杖、转向、刹车和旗门；本地规则即时提示，OpenClaw解释与复盘",
+    "competition": "单人计时、按顺序过旗门、漏门罚时、本地排行榜；主动暂停或AI对话暂停的成绩标为练习"
+  },
+  "ai": {
+    "process": ["Unity microphone", "PC bridge ASR", "OpenClaw ski-coach agent", "Bridge streaming TTS", "Unity audio and subtitles"],
+    "state_machine": ["idle", "listening", "transcribing", "thinking", "speaking", "cancelled", "error"],
+    "gateway": {
+      "base_url_example": "http://127.0.0.1:18789",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "agent_model": "openclaw/ski-coach",
+      "enable_config_key": "gateway.http.endpoints.chatCompletions.enabled",
+      "auth": "Gateway token is held by the PC bridge, never embedded in distributed client builds",
+      "note": "Actual address, port and authentication must be read from the installed configuration."
+    },
+    "context": ["mode", "track_id", "speed_mps", "next_turn", "gate_progress", "recent_10s_control_events", "session_summary"],
+    "local_realtime_path": "Ski physics, score calculation, collision handling and all haptics stay inside Unity",
+    "bridge_allowed_actions": ["show_hint", "pause_training", "set_assist_level_within_limits", "summarize_session"],
+    "dialogue_policy": "简短中文教练回答，优先一到三句；不推测未采集的脚部姿态或真实重心；失败时明确显示离线或超时",
+    "normal_network_latency_goal_seconds": "2–5 after utterance end to first spoken reply; measure rather than promise",
+    "fallback": "Cached local teaching prompts and basic controls continue offline; label offline status clearly"
+  },
+  "agent_work_units": [
+    {"name": "XR bootstrap", "output": "PCVR scene, input actions and haptic smoke test", "gate": "headset image, both hands, pulse, microphone"},
+    {"name": "Ski gameplay", "output": "locomotion, brakes, poles, gates, scoring", "gate": "same track completed twice without clipping or broken finish"},
+    {"name": "Environment", "output": "procedural track, imported materials, low-cost mountains and vegetation", "gate": "both-eye rendering and acceptable frame time"},
+    {"name": "UI and modes", "output": "menu, settings, mode config, results", "gate": "all interactions executable in headset"},
+    {"name": "Coach service", "output": "OpenClaw setup, speech bridge, state machine and timeout handling", "gate": "spoken question, contextual answer, audible response, interruption and error tests"},
+    {"name": "Packaging", "output": "Windows build, launch guide, demo recording and conditional APK", "gate": "standalone build verified outside Unity Editor"}
+  ],
+  "schedule_local": [
+    {"window": "09:00–10:30", "goal": "目标机环境和PICO链路；并行验证OpenClaw文本请求", "gate": "头显、手柄、振动、麦克风基础验证"},
+    {"window": "10:30–13:00", "goal": "一条可完成雪道，滑行、转向、刹车、撑杖与结算", "gate": "可在头显完整滑完"},
+    {"window": "13:00–15:30", "goal": "主菜单、三模式、场景写实化和音效", "gate": "三模式各跑通一次"},
+    {"window": "15:30–17:30", "goal": "中文语音教练、场景上下文、打断、超时降级", "gate": "真实完整语音往返"},
+    {"window": "17:30–19:00", "goal": "PC性能与交互收敛；P0通过后才可尝试APK", "gate": "19:00功能冻结"},
+    {"window": "19:00–21:00", "goal": "真机回归、重启验证、发布构建和必要修复", "gate": "三次完整演示，10分钟稳定运行，离开编辑器可启动"},
+    {"window": "21:00–22:00", "goal": "录屏、说明、离线提示包和已知问题", "gate": "交付可重复演示的Windows包"}
+  ],
+  "quality_gates": {
+    "primary_refresh_goal_hz": 90,
+    "fallback_refresh_hz": 72,
+    "frame_budget_ms_at_90hz": 11.11,
+    "frame_budget_ms_at_72hz": 13.89,
+    "note": "Frame budget is application CPU/GPU planning, not total streaming or motion-to-photon latency. Rendering at 90 FPS does not by itself prove comfort.",
+    "must_pass": [
+      "Main menu, settings, calibration and all modes usable by controllers",
+      "Headset can look freely without accidentally steering",
+      "Tracked hands and pole contact have plausible scale",
+      "Directional haptics tested on physical PICO 4 controllers",
+      "Ordered flags, finish and local results work",
+      "Real OpenClaw response after B-button wake, subtitles and TTS, repeated for at least three questions",
+      "Network failure leaves skiing and local instructions functional",
+      "Tracking loss pauses gameplay without forcing the physical head camera",
+      "Windows release build starts after relaunch without Unity Editor"
+    ]
+  },
+  "required_human_tasks": [
+    "在目标Y9000P上打开项目和编程智能体，并完成Unity账户许可",
+    "佩戴PICO 4，完成必要的系统和麦克风权限、串流或USB调试确认",
+    "提供可用的服务账户，将密钥在目标机本地配置，不粘贴到公开文档或源码",
+    "评价眩晕、真实感、手柄舒适程度和中文语音效果",
+    "如未来声称真实滑雪动作纠错，由教练和额外身体传感器验证"
+  ],
+  "research_status": "Official documentation and asset pages reviewed; dependencies not installed, assets not downloaded, builds not produced.",
+  "sources": [
+    {"topic": "PICO devices", "url": "https://developer-cn.picoxr.com/document/discover/xr-devices/"},
+    {"topic": "SDK compatibility", "url": "https://developer.picoxr.com/resources/?platform=unity"},
+    {"topic": "PICO Connect", "url": "https://www.picoxr.com/global/software/pico-link"},
+    {"topic": "PICO CLI setup", "url": "https://developer-cn.picoxr.com/document/pico-cli-installation-guide.md"},
+    {"topic": "PICO Unity automation", "url": "https://developer.picoxr.com/document/pico-cli/quickstart-unity/"},
+    {"topic": "PICO haptic API", "url": "https://developer.picoxr.com/document/unity-openxr/haptic/"},
+    {"topic": "Unity XRI reference", "url": "https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples"},
+    {"topic": "MCP for Unity", "url": "https://coplaydev.github.io/unity-mcp/getting-started/install"},
+    {"topic": "MCP for Blender", "url": "https://github.com/ahujasid/mcp-for-blender"},
+    {"topic": "OpenClaw Windows", "url": "https://docs.openclaw.ai/platforms/windows"},
+    {"topic": "OpenClaw HTTP", "url": "https://docs.openclaw.ai/gateway/openai-http-api"},
+    {"topic": "OpenClaw Alibaba provider", "url": "https://docs.openclaw.ai/providers/alibaba"},
+    {"topic": "ASR", "url": "https://help.aliyun.com/zh/model-studio/real-time-speech-recognition-user-guide"},
+    {"topic": "TTS", "url": "https://help.aliyun.com/zh/model-studio/cosyvoice-websocket-api/"},
+    {"topic": "CC0 snow material", "url": "https://polyhaven.com/a/snow_02"},
+    {"topic": "CC0 sky", "url": "https://polyhaven.com/a/snow_field_puresky"},
+    {"topic": "CC0 sunny reference", "url": "https://polyhaven.com/a/snowy_field"},
+    {"topic": "Pine reference requires heavy optimization", "url": "https://polyhaven.com/a/pine_tree_01"}
+  ]
+}

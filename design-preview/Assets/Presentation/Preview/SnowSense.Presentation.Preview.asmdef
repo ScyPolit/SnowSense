@@ -1,0 +1,5 @@
+{
+  "name": "SnowSense.Presentation.Preview",
+  "references": ["SnowSense.Presentation", "Unity.TextMeshPro", "Unity.ugui"],
+  "autoReferenced": true
+}

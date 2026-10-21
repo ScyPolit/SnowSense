@@ -1,0 +1,131 @@
+{
+    "contract": "0.2.0-frozen",
+    "prefabs": [
+        {
+            "path": "Assets/Presentation/Prefabs/Alpine01Visual.prefab",
+            "guid": "7da81868214d65c4aaabe69a0d21f5e1",
+            "renderers": 445,
+            "materials": 4,
+            "allLodTriangles": 305804,
+            "colliders": 0,
+            "lodGroups": 128,
+            "boundsSizeMetres": {
+                "x": 2681.0,
+                "y": 411.493896484375,
+                "z": 1868.0
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/GateVisual.prefab",
+            "guid": "f365d6ae7ca34224091db1a3bc674dd6",
+            "renderers": 4,
+            "materials": 2,
+            "allLodTriangles": 184,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 8.039999961853028,
+                "y": 2.299999952316284,
+                "z": 0.040000010281801227
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/MainMenuVisual.prefab",
+            "guid": "8a6a9e9ef24482d46b071ab17a752bed",
+            "renderers": 89,
+            "materials": 2,
+            "allLodTriangles": 129856,
+            "colliders": 0,
+            "lodGroups": 28,
+            "boundsSizeMetres": {
+                "x": 1965.0,
+                "y": 389.7140197753906,
+                "z": 1725.0
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/PineTreeVisual.prefab",
+            "guid": "3772e24cd2f9f684f96b05917236a428",
+            "renderers": 3,
+            "materials": 1,
+            "allLodTriangles": 1488,
+            "colliders": 0,
+            "lodGroups": 1,
+            "boundsSizeMetres": {
+                "x": 4.032414436340332,
+                "y": 7.699999809265137,
+                "z": 4.196296691894531
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/PoleVisual.prefab",
+            "guid": "40f388edcfdee9d4f866e74df32d9198",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 320,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09000001102685929,
+                "y": 1.279999852180481,
+                "z": 0.09000002592802048
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/PresentationRoot.prefab",
+            "guid": "c0a0ed2c7b882e941aab171ee49a8876",
+            "renderers": 0,
+            "materials": 0,
+            "allLodTriangles": 0,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/RockVisual.prefab",
+            "guid": "a68eb108a9d938145bee4f468ce0409a",
+            "renderers": 1,
+            "materials": 1,
+            "allLodTriangles": 140,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 3.8916406631469728,
+                "y": 2.6826059818267824,
+                "z": 2.6886017322540285
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/SafetyFenceVisual.prefab",
+            "guid": "de16cde5d4f41754498fbf3119f61b96",
+            "renderers": 1,
+            "materials": 2,
+            "allLodTriangles": 712,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.04500000923871994,
+                "y": 1.2999999523162842,
+                "z": 12.045000076293946
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/SkiVisual.prefab",
+            "guid": "85bb216ed71c1cb419b4d0347e4bf336",
+            "renderers": 5,
+            "materials": 4,
+            "allLodTriangles": 212,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.11804240196943283,
+                "y": 0.10700002312660217,
+                "z": 1.7200000286102296
+            }
+        }
+    ]
+}

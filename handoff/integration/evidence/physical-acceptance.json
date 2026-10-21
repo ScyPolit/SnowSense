@@ -1,0 +1,73 @@
+{
+  "recorded_at": "2026-10-21T14:10:33.188325+08:00",
+  "method": "Direct user feedback plus separate runtime telemetry; no synthetic audio counted as headset acceptance",
+  "tests": [
+    {
+      "target": "PICO native",
+      "items": [
+        "headset picture/text",
+        "controller ray selection",
+        "left vibration",
+        "right vibration"
+      ],
+      "user_feedback": "都能感觉到，AI教练无法唤醒",
+      "result": "hardware passed; original AI failure tracked separately"
+    },
+    {
+      "target": "PICO native speech after USB reverse recovery",
+      "items": [
+        "B wake",
+        "Chinese recognition/subtitles",
+        "audible reply",
+        "B interruption"
+      ],
+      "user_feedback": "正常了",
+      "result": "passed by user confirmation; real ASR/coach/TTS HTTP200 logged"
+    },
+    {
+      "target": "PICO native gameplay",
+      "items": [
+        "steer",
+        "brake",
+        "complete downhill",
+        "results",
+        "restart",
+        "return to menu"
+      ],
+      "user_feedback": "没问题",
+      "result": "passed by user confirmation"
+    },
+    {
+      "target": "Windows PCVR over PICO Connect/SteamVR",
+      "items": [
+        "headset menu",
+        "both controllers and rays",
+        "left/right vibration",
+        "microphone coach",
+        "B interruption",
+        "downhill/results/restart"
+      ],
+      "user_feedback": "都正常",
+      "result": "passed by user confirmation"
+    },
+    {
+      "target": "final installed APK display/coach regression",
+      "items": [
+        "menu image",
+        "controller click",
+        "audible B coach"
+      ],
+      "user_feedback": "最终 APK 正常",
+      "result": "passed by user confirmation; graphics backend selected by build settings, not inferred from user wording"
+    }
+  ],
+  "android_final_graphics_regression": {
+    "configuration": "OpenGLES3 MultiPass, Linear, URP compatibility, MSAA1, renderScale1, optimizedFramePacing=false",
+    "report": "performance-observation.json",
+    "observation_seconds": 40,
+    "fresh_telemetry_samples": 31,
+    "error_lines": 0,
+    "result": "passed short render error observation; user separately confirmed final APK display, click and coach audio",
+    "limits": "ADB wake events occurred, including sub-1-FPS samples; this is not sustained 90 Hz or CPU/GPU frame-time certification. Stereo capture records current camera direction and does not prove menu readability."
+  }
+}

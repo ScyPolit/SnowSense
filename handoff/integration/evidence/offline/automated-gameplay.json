@@ -1,0 +1,185 @@
+{
+    "kind": "automated desktop gameplay, not physical XR acceptance",
+    "checks": [
+        {
+            "name": "unreachable_coach_explicit_failure",
+            "passed": true,
+            "detail": "state=Error, HTTP=502"
+        },
+        {
+            "name": "integrated_scene_references",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "settings_clamped",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "skipped_gate_later_passes",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "duplicates_and_reverse_rejected",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "missed_gates_count_once",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "paused_gate_ignored",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "resumed_gate_accepted",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "cancelled_gate_ignored",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_mode_selection",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_pause_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_brakes_reduce_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_pole_input_accelerates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_collision_finish",
+            "passed": true,
+            "detail": "z=599.0"
+        },
+        {
+            "name": "sport_gates_detected",
+            "passed": true,
+            "detail": "12/12"
+        },
+        {
+            "name": "sport_penalty_and_practice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_return_to_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_mode_selection",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_pause_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_brakes_reduce_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_pole_input_accelerates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_collision_finish",
+            "passed": true,
+            "detail": "z=599.0"
+        },
+        {
+            "name": "tutorial_gates_detected",
+            "passed": true,
+            "detail": "12/12"
+        },
+        {
+            "name": "tutorial_penalty_and_practice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_return_to_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_mode_selection",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_pause_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_brakes_reduce_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_pole_input_accelerates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_collision_finish",
+            "passed": true,
+            "detail": "z=599.1"
+        },
+        {
+            "name": "competition_gates_detected",
+            "passed": true,
+            "detail": "12/12"
+        },
+        {
+            "name": "competition_penalty_and_practice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_return_to_menu",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

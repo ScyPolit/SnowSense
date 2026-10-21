@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪境智感 VR 滑雪开发操作方案</title>
+<style>
+:root{--ink:#172c3e;--muted:#536b7a;--line:#dce5ea;--blue:#246780;--paper:#fff;--light:#f1f6f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf0f3;color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1120px;margin:32px auto;background:var(--paper);padding:52px 64px;border-radius:18px}header{border-bottom:1px solid var(--line);padding-bottom:26px}.eyebrow{color:var(--blue);font-size:13px;letter-spacing:.12em}h1{font-size:34px;line-height:1.4;margin:12px 0 14px}h2{font-size:24px;margin:42px 0 16px}h3{font-size:18px;margin:26px 0 10px}p{margin:10px 0}.meta,small{color:var(--muted);font-size:13px}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin:24px 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.callout{padding:18px 22px;background:var(--light);border-left:4px solid #8ac8e0;border-radius:4px;margin:22px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;margin:15px 0 22px;font-size:14px}th{text-align:left;background:#eaf2f5}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}ul,ol{padding-left:24px}li{margin:7px 0}code{font:13px/1.7 Consolas,monospace;background:#edf2f5;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}pre{background:#102436;color:#f1f5f7;padding:20px;border-radius:8px;white-space:pre-wrap;font:13px/1.8 Consolas,monospace}.checklist{list-style:none;padding:0}.checklist label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf2f5}.checklist input{margin-top:8px;width:17px;height:17px;flex:0 0 17px;accent-color:#246780}.tag{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:12px;margin:0 6px 8px 0}.source-list li{font-size:14px;margin:11px 0}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:13px;color:var(--muted)}@media(max-width:760px){main{margin:0;border-radius:0;padding:28px 20px}h1{font-size:28px}h2{font-size:22px}th,td{padding:10px;min-width:130px}nav{gap:6px 14px}}@media print{body{background:#fff}main{margin:0;padding:0;max-width:none;border-radius:0}nav{display:none}h2,h3{break-after:avoid}tr,.callout{break-inside:avoid}a{color:inherit;text-decoration:underline}table{font-size:11px}body{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">PICO 4 · PCVR FIRST · IMPLEMENTATION PLAN</div>
+<h1>雪境智感 VR 滑雪开发操作方案</h1>
+<p>目标是在 <strong>2026 年 10 月 21 日 22:00 前</strong>，优先做出可重复演示的电脑串流版，并保留 PICO 4 独立 APK 的部署路线。</p>
+<div class="callout"><strong>已确认从零开发。</strong>用户明确说明，项目书中声称已有的内容都不存在。项目书仅作为创意与需求参考。代码、场景、资产、AI 接入和测试均需新建；今晚的交付级别为可演示功能原型，完成度由目标机和头显实测决定。</div>
+<p class="meta">目标开发机：拯救者 Y9000P，Intel 处理器，RTX 5060 Laptop GPU。用户确认该设备不是当前会话所在电脑。目标机内存、软件安装状态和头显系统版本尚待现场核验。</p>
+<span class="tag">一条写实雪道</span><span class="tag">三种模式</span><span class="tag">双手柄与振动</span><span class="tag">OpenClaw 中文教练</span>
+<p class="meta">状态：已完成项目资料审阅和开发资料检索；这是操作方案，尚未安装目标机依赖、下载素材或生成可运行作品。文中的排期是有条件的实施目标。</p>
+</header>
+<nav><a href="#basis">项目依据与缺项</a><a href="#product">产品与交互</a><a href="#workflow">开发流程</a><a href="#coach">AI 接入</a><a href="#limits">难点与人工工作</a><a href="#materials">准备材料</a><a href="#acceptance">验收</a><a href="#sources">资料索引</a></nav>
+
+<section id="basis"><h2>项目依据与需要补齐的内容</h2>
+<p>已提取现有申报书的 1608 个非空段落和演示文稿的 25 页文字。用户随后明确确认：项目书中声称已有的 Unity 工程、场景、Blender 资产库、运动平台、传感器系统、AI 原型和测试成果均不存在。本次全部从零搭建。文档中的完成度、准确率和延迟数字不作为技术依据或验收证据；其中提到的团队资源和合作测试条件也不预设可用。</p>
+<div class="table-wrap"><table><thead><tr><th>原描述的缺项</th><th>首版工作定义</th><th>原因或后续条件</th></tr></thead><tbody>
+<tr><td>“全景 VR”具体含义</td><td>实时双目三维场景，支持自由转头与头部位置追踪</td><td>雪道需要可转向、碰撞和交互；天空 HDRI 只用于背景和环境光</td></tr>
+<tr><td>真实滑雪还是体验模拟</td><td>做视觉和操控可信的滑雪体验</td><td>仅有头显与手柄，无法可靠判断真实膝关节、足底压力和重心</td></tr>
+<tr><td>竞技是单人还是多人</td><td>单人计时、旗门和本地排行榜</td><td>联网对战增加同步、房间和公平性验证，后续扩展</td></tr>
+<tr><td>AI 辅助的实际职责</td><td>本地规则给即时提示；OpenClaw 负责问答、解释和复盘</td><td>滑行、刹车、碰撞和振动不依赖云端回复</td></tr>
+<tr><td>APK 的“独立”范围</td><td>在头显独立渲染与运行；AI 可通过局域网调用电脑桥接服务</td><td>若还要求不依赖电脑和网络，需新增本地语音与模型部署阶段</td></tr>
+<tr><td>今天交付的优先级</td><td>P0 完整电脑串流版；P1 为条件允许时的 APK 冒烟验证</td><td>移动画质与性能单列验收，预计另留 1–2 个工作日，取决于资源和实测</td></tr>
+</tbody></table></div>
+<p>设备方案仅依据用户确认的 Y9000P（Intel＋RTX 5060）、PICO 4 和双手柄，其他资源不从项目书推定。暂按单人、原地站姿或坐姿、没有运动平台、中文语音、允许联网来设计。开始构建前需确认目标机软件、PICO 4 实机可用性，以及能用于模型、识别和播报的账号。</p>
+</section>
+
+<section id="product"><h2>产品与交互方案</h2>
+<h3>首屏和页面流程</h3>
+<p>启动进入雪山背景中的主菜单，一级入口保持为<strong>选择模式、滑雪赛道、设置</strong>。选择模式后显示运动、教学辅助、竞技三张卡片；雪道页先只有“雪岭初航”一张可选卡片，保留数据驱动的扩展入口。流程为主菜单、模式与雪道确认、校准和操作练习、滑雪、结算复盘。</p>
+<p>视觉采用深蓝灰、冷白、冰蓝和少量香槟金。主菜单使用静止机位、统一字体和充足留白，面板用轻量半透明材质；大面积实时模糊会增加渲染成本。VR 内采用可射线点击的世界空间 UI，以真机可读性决定字号、距离和按钮尺寸。滑雪中只保留速度、计时、下一旗门和 AI 状态，避免中央视野被大面板遮住。</p>
+<h3>一条雪道复用三种模式</h3>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>具体行为</th><th>完成标准</th></tr></thead><tbody>
+<tr><td>运动模式</td><td>自由滑行、撑杖加速、转向、刹车，提示较少</td><td>完整滑到终点，显示距离、用时和操控统计</td></tr>
+<tr><td>教学辅助模式</td><td>按撑杖、转向、刹车、过旗门逐步练习；路线提示和方向振动</td><td>步骤有明确触发条件；AI 能解释刚刚的操作</td></tr>
+<tr><td>竞技模式</td><td>固定旗门、倒计时、漏门罚时、结算和本地排名</td><td>成绩可重复计算；主动暂停或对话暂停后标记练习成绩</td></tr>
+</tbody></table></div>
+<p>建议首条雪道约 600 米、宽约 24 米、12 个旗门，包含起点平台、直滑段、宽缓连续弯和终点减速区。长度和门数均为首版设计参数，按实测调整。三模式共享地形，仅改变限速、提示、任务和计分配置。</p>
+<h3>双手柄操作</h3>
+<div class="table-wrap"><table><thead><tr><th>输入</th><th>菜单</th><th>滑行</th></tr></thead><tbody>
+<tr><td>手柄射线与扳机</td><td>指向和点击按钮</td><td>左右扳机用于刹车</td></tr>
+<tr><td>左摇杆左右</td><td>可选焦点切换</td><td>转向；转头保持观察功能</td></tr>
+<tr><td>握持键与向后撑杖动作</td><td>无需使用</td><td>虚拟杖尖触雪且动作达标时产生推力</td></tr>
+<tr><td>右手 A</td><td>确认</td><td>起点开始或确认情境操作</td></tr>
+<tr><td>右手 B</td><td>可测试 AI</td><td>点击唤醒教练，再次点击打断并重新听取</td></tr>
+<tr><td>左手 X / Y</td><td>返回 / 可选校准</td><td>X 暂停，暂停后 Y 重新校准</td></tr>
+</tbody></table></div>
+<p>按键作为可修改的 Input Actions 配置，真机核对 SteamVR/OpenXR 实际绑定。PICO 系统键保留给系统。撑杖判定使用相对 XR Origin 的手部运动，结合杖尖接触、方向阈值和冷却时间，避免游戏本身的前进速度导致重复误判。虚拟雪板表示角色方向，不能声称它精确追踪了用户双脚。</p>
+<h3>振动反馈</h3>
+<p>杖尖触雪时同侧轻震；粗糙雪面用有限频率的弱脉冲；转向教学用目标方向手柄的两次短震；碰撞用碰撞侧较强短震；过门和 AI 开始录音分别用轻量确认。所有事件经过统一优先级和强度限制，设置页可关闭或调节。</p>
+<p>先使用通用 OpenXR 振动的强度、持续时间两个参数；PICO 原生扩展在移动版单独验证。不要假定宽频震动和任意波形接口一定能穿过电脑串流链路。依据：<a href="https://developer.picoxr.com/document/unity-openxr/haptic/">PICO 触觉反馈文档</a>。</p>
+</section>
+
+<section id="workflow"><h2>开发流程与智能体分工</h2>
+<h3>技术路线</h3>
+<p>新建工程建议使用 Unity 6.3 LTS、URP 和配套 XR Interaction Toolkit。官方 XRI 示例当前要求 6000.3，可作为版本匹配参考；不把整个演示工程的无关内容导入产品。电脑版通过 Unity OpenXR、SteamVR 和 PICO Connect 输出到 PICO 4。Android 使用同一业务代码和兼容 PICO 4 的 OpenXR 配置，另建移动画质档。</p>
+<p>PICO 官方资源页列有适用于 PICO 4 的 Integration 与 OpenXR SDK；开发时根据头显实际系统核验版本要求。OS 6 / Project Swan 的模板和新模拟器不直接等同于普通 PICO 4 支持。安装后锁定 Unity 补丁版本、包锁文件和 MCP 提交版本，演示前不升级。</p>
+<p>依据：<a href="https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples">Unity 官方 XRI 示例与版本要求</a>、<a href="https://developer.picoxr.com/resources/?platform=unity">PICO SDK 资源</a>、<a href="https://www.picoxr.com/global/software/pico-link">PICO Connect</a>。</p>
+<h3>让智能体操作编辑器</h3>
+<p>Unity 内配置 PICO CLI 的 Unity 工作流，或 CoplayDev 的 MCP for Unity，先只接一个编辑入口。PICO CLI 的 Unity 路线要求 Unity 6 及以上。接通后先执行最小验证：创建测试物体、列出场景对象、读取 Console，再让智能体组装场景、挂脚本、创建 Prefab、修改材质和检查运行状态。当前会话没有连接到目标机的 Unity 或 Blender MCP。</p>
+<p>素材处理可选 MCP for Blender，用于地形辅助模型、雪板雪杖、统一尺寸与原点、低模和 LOD。若接 MCP 耗时，直接用可重复运行的 Blender Python 与 Unity Editor 构建脚本完成相同操作，优先保证项目构建。PICO CLI 新配置的 Skills/MCP 需在新的智能体会话中加载，不能把配置成功视为当前会话已连接。</p>
+<p>依据：<a href="https://developer-cn.picoxr.com/document/pico-cli-installation-guide.md">PICO CLI 安装与配置指南</a>、<a href="https://developer.picoxr.com/document/pico-cli/quickstart-unity/">PICO Unity 智能体快速开始</a>、<a href="https://coplaydev.github.io/unity-mcp/getting-started/install">MCP for Unity 安装</a>、<a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender</a>。</p>
+<div class="table-wrap"><table><thead><tr><th>任务单元</th><th>智能体交付物</th><th>验证证据</th></tr></thead><tbody>
+<tr><td>XR 底座</td><td>XR Origin、动作绑定、射线 UI、双手和触觉测试</td><td>头显画面、双手追踪、左右短震和麦克风测试</td></tr>
+<tr><td>滑雪玩法</td><td>坡面滑行、可控转向、阻尼刹车、撑杖推力、过门和终点</td><td>重复滑完整条雪道；高速过门和碰撞不漏判</td></tr>
+<tr><td>场景与素材</td><td>程序化雪道、PBR 雪材质、低成本山体、松林、灯光和音效</td><td>双眼无材质错误，帧时间可接受，素材来源可追溯</td></tr>
+<tr><td>界面和模式</td><td>主菜单、模式参数、设置、校准与结果面板</td><td>全部流程能由手柄完成</td></tr>
+<tr><td>AI 服务</td><td>OpenClaw 配置、语音桥接、字幕和对话状态机</td><td>真实语音往返、上下文、打断和失败恢复</td></tr>
+<tr><td>交付</td><td>Windows 程序、启动说明、演示录屏，条件允许时 APK</td><td>离开 Unity 编辑器仍能重复启动和演示</td></tr>
+</tbody></table></div>
+<p>代码按模块拆分，先约定输入动作、滑行状态、过门事件和 AI 请求结构。同一个 Unity 场景保持单一写入入口，减少序列化冲突。每轮任务控制在约 15–30 分钟：先定义验收，再修改、编译、看 Console 与截图、跑小范围验证，最后保存可回退版本。优先针对计分、旗门顺序、录音状态和超时写有意义的自动验证。</p>
+<h3>今天的时间安排</h3>
+<div class="table-wrap"><table><thead><tr><th>北京时间</th><th>工作与完成条件</th><th>延误处理</th></tr></thead><tbody>
+<tr><td>09:00–10:30</td><td>目标机登录与依赖、PICO Connect/SteamVR、最小 XR 场景；同时验证 OpenClaw 文本调用</td><td>优先接通头显和基础输入；MCP 接入失败改用脚本</td></tr>
+<tr><td>10:30–13:00</td><td>一条可完成雪道，撑杖、转向、刹车、过门与终点</td><td>保留完整可玩闭环，控制模型保持简化</td></tr>
+<tr><td>13:00–15:30</td><td>主菜单、三模式、写实材质、山体、树木和声音</td><td>减少植被密度和装饰，优先近处雪面和光照</td></tr>
+<tr><td>15:30–17:30</td><td>B 键唤醒，中文识别、OpenClaw 上下文回答、语音播报和打断</td><td>先通完整往返，再改善流式体验；联网失败明确显示状态</td></tr>
+<tr><td>17:30–19:00</td><td>稳定帧率、输入和舒适性；仅在 P0 通过后尝试 APK</td><td>APK 不占用 PCVR 必需修复时间</td></tr>
+<tr><td>19:00–21:00</td><td>功能冻结，三模式回归、10 分钟真机运行、重启和发布构建</td><td>只修阻断演示的问题</td></tr>
+<tr><td>21:00–22:00</td><td>录屏、启动指南、已知问题和本地提示包</td><td>保存最终可重复演示版本</td></tr>
+</tbody></table></div>
+<p>该安排从零开发，不依赖任何项目书中的现成成果，以 09:00 左右开始、网络下载顺利、头显和服务账号及时可用为前提。今晚目标是可演示的功能原型。若启动更晚，应保留串流、操控、三模式与真实 AI 对话，先压缩装饰性内容和 APK 尝试。独立版和后续品质迭代不以文档里的既有基础估算工期。</p>
+</section>
+
+<section id="coach"><h2>OpenClaw 与中文语音接入</h2>
+<p>运行时使用一条明确链路：<strong>手柄 B 键、Unity 麦克风、电脑语音桥接、语音转文字、OpenClaw 教练、文字转语音、头显播放及字幕</strong>。启动时预热服务，B 键负责开始监听。用户说完后用静音检测结束，保留按住说话作为可选操作；再次按 B 取消上一轮并重新听取。</p>
+<p>OpenClaw 安装在 Y9000P 上。当前官方提供 Windows 原生 CLI/Gateway，也提供 Windows Hub 和 WSL 路线；今天优先使用目标机最少额外依赖的可用方式。模型配置使用可访问的快速中文模型。可优先用百炼账号配套 Fun-ASR-Realtime 和 CosyVoice，服务地域、工作空间和凭据需匹配。</p>
+<p>依据：<a href="https://docs.openclaw.ai/platforms/windows">OpenClaw Windows 安装</a>、<a href="https://docs.openclaw.ai/providers/alibaba">OpenClaw 百炼模型接入</a>、<a href="https://help.aliyun.com/zh/model-studio/real-time-speech-recognition-user-guide">实时中文语音识别</a>、<a href="https://help.aliyun.com/zh/model-studio/cosyvoice-websocket-api/">流式语音合成</a>。</p>
+<p>桥接服务可用 Python FastAPI，Unity 仅访问桥接接口。OpenClaw 提供 <code>POST /v1/chat/completions</code>，默认需显式开启；使用 <code>openclaw/ski-coach</code> 路由到独立教练。网关地址和端口按实际安装配置读取，常见示例为 <code>http://127.0.0.1:18789</code>。网关 token 留在桥接进程，客户端不内置管理员凭据。依据：<a href="https://docs.openclaw.ai/gateway/openai-http-api">OpenClaw HTTP 接口</a>。</p>
+<pre>Unity 本地循环
+  输入 → 滑雪运动 → 碰撞与旗门 → 计分 → 振动与提示
+
+异步语音请求
+  录音 + 最近操作摘要 → PC 桥接 → OpenClaw 教练 → 音频与字幕
+
+每轮上下文
+  当前模式、赛道、速度、下一个转弯、旗门完成情况、最近 10 秒事件
+
+允许的教练动作
+  显示提示、暂停教学、在有限范围内调整辅助、生成本局复盘</pre>
+<p>教练回答控制在一到三句，先给可执行建议；例如基于刚刚的漏门和刹车事件解释“为什么这个弯没过”。本地提示处理即将转弯或需要减速等时机要求，大模型不参与每帧调度。语音状态明确区分待机、聆听、思考、播报和错误，避免按钮无反馈。</p>
+<p>正常网络下，把说完到首句播报的目标先设为 2–5 秒，再实测细分识别、模型和合成耗时；该数字不是已验证性能。对话期间降低环境声，播报时避免把教练声音再次识别。断网时滑雪继续运行，显示 AI 离线，并使用预制本地提示；不能把预制提示标为真实 OpenClaw 回答。竞技中如唤醒导致暂停，本局计为练习，避免暂停时间影响排名。</p>
+<p>后续 APK 的语音采集在头显本地，连接电脑局域网桥接服务；电脑版的 <code>localhost</code> 地址不能直接复制到 APK。需要配置服务地址、有限的局域网访问和网络权限，独立验证麦克风授权。完全脱离电脑的云端桥接或离线 AI 属于下一阶段。</p>
+</section>
+
+<section id="limits"><h2>难点与需要人工完成的部分</h2>
+<div class="table-wrap"><table><thead><tr><th>难点</th><th>智能体可以完成</th><th>人工与解决建议</th></tr></thead><tbody>
+<tr><td>头显链路和真实振动</td><td>XR 工程、动作绑定、诊断界面、日志和振动测试代码</td><td>人需戴头显确认画面、手感和系统弹窗；先测左右短震，再做复杂反馈</td></tr>
+<tr><td>滑行舒适和眩晕</td><td>速度与转向平滑、舒适遮罩、重置淡出、跟踪丢失处理</td><td>真机从低速短局开始试；保持地平线稳定，避免强制俯仰翻滚和相机晃动；不能凭帧率保证不晕</td></tr>
+<tr><td>写实画面与性能</td><td>材质配置、山体生成、LOD、实例化、裁剪和性能记录</td><td>人用头显判断比例、清晰度和光感；优先近处雪面、方向光、远景层次和切雪声</td></tr>
+<tr><td>素材下载即用的误区</td><td>获取官方资源、记录来源、统一格式和降面烘焙</td><td>部分照片级模型面数极高；选择可优化模型，不能直接把高模松树铺满雪场</td></tr>
+<tr><td>微音和语音延迟</td><td>音频选源、ASR/TTS 接入、流式播放、取消和超时恢复</td><td>人测试头显麦克风是否经串流到达 Windows；可暂选笔记本或 USB 麦克风验证后端，最终再验收头显输入</td></tr>
+<tr><td>真实姿态纠错</td><td>分析转向输入、旗门、刹车和手柄节奏，生成操控复盘</td><td>要判断膝角和重心需脚部/身体追踪或压力传感器，加教练标注；今晚评分名称使用“操控表现”</td></tr>
+<tr><td>平台账号和权限</td><td>安装检查、配置模板、自动构建和日志分析</td><td>Unity 许可登录、服务开通、密钥输入、PICO 权限确认需账户持有人操作</td></tr>
+<tr><td>当天同时交付两端</td><td>共用逻辑、画质分档、Android 构建脚本</td><td>APK 需独立测试发热、贴图和帧率；今晚先保证 PCVR，移动优化另排时间</td></tr>
+</tbody></table></div>
+<p>PICO 4 官方支持 72/90 Hz。优先以 90 Hz 做应用 CPU/GPU 预算，约 11.1 ms 每帧；无法稳定时降低画质或使用稳定 72 Hz，预算约 13.9 ms。该预算不包含完整串流、编码和运动到显示延迟。双眼渲染、投影和串流应一起在设备上验证。依据：<a href="https://developer-cn.picoxr.com/document/discover/xr-devices/">PICO 设备规格</a>。</p>
+<p>首版优先 URP 前向渲染、静态或烘焙光照、适量 MSAA、LOD 和 GPU 实例化。用贴花或轻量轨迹表现滑痕，少量粒子表现切雪；实时雪体形变、全屏景深与运动模糊、体积云和动态全天候留到后续。</p>
+</section>
+
+<section id="materials"><h2>需要准备的材料</h2>
+<p>以下勾选仅供目标机执行者检查，不表示已完成准备。</p>
+<ul class="checklist">
+<li><label><input type="checkbox">Y9000P 接电源，确认 Unity、SteamVR 和 PICO Connect 使用 RTX 5060；核对内存与可用磁盘。</label></li>
+<li><label><input type="checkbox">PICO 4、两只手柄、四节可用 AA 电池、手绳、充电器，以及适合原地操作的无遮挡区域。</label></li>
+<li><label><input type="checkbox">优先 USB 3 数据线和端口；无线时准备近距离 Wi-Fi 6 网络和电脑有线网络。PICO 4 包装自带线标为 USB 2.0，不把它当成高速线。</label></li>
+<li><label><input type="checkbox">Unity Hub、合适的 Unity LTS 与许可；Windows 构建支持。Android SDK/NDK/OpenJDK 可提前通过 Android Build Support 准备。</label></li>
+<li><label><input type="checkbox">SteamVR、PICO Connect；APK 阶段再准备开发者模式、USB 调试和 PICO Developer Center。</label></li>
+<li><label><input type="checkbox">目标机上的编程智能体、Git、对应 MCP 桥接依赖；把本方案和 vr-ski-spec.json 复制到目标项目。</label></li>
+<li><label><input type="checkbox">可访问的模型服务账号、ASR、TTS 权限和测试额度；密钥只在目标机本地配置，不写入源码和共享文件。</label></li>
+<li><label><input type="checkbox">可用的头显麦克风链路；备用电脑或 USB 麦克风，用来分离语音服务和串流音频问题。</label></li>
+<li><label><input type="checkbox">一名实机体验者。若希望给专业教学建议，另请滑雪教练校验教学文字与规则。</label></li>
+</ul>
+<p>硬件资料依据：<a href="https://www.picoxr.com/cn/products/pico4/specs">PICO 4 产品规格和包装清单</a>。素材先使用免费且来源清楚的资源；服务费用取决于实际调用，先设测试额度上限，不要求购买付费场景包。</p>
+<h3>已筛选的素材与生产方式</h3>
+<div class="table-wrap"><table><thead><tr><th>需要的内容</th><th>获取方式</th><th>首版处理</th></tr></thead><tbody>
+<tr><td>雪地 PBR</td><td><a href="https://polyhaven.com/a/snow_02">Poly Haven Snow 02</a>，页面标示 CC0</td><td>优先 2K/4K，导入颜色、法线和粗糙度；Unity 平滑度与粗糙度的关系需转换</td></tr>
+<tr><td>冬季天空</td><td><a href="https://polyhaven.com/a/snow_field_puresky">Snow Field Pure Sky</a>，CC0</td><td>用纯天空图避免把平地地平线当山体；雪山使用真实几何</td></tr>
+<tr><td>晴天光照参考</td><td><a href="https://polyhaven.com/a/snowy_field">Snowy Field</a>，CC0</td><td>用于参考雪地高光、冷阴影和日光方向，环境光可烘焙</td></tr>
+<tr><td>松林</td><td><a href="https://polyhaven.com/a/pine_tree_01">Pine Tree 01</a> 作为模型和材质候选，CC0</td><td>先核对体积和面数；降模、烘焙、制作远景 LOD 后再使用；时间不足换轻量树</td></tr>
+<tr><td>山体与雪道</td><td>Unity 地形或样条网格脚本，Blender 辅助生成</td><td>固定种子，只做一条可控路线；无需先找完整真实雪场扫描</td></tr>
+<tr><td>雪板、雪杖、旗门与护栏</td><td>Blender 简单建模或已授权低模</td><td>统一米制尺寸、原点和碰撞体，近处优先正确比例</td></tr>
+<tr><td>切雪声、风声、提示音</td><td>官方允许下载的音效或自录；逐项记录许可与署名要求</td><td>短循环随速度和刹车强度混音，语音时降低环境声</td></tr>
+</tbody></table></div>
+<p>下载优先使用素材站公开 API 或官方下载链接，按所需分辨率获取，并记录源网址、许可、作者和本地用途。付费内容经账号正常获取。不能将“不商用”当作可以绕开下载权限或素材许可的依据。</p>
+</section>
+
+<section id="acceptance"><h2>今晚验收与最终交付</h2>
+<ol>
+<li>启动 Windows 程序，PICO 4 能显示双目场景；无需依赖 Unity 编辑器运行。</li>
+<li>三个一级入口、三模式、校准、暂停和结算都能用手柄操作。</li>
+<li>抬头和转头自由观察；左摇杆可转向、扳机可刹车、撑杖动作能产生可感知反馈。</li>
+<li>左右触雪、教学方向提示和碰撞振动均在真实手柄验证。</li>
+<li>同一雪道能滑到终点；旗门顺序、漏门罚时和本地成绩正确。</li>
+<li>按 B、说中文问题、获得真实 OpenClaw 回复和语音，连续三问完成；能打断与重新监听。</li>
+<li>断网或服务超时有清楚状态，滑雪和本地提示继续工作。</li>
+<li>三模式各完整演示一次，连续运行至少 10 分钟；重启程序后再次验证。</li>
+</ol>
+<p>交付包包括 Windows 可执行程序、Unity 工程、AI 桥接代码与配置示例（不含密钥）、启动说明、素材来源、演示录屏和已知问题。APK 若未通过真机验证，应记录为后续任务，不能仅凭成功导出文件宣称可用。</p>
+<p>向目标机编程智能体移交时，可先提供 <a href="vr-ski-spec.json">vr-ski-spec.json</a> 并要求：“按 P0 范围先完成最小 XR 验证；每个阶段报告真实构建与真机证据；在 19:00 冻结功能；不擅自把未连接设备或模拟回答当作通过验收。”</p>
+</section>
+
+<section id="sources"><h2>核验资料索引</h2>
+<p class="meta">检索与核验日期：2026 年 10 月 21 日。优先采用原作者仓库、官方文档和素材原站。尚未在目标机验证兼容组合；此索引不是运行成功证明。</p>
+<ol class="source-list">
+<li><a href="https://developer-cn.picoxr.com/document/discover/xr-devices/">PICO 设备规格</a>：区分普通 PICO 4、Ultra 和其他型号。</li>
+<li><a href="https://developer.picoxr.com/resources/?platform=unity">PICO 开发资源</a>：核对 SDK 的目标设备与系统要求。</li>
+<li><a href="https://www.picoxr.com/global/software/pico-link">PICO Connect</a>：电脑串流和 SteamVR 路线。</li>
+<li><a href="https://developer-cn.picoxr.com/document/pico-cli-installation-guide.md">PICO CLI 安装指南</a>与<a href="https://developer.picoxr.com/document/pico-cli/quickstart-unity/">Unity 快速开始</a>：智能体自动化与项目配置。</li>
+<li><a href="https://developer.picoxr.com/document/unity-openxr/haptic/">PICO OpenXR 触觉反馈</a>：通用脉冲振动能力。</li>
+<li><a href="https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples">Unity XRI 官方示例</a>：交互、世界空间 UI 和版本配套。</li>
+<li><a href="https://coplaydev.github.io/unity-mcp/getting-started/install">MCP for Unity</a>和<a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender</a>：编辑器与资产处理自动化。</li>
+<li><a href="https://docs.openclaw.ai/platforms/windows">OpenClaw Windows</a>、<a href="https://docs.openclaw.ai/gateway/openai-http-api">聊天 HTTP 接口</a>、<a href="https://docs.openclaw.ai/providers/alibaba">百炼模型服务</a>。</li>
+<li><a href="https://help.aliyun.com/zh/model-studio/real-time-speech-recognition-user-guide">百炼实时语音识别</a>和<a href="https://help.aliyun.com/zh/model-studio/cosyvoice-websocket-api/">CosyVoice WebSocket</a>。</li>
+<li><a href="https://polyhaven.com/a/snow_02">Snow 02</a>、<a href="https://polyhaven.com/a/snow_field_puresky">Snow Field Pure Sky</a>、<a href="https://polyhaven.com/a/snowy_field">Snowy Field</a>、<a href="https://polyhaven.com/a/pine_tree_01">Pine Tree 01</a>：首版素材候选。</li>
+</ol>
+</section>
+<footer>本文针对最快形成测试作品的范围编写。方案中的画质、舒适度、帧率和对话延迟都需在目标 Y9000P 与 PICO 4 上实测；原项目书中的指标没有作为本次验收结果。</footer>
+</main></body></html>

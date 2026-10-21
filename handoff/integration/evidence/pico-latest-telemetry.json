@@ -1,0 +1,110 @@
+{
+    "utc": "2026-10-21T05:49:08.7650970Z",
+    "platform": "Android",
+    "xrDevice": "OpenXR Display",
+    "screen": "mode_select",
+    "microphone": "Android audio input",
+    "headDevice": "Head Tracking - OpenXR",
+    "headFeatures": "UserPresence,IsTracked,TrackingState,DevicePosition,DeviceRotation,DeviceVelocity,DeviceAngularVelocity,CenterEyePosition,CenterEyeRotation,CenterEyeVelocity,CenterEyeAngularVelocity,LeftEyePosition,LeftEyeRotation,LeftEyeVelocity,LeftEyeAngularVelocity,RightEyePosition,RightEyeRotation,RightEyeVelocity,RightEyeAngularVelocity",
+    "leftHapticRoute": "OpenXR 已提交（待体感）",
+    "rightHapticRoute": "OpenXR 已提交（待体感）",
+    "xrActive": true,
+    "hmdTracked": true,
+    "leftHapticAccepted": false,
+    "rightHapticAccepted": false,
+    "headValid": true,
+    "headTrackedFeature": false,
+    "headPositionAvailable": true,
+    "headRotationAvailable": true,
+    "inputSystemTracked": false,
+    "trackingFlags": 15,
+    "inputTrackingFlags": 15,
+    "coachState": "Idle",
+    "activeMicrophone": "",
+    "coachWakeRequests": 0,
+    "microphoneRms": 0.0,
+    "coachResponseCode": 0,
+    "headLocalPosition": {
+        "x": -0.03077608346939087,
+        "y": 1.670180320739746,
+        "z": -0.07420562952756882
+    },
+    "skierPosition": {
+        "x": 3.0342800617218019,
+        "y": -77.80036163330078,
+        "z": 599.0221557617188
+    },
+    "headLocalRotation": {
+        "x": -0.07321950793266297,
+        "y": 0.9892410635948181,
+        "z": 0.015458555892109871,
+        "w": -0.1257065385580063
+    },
+    "fps": 89.2425765991211,
+    "leftHapticRequests": 52,
+    "rightHapticRequests": 27,
+    "left": {
+        "name": "PICO4 Touch Controller OpenXR",
+        "valid": true,
+        "tracked": true,
+        "primary": false,
+        "secondary": false,
+        "gripButton": false,
+        "trigger": 0.0,
+        "grip": 0.0,
+        "battery": 4.0,
+        "stick": {
+            "x": 0.0,
+            "y": 0.0
+        },
+        "position": {
+            "x": -1.598907709121704,
+            "y": 1.4670661687850953,
+            "z": -0.4055660367012024
+        },
+        "rotation": {
+            "x": -0.05381755530834198,
+            "y": -0.19673188030719758,
+            "z": -0.6630371809005737,
+            "w": -0.72026526927948
+        },
+        "primaryPresses": 0,
+        "secondaryPresses": 4,
+        "triggerPresses": 18,
+        "gripPresses": 11,
+        "movementSamples": 2852,
+        "hapticSupported": true
+    },
+    "right": {
+        "name": "PICO4 Touch Controller OpenXR",
+        "valid": true,
+        "tracked": true,
+        "primary": false,
+        "secondary": false,
+        "gripButton": false,
+        "trigger": 0.0,
+        "grip": 0.0,
+        "battery": 4.0,
+        "stick": {
+            "x": 0.0,
+            "y": 0.0
+        },
+        "position": {
+            "x": 0.25545307993888857,
+            "y": 0.7061011791229248,
+            "z": 0.19188934564590455
+        },
+        "rotation": {
+            "x": 0.06553696095943451,
+            "y": 0.09401045739650727,
+            "z": -0.6077661514282227,
+            "w": -0.7858036160469055
+        },
+        "primaryPresses": 0,
+        "secondaryPresses": 0,
+        "triggerPresses": 14,
+        "gripPresses": 8,
+        "movementSamples": 2571,
+        "hapticSupported": true
+    }
+}

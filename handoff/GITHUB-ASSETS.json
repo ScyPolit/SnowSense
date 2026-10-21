@@ -1,0 +1,88 @@
+{
+  "repository": "ScyPolit/SnowSense",
+  "visibility": "private",
+  "tag": "v0.3.0",
+  "release_url": "https://github.com/ScyPolit/SnowSense/releases/tag/v0.3.0",
+  "source": "Unity game and isolated design project, bridge, docs, licenses, screenshots and verification materials are tracked in this repository",
+  "local_only": "Credentials, environment files, caches, runtime logs and third-party software installations are excluded",
+  "assets": [
+    {
+      "name": "SnowSense-0.3.0-Design-v003.zip",
+      "source": "handoff/release/SnowSense-0.3.0-Design-v003.zip",
+      "bytes": 196801676,
+      "sha256": "fdc6173c56174fe1bb87f786805a6cf01fb3c6cab6bc58ac725ff2ac77d22caa"
+    },
+    {
+      "name": "SnowSense-0.3.0-PICO4.apk",
+      "source": "handoff/release/SnowSense-0.3.0-PICO4.apk",
+      "bytes": 84287147,
+      "sha256": "81bfeb5f05f2145e93e0927f8feebe4bbfd6991e508efb6aafa50bb7eb0344be"
+    },
+    {
+      "name": "SnowSense-0.3.0-source.zip",
+      "source": "handoff/release/SnowSense-0.3.0-source.zip",
+      "bytes": 72041287,
+      "sha256": "d79a4dc55ac3bd38a823d48ab0f82143798186442266c28e891f9820a7f0f2b0"
+    },
+    {
+      "name": "SnowSense-0.3.0-verification.zip",
+      "source": "handoff/release/SnowSense-0.3.0-verification.zip",
+      "bytes": 8090156,
+      "sha256": "710ffa891fa25d2e4c7c3c9c9198b481c22a087d8feb298b9e99647323eea7b8"
+    },
+    {
+      "name": "SnowSense-0.3.0-Windows.zip",
+      "source": "handoff/release/SnowSense-0.3.0-Windows.zip",
+      "bytes": 100164182,
+      "sha256": "6718e65184371d9e5465cb631edf81e396d6f6c91b0e9b5333084adccf0d4d60"
+    },
+    {
+      "name": "SnowSense-Presentation-v001.unitypackage",
+      "source": "handoff/design/v001/SnowSense-Presentation-v001.unitypackage",
+      "bytes": 34055839,
+      "sha256": "e0d38e141256162e01a2f41341adc6f1d0330c9360011c344947c1b8371d8fcc"
+    },
+    {
+      "name": "SnowSense-Presentation-v001-source.zip",
+      "source": "handoff/design/v001/SnowSense-Presentation-v001-source.zip",
+      "bytes": 33664496,
+      "sha256": "6fa0b158a30e8fc520445e5cda12d1402b9612cc987a9e8c2b36572af9cebaad"
+    },
+    {
+      "name": "SnowSense-Presentation-v002.unitypackage",
+      "source": "handoff/design/v002/SnowSense-Presentation-v002.unitypackage",
+      "bytes": 37754337,
+      "sha256": "197edc1dbb8387c784c26ece1e7f513c29d59f70dd48b9ebe0b985f7d68be859"
+    },
+    {
+      "name": "SnowSense-Presentation-v003.unitypackage",
+      "source": "handoff/design/v003/SnowSense-Presentation-v003.unitypackage",
+      "bytes": 36699722,
+      "sha256": "b2552a4b99c9ac89be1131b3b9edfc89ce02d96c8295056b3e8b583acee06355"
+    },
+    {
+      "name": "SnowSense-DesignPreview-v003-source.zip",
+      "source": "handoff/design/v003/SnowSense-DesignPreview-v003-source.zip",
+      "bytes": 38113908,
+      "sha256": "7166b25608937e8604fe37f59fa00b700e61a397dee9230e85529e49553b3669"
+    },
+    {
+      "name": "SnowSense-DesignPreview-v003-Windows.zip",
+      "source": "handoff/design/v003/SnowSense-DesignPreview-v003-Windows.zip",
+      "bytes": 76060996,
+      "sha256": "c49c8ae831d3908aa909bd3e6ab4eb99abf4a5b851e447ddfaf9531e8f95b222"
+    },
+    {
+      "name": "SHA256.json",
+      "source": "handoff/release/SHA256.json",
+      "bytes": 884,
+      "sha256": "c30f101747a15ca966f21f5cbb678fc9160a28f12197fabd4e2ad07cc91f05a9"
+    },
+    {
+      "name": "VALIDATION.json",
+      "source": "handoff/release/VALIDATION.json",
+      "bytes": 2149,
+      "sha256": "c7280e2646b6cbbaa10814334d4ab9f0095906cfcf1c5984ac969505bf7a5f67"
+    }
+  ]
+}

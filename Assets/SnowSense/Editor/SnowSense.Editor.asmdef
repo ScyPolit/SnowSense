@@ -1,0 +1,7 @@
+{
+  "name": "SnowSense.Editor",
+  "rootNamespace": "SnowSense.Editor",
+  "references": ["SnowSense.Runtime", "SnowSense.Presentation", "Unity.InputSystem", "Unity.ugui", "Unity.TextMeshPro", "Unity.XR.CoreUtils", "Unity.XR.Management", "Unity.XR.Management.Editor", "Unity.XR.OpenXR", "Unity.XR.OpenXR.Editor", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}
