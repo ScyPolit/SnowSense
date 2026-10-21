@@ -21,32 +21,32 @@
     {
       "name": "SnowSense-0.4.0-source.zip",
       "source": "handoff/release/SnowSense-0.4.0-source.zip",
-      "bytes": 120151033,
-      "sha256": "bcc1f49f8ffa18806cd2b1a6e958c3e4e82b4d8a0a772a53806ed9f772c950d3"
+      "bytes": 120157750,
+      "sha256": "84e18cb45b0114620e738974d7bd1e961b6a8341ef7973bba66acf87b35ec9a1"
     },
     {
       "name": "SnowSense-0.4.0-verification.zip",
       "source": "handoff/release/SnowSense-0.4.0-verification.zip",
-      "bytes": 10527265,
-      "sha256": "2b9052181473eebf95972b5fe6504cf066fb9cd9349cd4e40dcd2c47c260c08e"
+      "bytes": 10527223,
+      "sha256": "c58997e27123b0a1b6dea4bf49632c28164ccc6b588047c3fdd86f62b3e027e5"
     },
     {
       "name": "SnowSense-0.4.0-Windows.zip",
       "source": "handoff/release/SnowSense-0.4.0-Windows.zip",
-      "bytes": 145168108,
-      "sha256": "f7c8a1fd9d1a5c8988a920871771a701bf09b34716fc9224b518b51d462d52e8"
+      "bytes": 145168095,
+      "sha256": "b2b048752aedf522159a6771886863af4fe837c05adfb99dbf2f1813ed655958"
     },
     {
       "name": "SHA256-0.4.0.json",
       "source": "handoff/release/SHA256-0.4.0.json",
-      "bytes": 909,
-      "sha256": "33a027144674d890ab37a40e41c876c21241334d8da41bac9ccf5a4ce461436e"
+      "bytes": 880,
+      "sha256": "4496549fb16edb241d8c23874b6513dcf07c296ed54d84478b9ea695a3519dbd"
     },
     {
       "name": "VALIDATION-0.4.0.json",
       "source": "handoff/release/VALIDATION-0.4.0.json",
-      "bytes": 1288,
-      "sha256": "8f87e5fde552297e9625c4ded883dfa1c38a3896bd5570b26c671a5d23735e4c"
+      "bytes": 1245,
+      "sha256": "d2d3f3d499354365ca13d8c58b11bd8c03bce1650fac2d2911a6616e9ea9fe32"
     }
   ]
 }

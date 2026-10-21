@@ -82,5 +82,5 @@ with zipfile.ZipFile(DEST / f"SnowSense-{VERSION}-verification.zip", "w", compre
     add_checked(archive,ROOT/"DELIVERY.md","DELIVERY.md")
 import hashlib
 manifest={"version":VERSION,"files":[{"name":p.name,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(DEST.glob(f'SnowSense-{VERSION}-*')) if p.is_file() and p.suffix in {".apk",".zip"}]}
-(DEST/f"SHA256-{VERSION}.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
+(DEST/f"SHA256-{VERSION}.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8",newline="\n")
 print("verification and SHA256 manifest written")

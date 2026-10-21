@@ -13,18 +13,18 @@
     },
     {
       "name": "SnowSense-0.4.0-source.zip",
-      "bytes": 120151033,
-      "sha256": "bcc1f49f8ffa18806cd2b1a6e958c3e4e82b4d8a0a772a53806ed9f772c950d3"
+      "bytes": 120157750,
+      "sha256": "84e18cb45b0114620e738974d7bd1e961b6a8341ef7973bba66acf87b35ec9a1"
     },
     {
       "name": "SnowSense-0.4.0-verification.zip",
-      "bytes": 10527265,
-      "sha256": "2b9052181473eebf95972b5fe6504cf066fb9cd9349cd4e40dcd2c47c260c08e"
+      "bytes": 10527223,
+      "sha256": "c58997e27123b0a1b6dea4bf49632c28164ccc6b588047c3fdd86f62b3e027e5"
     },
     {
       "name": "SnowSense-0.4.0-Windows.zip",
-      "bytes": 145168108,
-      "sha256": "f7c8a1fd9d1a5c8988a920871771a701bf09b34716fc9224b518b51d462d52e8"
+      "bytes": 145168095,
+      "sha256": "b2b048752aedf522159a6771886863af4fe837c05adfb99dbf2f1813ed655958"
     }
   ]
 }
