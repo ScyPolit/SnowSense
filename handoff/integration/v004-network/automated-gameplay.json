@@ -1,0 +1,165 @@
+{
+    "kind": "automated desktop gameplay, not physical XR acceptance",
+    "checks": [
+        {
+            "name": "integrated_scene_references",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "launch_requires_new_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "both_sticks_independently_control_body",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "opposing_sticks_balance",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_length_not_fixed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "backward_planted_stroke_produces_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "stationary_or_virtual_motion_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "airborne_pole_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "forward_recovery_no_propulsion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tracking_jump_no_impulse",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "zero_load_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "flat_pole_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "real_tip_clearance_independent_of_virtual_slope",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "planted_pole_has_drag_without_grip_button",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "forward_plant_increases_drag",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_drag_turns_left_and_left_stroke_turns_right",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "balanced_poles_do_not_turn",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_settings",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "body_source_joystick",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "body_source_headset",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "body_source_none",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_equipment",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "equipment_all_mountain",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "equipment_carving",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "equipment_racing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_main_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "coach_executes_equipment_navigation",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "coach_rejects_unknown_mode",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "live_coach_queues_competition_until_calibrated",
+            "passed": true,
+            "detail": "HTTP=200, state=Thinking, screen=Calibration, reply=已选择目标模式，请先完成本次方向和高度校准。"
+        },
+        {
+            "name": "live_coach_changes_real_screen",
+            "passed": true,
+            "detail": "HTTP=200, state=Thinking, screen=Equipment, reply=已打开滑雪装备。"
+        },
+        {
+            "name": "manual_navigation_cancels_pending_action",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

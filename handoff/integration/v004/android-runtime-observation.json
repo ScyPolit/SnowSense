@@ -1,0 +1,11 @@
+{
+  "pid": "13080",
+  "created_utc": "2026-10-21T10:54:27.742879+00:00",
+  "observed_log_lines": 686,
+  "selected_error_hits": 0,
+  "selected_errors": [],
+  "scope": "Snapshot of current native process log buffer, not an endurance test.",
+  "egl_frame_timestamp_query_warnings": 87,
+  "session_paused_in_snapshot": true,
+  "interpretation": "No selected managed/fatal errors in startup snapshot; EGL frame-timestamp queries reported EGL_BAD_ACCESS. No current active-session or sustained-performance conclusion is derived from this paused snapshot."
+}

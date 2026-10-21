@@ -1,0 +1,8 @@
+{
+  "candidate_files": 2239,
+  "total_bytes": 580144293,
+  "known_secret_hits": 0,
+  "files_over_100MiB": [],
+  "passed": true,
+  "scope": "Git tracked and nonignored untracked files, compared against local provider and gateway secrets; secret values never emitted."
+}

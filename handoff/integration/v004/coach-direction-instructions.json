@@ -1,0 +1,13 @@
+{
+  "http_status": 200,
+  "response": {
+    "state": "online",
+    "reply": "先让双杆竖直触地（当前已校准就绪）。移动方向与撑杖方向相反：想前进就把杆往后撑，往后退就向前推杆，向右移动就向左撑杆，向左移动就向右撑杆；斜着撑即可斜向移动。每次推动后先把杆抬离雪面再回杆，悬空回杆不会产生推力。想停下可用静止植杖的阻力，前方插杖减速，扳机是紧急刹车。摇杆可另外控制模拟身体倾角。",
+    "error": null,
+    "request_id": "d6eb0733-8576-4753-b953-1a6a57c19c94",
+    "model": "openclaw/ski-coach",
+    "action": null
+  },
+  "passed": true,
+  "review": "Returned explanation correctly maps all four grounded stroke reactions and airborne recovery; no UI action."
+}

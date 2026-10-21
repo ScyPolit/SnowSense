@@ -45,7 +45,7 @@ namespace SnowSense.Presentation.Preview
             Application.Quit(1);
         }
         private void OnDestroy() { if (root) root.CommandRequested -= Respond; }
-        [Serializable] private sealed class Payload { public string screen, mode, trackId, posture; public float steerSensitivity = -1, hapticIntensity = -1, masterVolume = -1; public int comfortLevel = -1; public bool voiceEnabled; }
+        [Serializable] private sealed class Payload { public string screen, mode, trackId, posture, bodyControl, equipmentId; public float steerSensitivity = -1, hapticIntensity = -1, masterVolume = -1, poleStrength=-1; public int comfortLevel = -1; public bool voiceEnabled; }
         private void Respond(string command, string json)
         {
             commandCount++;
@@ -61,6 +61,11 @@ namespace SnowSense.Presentation.Preview
                 case "restart_session": state.screen = "calibration"; break;
                 case "return_to_menu": state.screen = "main_menu"; break;
                 case "recalibrate": state.screen = "calibration"; break;
+                case "calibrate_direction": state.directionReady=true; state.heightReady=false; state.calibrationReady=false; state.calibrationMessage="设计预览：方向已记录，请将双杖竖直触地"; break;
+                case "calibrate_height": state.heightReady=state.directionReady; state.calibrationReady=state.heightReady; state.leftPoleLength=1.12f; state.rightPoleLength=1.16f; state.measuredEyeHeight=1.65f; state.calibrationMessage="设计预览：展示测量值，未连接真实设备"; break;
+                case "select_equipment": state.settings.equipmentId=data.equipmentId; break;
+                case "run_device_test": state.screen="device_test"; state.subtitle="设计预览：外设数据由主工程提供；此处未连接头显和手柄"; break;
+                case "test_haptic_left": case "test_haptic_right": state.subtitle="设计预览：不会发出真实振动"; break;
                 case "test_microphone": state.microphoneStatus = "unavailable"; break;
                 case "toggle_coach": state.coachState = "offline"; state.subtitle = "设计预览：AI 服务未连接。"; break;
                 case "update_settings":
@@ -68,8 +73,10 @@ namespace SnowSense.Presentation.Preview
                     if (data.steerSensitivity >= 0) state.settings.steerSensitivity = data.steerSensitivity;
                     if (data.hapticIntensity >= 0) state.settings.hapticIntensity = data.hapticIntensity;
                     if (data.masterVolume >= 0) state.settings.masterVolume = data.masterVolume;
+                    if(data.poleStrength>=0) state.settings.poleStrength=Mathf.Clamp(data.poleStrength,.5f,2);
                     if (json.Contains("voiceEnabled")) state.settings.voiceEnabled = data.voiceEnabled;
                     if (!string.IsNullOrEmpty(data.posture)) state.settings.posture = data.posture;
+                    if (!string.IsNullOrEmpty(data.bodyControl)) state.settings.bodyControl = data.bodyControl;
                     break;
             }
             root.ApplyState(JsonUtility.ToJson(state));
@@ -84,7 +91,7 @@ namespace SnowSense.Presentation.Preview
         private void SetDemoTelemetry()
         {
             state.speedKmh = 32; state.elapsedSeconds = 78.4f; state.gatesPassed = 6; state.gatesTotal = 12;
-            state.hint = "下一弯向左\n用左摇杆平稳转向";
+            state.hint = "倾角转弯 · 触地撑杖\n可前后左右移，抬杖回杆";
             state.subtitle = "设计预览：此处显示开发方传入的教练字幕。";
             state.coachState = "offline";
         }
@@ -121,6 +128,16 @@ namespace SnowSense.Presentation.Preview
             Capture(Path.Combine(captureDirectory, "competition_hud.png"));
             yield return new WaitForSecondsRealtime(.3f);
             issues += CheckText("competition_hud");
+            foreach(var direction in new[]{"forward","backward","left","right"}) {
+                state.mode="sport";state.coachState="idle";state.subtitle="设计预览：触地撑杖反作用力，抬杖后回杆";
+                state.leftPoleContact=state.rightPoleContact=true;state.poleBrake=.08f;
+                state.poleLongitudinal=direction=="forward"?1.5f:direction=="backward"?-1.5f:0;
+                state.poleLateral=direction=="right"?1.5f:direction=="left"?-1.5f:0;
+                root.ApplyState(JsonUtility.ToJson(state));Canvas.ForceUpdateCanvases();yield return new WaitForEndOfFrame();
+                issues+=CheckText("pole_"+direction);Capture(Path.Combine(captureDirectory,"pole_"+direction+".png"));
+            }
+            state.poleLongitudinal=state.poleLateral=state.poleBrake=0;
+            checks+="PASS: Four signed pole-force directions captured without text overflow\n";
             state.screen = "skiing";
             foreach (var coach in new[] { "idle", "connecting", "listening", "transcribing", "thinking", "speaking", "cancelled", "offline", "error", "unknown_new_state" })
             {
@@ -132,6 +149,32 @@ namespace SnowSense.Presentation.Preview
                 Capture(Path.Combine(captureDirectory, "coach_" + coach + ".png"));
             }
             checks += "PASS: All 9 contract coach states + unknown fallback\n";
+            foreach(var source in new[]{"joystick","headset","none"}) {
+                state.screen="settings"; state.settings.bodyControl=source; root.ApplyState(JsonUtility.ToJson(state)); UpdateBackground();
+                Canvas.ForceUpdateCanvases(); yield return new WaitForEndOfFrame(); issues+=CheckText("body_"+source); Capture(Path.Combine(captureDirectory,"body_"+source+".png"));
+            }
+            foreach(var step in new[]{"pending","direction","ready"}) {
+                state.screen="calibration"; state.directionReady=step!="pending"; state.heightReady=step=="ready"; state.calibrationReady=state.heightReady;
+                state.leftPoleLength=1.12f; state.rightPoleLength=1.16f; state.measuredEyeHeight=1.65f;
+                state.calibrationMessage=step=="pending"?"设计预览：请先记录方向":step=="direction"?"设计预览：方向已记录，请将双杖竖直触地":"设计预览：左右杆长测量完成";
+                root.ApplyState(JsonUtility.ToJson(state)); UpdateBackground(); Canvas.ForceUpdateCanvases(); yield return new WaitForEndOfFrame(); issues+=CheckText("calibration_"+step); Capture(Path.Combine(captureDirectory,"calibration_"+step+".png"));
+                if(root.calibrationConfirm.interactable!=state.calibrationReady) throw new InvalidOperationException("Calibration confirmation gate mismatch");
+            }
+            foreach(var id in new[]{"all_mountain","carving","racing"}) {
+                state.screen="equipment";state.settings.equipmentId=id;root.ApplyState(JsonUtility.ToJson(state));UpdateBackground();Canvas.ForceUpdateCanvases();yield return new WaitForEndOfFrame();issues+=CheckText("equipment_"+id);Capture(Path.Combine(captureDirectory,"equipment_"+id+".png"));
+            }
+            checks+="PASS: Three body sources, three calibration stages and three equipment selections\n";
+            state.screen="settings";
+            foreach(var strength in new[]{.5f,1f,2f}) {
+                state.settings.poleStrength=strength;root.ApplyState(JsonUtility.ToJson(state));UpdateBackground();Canvas.ForceUpdateCanvases();yield return new WaitForEndOfFrame();
+                string name=strength<1?"min":strength>1?"max":"default";
+                issues+=CheckText("pole_strength_"+name);Capture(Path.Combine(captureDirectory,"pole_strength_"+name+".png"));
+            }
+            int beforeStrength=commandCount;root.poleStrength.value=1.6f;
+            if(commandCount!=beforeStrength+1 || Mathf.Abs(state.settings.poleStrength-1.6f)>.001f) throw new InvalidOperationException("Pole strength slider range or patch failure");
+            state.settings.poleStrength=1;root.ApplyState(JsonUtility.ToJson(state));
+            if(commandCount!=beforeStrength+1) throw new InvalidOperationException("Pole strength feedback loop");
+            checks+="PASS: Pole strength 0.50x/1.00x/2.00x states; slider accepts >1 without feedback loops\n";
             if (root.screens.Length > 2)
             {
                 state.screen = "settings";
@@ -232,7 +275,7 @@ namespace SnowSense.Presentation.Preview
                 Destroy(instance); yield return null;
             }
             Destroy(floor); Destroy(material);
-            checks += "PASS: 2 environment views, 6 production asset views and pine LOD1/LOD2 captured from actual meshes\n";
+            checks += "PASS: 2 environment views, 11 production asset views and pine LOD1/LOD2 captured from actual meshes\n";
         }
         private string CheckText(string screen)
         {

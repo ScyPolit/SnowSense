@@ -1,10 +1,19 @@
 """Package only redistributable project sources; reject known local secrets."""
 import json
+import argparse
+import re
 from pathlib import Path
 import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--version',default='0.4.0')
+parser.add_argument('--evidence',default='handoff/integration/v004')
+args=parser.parse_args()
+if not re.fullmatch(r'\d+\.\d+\.\d+',args.version):
+    raise ValueError('Version must be numeric major.minor.patch')
+VERSION=args.version
 DEST = ROOT / "handoff" / "release"
 DEST.mkdir(parents=True, exist_ok=True)
 blocked = {"Library", "Temp", "Logs", "obj", "Builds", ".venv", ".secrets", "__pycache__", ".pytest_cache", ".git"}
@@ -29,7 +38,7 @@ def add_checked(archive, path, name):
         raise RuntimeError(f"Secret detected; refusing export: {path.relative_to(ROOT)}")
     archive.writestr(name, data)
 
-source = DEST / "SnowSense-0.3.0-source.zip"
+source = DEST / f"SnowSense-{VERSION}-source.zip"
 with zipfile.ZipFile(source, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
     for directory in ["Assets", "Packages", "ProjectSettings", "scripts", "voice-bridge", "docs"]:
         for path in sorted((ROOT / directory).rglob("*")):
@@ -46,7 +55,7 @@ with zipfile.ZipFile(source, "w", compression=zipfile.ZIP_DEFLATED, compressleve
 print("source:", source.name, source.stat().st_size)
 windows = ROOT / "Builds/Windows"
 if (windows / "SnowSense.exe").exists():
-    package = DEST / "SnowSense-0.3.0-Windows.zip"
+    package = DEST / f"SnowSense-{VERSION}-Windows.zip"
     with zipfile.ZipFile(package, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(windows.rglob("*")):
             if (path.is_file()
@@ -61,16 +70,17 @@ if apk.exists():
     data = apk.read_bytes()
     if any(secret in data for secret in secrets):
         raise RuntimeError("Secret detected in APK")
-    shutil.copy2(apk, DEST / "SnowSense-0.3.0-PICO4.apk")
+    shutil.copy2(apk, DEST / f"SnowSense-{VERSION}-PICO4.apk")
     print("apk:", apk.stat().st_size)
-evidence = ROOT / "handoff/integration/evidence"
-with zipfile.ZipFile(DEST / "SnowSense-0.3.0-verification.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-    for relative in ["automated-gameplay.json", "offline/automated-gameplay.json", "network/automated-gameplay.json", "physical-acceptance.json", "performance-observation.json", "speech-loops.json", "pico-final-stereo.png", "pcvr-telemetry.json", "pico-final-telemetry.json", "integrated-sport.png", "integrated-tutorial.png", "integrated-competition.png", "integrated-competition-results.png"]:
-        path=evidence/relative
-        if path.is_file():
-            add_checked(archive,path,relative)
+evidence = ROOT / args.evidence
+if not evidence.is_dir():
+    raise RuntimeError('Versioned verification directory is required')
+with zipfile.ZipFile(DEST / f"SnowSense-{VERSION}-verification.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+    for path in sorted(evidence.rglob('*')):
+        if path.is_file() and include(path):
+            add_checked(archive,path,path.relative_to(evidence).as_posix())
     add_checked(archive,ROOT/"DELIVERY.md","DELIVERY.md")
 import hashlib
-manifest={"files":[{"name":p.name,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(DEST.iterdir()) if p.is_file() and p.suffix in {".apk",".zip"}]}
-(DEST/"SHA256.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
+manifest={"version":VERSION,"files":[{"name":p.name,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(DEST.glob(f'SnowSense-{VERSION}-*')) if p.is_file() and p.suffix in {".apk",".zip"}]}
+(DEST/f"SHA256-{VERSION}.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
 print("verification and SHA256 manifest written")

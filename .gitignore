@@ -45,6 +45,8 @@ __pycache__/
 /tools/openclaw/*
 !/tools/openclaw/openclaw-local.cmd
 /design-import-check/
+/design-import-check-v004/
+/handoff/integration/v004-pcvr/device-samples.json
 /tmp-essential-extract/
 /*.tgz
 /*.unitypackage

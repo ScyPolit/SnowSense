@@ -18,6 +18,10 @@ namespace SnowSense.Presentation
         }
         private void Changed(float value)
         {
+            if(root && field=="poleStrength") {
+                root.RequestCommand("update_settings", "{\"poleStrength\":" + Mathf.Clamp(value,.5f,2).ToString("0.000",CultureInfo.InvariantCulture) + "}");
+                return;
+            }
             if (root && (field == "steerSensitivity" || field == "hapticIntensity" || field == "masterVolume"))
                 root.RequestCommand("update_settings", "{\"" + field + "\":" + Mathf.Clamp01(value).ToString("0.000", CultureInfo.InvariantCulture) + "}");
         }

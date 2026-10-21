@@ -1,0 +1,215 @@
+{
+    "contract": "0.4.0-additive",
+    "prefabs": [
+        {
+            "path": "Assets/Presentation/Prefabs/Alpine01Visual.prefab",
+            "guid": "7da81868214d65c4aaabe69a0d21f5e1",
+            "renderers": 613,
+            "materials": 11,
+            "allLodTriangles": 1784996,
+            "colliders": 0,
+            "lodGroups": 128,
+            "boundsSizeMetres": {
+                "x": 3844.800048828125,
+                "y": 527.19091796875,
+                "z": 2486.199951171875
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/GateVisual.prefab",
+            "guid": "f365d6ae7ca34224091db1a3bc674dd6",
+            "renderers": 4,
+            "materials": 2,
+            "allLodTriangles": 184,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 8.039999961853028,
+                "y": 2.299999952316284,
+                "z": 0.040000010281801227
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/MainMenuVisual.prefab",
+            "guid": "8a6a9e9ef24482d46b071ab17a752bed",
+            "renderers": 165,
+            "materials": 9,
+            "allLodTriangles": 417364,
+            "colliders": 0,
+            "lodGroups": 28,
+            "boundsSizeMetres": {
+                "x": 1965.0,
+                "y": 398.080078125,
+                "z": 1725.0
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/PineTreeVisual.prefab",
+            "guid": "3772e24cd2f9f684f96b05917236a428",
+            "renderers": 3,
+            "materials": 1,
+            "allLodTriangles": 6784,
+            "colliders": 0,
+            "lodGroups": 1,
+            "boundsSizeMetres": {
+                "x": 4.678896903991699,
+                "y": 8.0,
+                "z": 4.6280035972595219
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Pole-all_mountain.prefab",
+            "guid": "0242a9a375893a2429a8b5f5abb54db3",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Pole-carving.prefab",
+            "guid": "199efa66decee714aaab1ed58dba4d9a",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Pole-racing.prefab",
+            "guid": "0d1fe1d2bfe9efa4d89f93bd5b0c96b6",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/PoleVisual.prefab",
+            "guid": "40f388edcfdee9d4f866e74df32d9198",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/PresentationRoot.prefab",
+            "guid": "c0a0ed2c7b882e941aab171ee49a8876",
+            "renderers": 0,
+            "materials": 0,
+            "allLodTriangles": 0,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/RockVisual.prefab",
+            "guid": "a68eb108a9d938145bee4f468ce0409a",
+            "renderers": 1,
+            "materials": 1,
+            "allLodTriangles": 140,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 3.8916406631469728,
+                "y": 2.6826059818267824,
+                "z": 2.6886017322540285
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/SafetyFenceVisual.prefab",
+            "guid": "de16cde5d4f41754498fbf3119f61b96",
+            "renderers": 1,
+            "materials": 2,
+            "allLodTriangles": 712,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.04500000923871994,
+                "y": 1.2999999523162842,
+                "z": 12.045000076293946
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Ski-all_mountain.prefab",
+            "guid": "d333b9988584a6147a47e1886f82ee8d",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.12736859917640687,
+                "y": 0.3043510317802429,
+                "z": 1.7599999904632569
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Ski-carving.prefab",
+            "guid": "a9e4b42705c8fe14da1debb1e5857d45",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.14392651617527009,
+                "y": 0.3043510317802429,
+                "z": 1.6799999475479127
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Ski-racing.prefab",
+            "guid": "21759078e3302be46859a0e863a980a4",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.11463173478841782,
+                "y": 0.3043510317802429,
+                "z": 1.8799999952316285
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/SkiVisual.prefab",
+            "guid": "85bb216ed71c1cb419b4d0347e4bf336",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.12736859917640687,
+                "y": 0.3043510317802429,
+                "z": 1.7599999904632569
+            }
+        }
+    ]
+}

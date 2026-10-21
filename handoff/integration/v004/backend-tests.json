@@ -1,0 +1,8 @@
+{
+  "command": "python -m pytest -q tests",
+  "tests": 45,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "created_utc": "2026-10-21T10:51:28.635472+00:00"
+}

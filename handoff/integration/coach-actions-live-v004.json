@@ -1,0 +1,51 @@
+[
+  {
+    "utterance": "帮我打开滑雪装备",
+    "http": 200,
+    "seconds": 7.22,
+    "response": {
+      "state": "online",
+      "reply": "正在打开滑雪装备页面。",
+      "error": null,
+      "request_id": "c4700f27-af60-4e08-8aaa-df67270e9988",
+      "model": "openclaw/ski-coach",
+      "action": {
+        "name": "navigate",
+        "mode": null,
+        "screen": "equipment",
+        "equipmentId": null
+      }
+    }
+  },
+  {
+    "utterance": "帮我开一场竞技模式",
+    "http": 200,
+    "seconds": 2.89,
+    "response": {
+      "state": "online",
+      "reply": "好的，正在为你开启竞技模式。",
+      "error": null,
+      "request_id": "2b288ac2-d48a-4fda-b70e-fed11730cf13",
+      "model": "openclaw/ski-coach",
+      "action": {
+        "name": "start_mode",
+        "mode": "competition",
+        "screen": null,
+        "equipmentId": null
+      }
+    }
+  },
+  {
+    "utterance": "不要开始比赛，告诉我怎么刹车",
+    "http": 200,
+    "seconds": 4.66,
+    "response": {
+      "state": "online",
+      "reply": "不开始比赛。减速做法：将雪杖插向身体前方（ ahead 的雪面），手臂稳定顶住，速度会明显下降；需要紧急停下时直接按下手柄上的扳机刹车。注意别在身体侧后方撑杖，那是加速动作。",
+      "error": null,
+      "request_id": "723d6d51-0854-4c94-a368-c0f93e79c613",
+      "model": "openclaw/ski-coach",
+      "action": null
+    }
+  }
+]

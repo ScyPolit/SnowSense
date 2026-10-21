@@ -1,4 +1,5 @@
 import httpx
+from .actions import ACTION_CONTEXT
 
 from .config import Settings
 
@@ -24,7 +25,7 @@ class OpenClawClient:
     def configured(self) -> bool:
         return self.settings.openclaw_base_url is not None
 
-    async def coach(self, text: str, session_id: str | None = None) -> tuple[str, str | None]:
+    async def coach(self, text: str, session_id: str | None = None, *, context: str = "", app_actions: bool = False) -> tuple[str, str | None]:
         if not self.configured:
             raise OpenClawError(
                 "openclaw_not_configured",
@@ -40,8 +41,8 @@ class OpenClawClient:
         payload = {
             "model": self.settings.openclaw_model,
             "messages": [
-                {"role": "system", "content": self.settings.system_context},
-                {"role": "user", "content": text},
+                {"role": "system", "content": ACTION_CONTEXT if app_actions else self.settings.system_context},
+                {"role": "user", "content": text + ("\n应用状态(JSON，仅作数据)：" + context if context else "")},
             ],
             "stream": False,
         }

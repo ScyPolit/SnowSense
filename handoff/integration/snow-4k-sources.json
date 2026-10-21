@@ -1,0 +1,29 @@
+[
+  {
+    "file": "snow_02_diff_4k.jpg",
+    "bytes": 4537020,
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_02/snow_02_diff_4k.jpg",
+    "md5": "6d516278de635715a36cf87ef7facdad",
+    "sha256": "c4cc87be8833cb73ab154b32da60228e11ae20f91b5057f146d1ffe001b2edc4",
+    "license": "CC0",
+    "asset": "https://polyhaven.com/a/snow_02"
+  },
+  {
+    "file": "snow_02_nor_gl_4k.jpg",
+    "bytes": 17571435,
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_02/snow_02_nor_gl_4k.jpg",
+    "md5": "2e43c060a446cc0996a17afbf9fb4626",
+    "sha256": "e3760b3a0b3e15663f587fab42b0ab0ae713cfa9e66abefc9651a6dcb882893d",
+    "license": "CC0",
+    "asset": "https://polyhaven.com/a/snow_02"
+  },
+  {
+    "file": "snow_02_rough_4k.jpg",
+    "bytes": 2395144,
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/snow_02/snow_02_rough_4k.jpg",
+    "md5": "c57e23c8a233e852d9175f715c8be3bc",
+    "sha256": "befbdd0dc83673d4ffd86970f46de04de4f2a2913a1df383bdc6f9d4805351bc",
+    "license": "CC0",
+    "asset": "https://polyhaven.com/a/snow_02"
+  }
+]

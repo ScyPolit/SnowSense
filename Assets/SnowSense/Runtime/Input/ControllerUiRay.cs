@@ -55,7 +55,7 @@ namespace SnowSense.Input
                 pressed = drag = null;
             }
             held = down;
-            if (!left && devices.ConfirmPressed && hover) ExecuteEvents.ExecuteHierarchy(hover, pointer, ExecuteEvents.submitHandler);
+            if (!left && devices.ConfirmPressed && !devices.ConfirmConsumed && hover && (!devices.presentation || devices.presentation.CurrentScreen!="calibration")) ExecuteEvents.ExecuteHierarchy(hover, pointer, ExecuteEvents.submitHandler);
         }
         private void Release()
         {

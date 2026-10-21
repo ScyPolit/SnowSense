@@ -1,0 +1,30 @@
+{
+  "version": "0.4.0",
+  "files": [
+    {
+      "name": "SnowSense-0.4.0-Design-v004.zip",
+      "bytes": 355150302,
+      "sha256": "34772cd5154b7b693aa39f8b26ff474f0f9082b021b1ced6c918fa0ddb76c0c4"
+    },
+    {
+      "name": "SnowSense-0.4.0-PICO4.apk",
+      "bytes": 95963493,
+      "sha256": "211bdf32c5e918990368f7a37c1d4cd287d4394a048c573f0633b6073726b157"
+    },
+    {
+      "name": "SnowSense-0.4.0-source.zip",
+      "bytes": 120151033,
+      "sha256": "bcc1f49f8ffa18806cd2b1a6e958c3e4e82b4d8a0a772a53806ed9f772c950d3"
+    },
+    {
+      "name": "SnowSense-0.4.0-verification.zip",
+      "bytes": 10527265,
+      "sha256": "2b9052181473eebf95972b5fe6504cf066fb9cd9349cd4e40dcd2c47c260c08e"
+    },
+    {
+      "name": "SnowSense-0.4.0-Windows.zip",
+      "bytes": 145168108,
+      "sha256": "f7c8a1fd9d1a5c8988a920871771a701bf09b34716fc9224b518b51d462d52e8"
+    }
+  ]
+}

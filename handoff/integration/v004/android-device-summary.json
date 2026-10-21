@@ -1,0 +1,37 @@
+{
+  "utc": "2026-10-21T10:52:27.2761560Z",
+  "platform": "Android",
+  "xrDevice": "OpenXR Display",
+  "xrActive": true,
+  "screen": "calibration",
+  "floorOrigin": true,
+  "calibrationReady": false,
+  "leftPoleLength": 0.0,
+  "rightPoleLength": 0.0,
+  "eyeHeight": 0.0,
+  "bodyControl": "Joystick",
+  "poleStrength": 1.0,
+  "poleDrive": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "localPlanarVelocity": {
+    "x": 0.0,
+    "y": 0.0
+  },
+  "coachState": "Idle",
+  "coachWakeRequests": 0,
+  "coachResponseCode": 0,
+  "userPresenceAvailable": true,
+  "userPresent": false,
+  "frameSamples": 0,
+  "meanFrameMs": 0.0,
+  "p95FrameMs": 0.0,
+  "leftHapticRequests": 0,
+  "rightHapticRequests": 0,
+  "leftHapticRoute": "未发送",
+  "rightHapticRoute": "未发送",
+  "leftTracked": true,
+  "rightTracked": true,
+  "scope": "Single latest native sample; physical results are user-confirmed separately. Main-loop timing is not a sustained display/GPU certification."
+}

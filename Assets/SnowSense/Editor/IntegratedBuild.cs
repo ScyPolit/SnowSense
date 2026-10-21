@@ -31,7 +31,7 @@ using UnityEngine.XR.OpenXR.Features.Interactions;
 
 namespace SnowSense.Editor
 {
-    public static class IntegratedBuild
+    public static partial class IntegratedBuild
     {
         const string Scene = "Assets/SnowSense/Scenes/SnowSenseIntegrated.unity";
         const string P = "Assets/Presentation";
@@ -43,8 +43,10 @@ namespace SnowSense.Editor
                 AssetDatabase.ImportPackage(Path.GetFullPath("tmp-essential.unitypackage"), false);
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             }
+            if (!AssetDatabase.LoadAssetAtPath<EquipmentCatalog>("Assets/SnowSense/Settings/EquipmentCatalog.asset")) ResortArtBuilder.Build();
             ConfigureRendering(); ConfigureXR();
-            PlayerSettings.companyName = "SnowSense"; PlayerSettings.productName = "雪境智感"; PlayerSettings.bundleVersion = "0.3.0";
+            PlayerSettings.companyName = "SnowSense"; PlayerSettings.productName = "雪境智感"; PlayerSettings.bundleVersion = "0.4.0";
+            PlayerSettings.Android.bundleVersionCode = 400;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.snowsense.ski");
             PlayerSettings.runInBackground = true; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080;
             PlayerSettings.colorSpace = ColorSpace.Linear;
@@ -68,7 +70,9 @@ namespace SnowSense.Editor
                 pipeline = UniversalRenderPipelineAsset.Create(renderer); AssetDatabase.CreateAsset(pipeline, "Assets/SnowSense/Settings/IntegratedURP.asset");
             }
             bool android = EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android;
-            pipeline.msaaSampleCount = android ? 1 : 4; pipeline.renderScale = android ? 1 : .9f; pipeline.shadowDistance = 70; pipeline.supportsHDR = false;
+            pipeline.msaaSampleCount = 4; pipeline.renderScale = android ? 1 : 1.1f; pipeline.shadowDistance = android ? 55 : 100; pipeline.supportsHDR = false;
+            pipeline.mainLightShadowmapResolution = android ? 2048 : 4096; pipeline.shadowCascadeCount = android ? 2 : 4;
+            pipeline.shadowNormalBias = .6f; pipeline.shadowDepthBias = .7f;
             pipeline.supportsCameraDepthTexture = false; pipeline.supportsCameraOpaqueTexture = false;
             GraphicsSettings.defaultRenderPipeline = pipeline; QualitySettings.renderPipeline = pipeline; QualitySettings.vSyncCount = 0;
             var renderGraph = GraphicsSettings.GetRenderPipelineSettings<RenderGraphSettings>();
@@ -112,13 +116,16 @@ namespace SnowSense.Editor
             var systems = new GameObject("SnowSense Systems");
             var haptics = systems.AddComponent<HapticPolicy>(); var coach = systems.AddComponent<CoachClient>(); var race = systems.AddComponent<GateRace>(); var app = systems.AddComponent<AppController>();
             var ui = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/PresentationRoot.prefab"))).GetComponent<PresentationRoot>();
+            // Save plain objects: saving a connected instance back onto itself can retain orphaned added overrides.
+            PrefabUtility.UnpackPrefabInstance(ui.gameObject, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             AddDeviceTest(ui);
+            AddProductUi(ui);
             var track = new GameObject("TrackRoot"); var builder = track.AddComponent<ProceduralTrackBuilder>();
             builder.SetMaterial(AssetDatabase.LoadAssetAtPath<Material>(P + "/Materials/Snow02-URP.mat")); builder.gateVisualPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/GateVisual.prefab");
             var alpine = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/Alpine01Visual.prefab")); alpine.transform.SetParent(track.transform, false);
             var menu = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/MainMenuVisual.prefab"));
             var skier = new GameObject("Skier XR Origin"); skier.transform.position = new Vector3(0, .12f, 0);
-            var cc = skier.AddComponent<CharacterController>(); cc.height = 1.7f; cc.radius = .32f; cc.center = new Vector3(0, .85f, 0); cc.stepOffset = .25f;
+            var cc = skier.AddComponent<CharacterController>(); cc.height = 1.7f; cc.radius = .32f; cc.center = new Vector3(0, .85f, 0); cc.stepOffset = .25f; cc.minMoveDistance=0;
             var input = skier.AddComponent<SkiInputReader>(); var motor = skier.AddComponent<SkiMotor>(); var xr = skier.AddComponent<XRDeviceBridge>(); xr.presentation = ui; xr.haptics = haptics;
             var origin = skier.AddComponent<XROrigin>(); origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
             var offset = new GameObject("Camera Floor Offset"); offset.transform.SetParent(skier.transform, false); origin.CameraFloorOffsetObject = offset;
@@ -128,6 +135,13 @@ namespace SnowSense.Editor
             pose.rotationInput = new InputActionProperty(new InputAction("Head Rotation", InputActionType.Value, "<XRHMD>/centerEyeRotation", expectedControlType: "Quaternion"));
             pose.trackingStateInput = new InputActionProperty(new InputAction("Head Tracking", InputActionType.Value, "<XRHMD>/trackingState", expectedControlType: "Integer")); xr.poseDriver = pose;
             xr.leftHand = Hand(offset.transform, xr, ui.GetComponent<Canvas>(), true); xr.rightHand = Hand(offset.transform, xr, ui.GetComponent<Canvas>(), false);
+            var poles = skier.AddComponent<PoleSkiController>(); poles.devices = xr; poles.haptics = haptics;
+            poles.leftVisual = xr.leftHand.GetChild(0); poles.rightVisual = xr.rightHand.GetChild(0);
+            var equipment = skier.AddComponent<EquipmentRig>(); equipment.devices = xr; equipment.poles = poles;
+            equipment.catalog = AssetDatabase.LoadAssetAtPath<EquipmentCatalog>("Assets/SnowSense/Settings/EquipmentCatalog.asset");
+            var snowFeedback = skier.AddComponent<SkiSnowFeedback>();
+            snowFeedback.dustMaterial = AssetDatabase.LoadAssetAtPath<Material>(P + "/Materials/SnowDust.mat");
+            snowFeedback.trailMaterial = AssetDatabase.LoadAssetAtPath<Material>(P + "/Materials/SnowTrail.mat");
             var effects = systems.AddComponent<ComfortEffects>(); effects.app = app; effects.input = input; effects.motor = motor;
             var overlay = GameObject.CreatePrimitive(PrimitiveType.Quad); overlay.name = "Comfort vignette and transition"; UnityEngine.Object.DestroyImmediate(overlay.GetComponent<Collider>());
             overlay.transform.SetParent(cameraObject.transform, false); overlay.transform.localPosition = new Vector3(0, 0, .12f); overlay.transform.localScale = new Vector3(1, 1, 1);
@@ -137,6 +151,7 @@ namespace SnowSense.Editor
             for (int i = -1; i <= 1; i += 2)
             {
                 var ski = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/SkiVisual.prefab")); ski.transform.SetParent(skier.transform, false); ski.transform.localPosition = new Vector3(i * .14f, .015f, .22f);
+                if (i < 0) equipment.leftSki = ski.transform; else equipment.rightSki = ski.transform;
             }
             var spawn = new GameObject("SkiSpawn"); spawn.transform.SetParent(track.transform, false); spawn.transform.localPosition = new Vector3(0, .12f, 0);
             app.Configure(ui, motor, input, race, haptics, coach, spawn.transform);
@@ -145,7 +160,7 @@ namespace SnowSense.Editor
             var es = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule)); es.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
             var sun = new GameObject("Sun", typeof(Light)); var light = sun.GetComponent<Light>(); light.type = LightType.Directional; light.intensity = 1.18f; light.color = new Color(1, .945f, .87f); light.shadows = LightShadows.Soft; sun.transform.rotation = Quaternion.Euler(32, -32, 0);
             RenderSettings.sun = light; RenderSettings.skybox = AssetDatabase.LoadAssetAtPath<Material>(P + "/Materials/AlpineSky.mat");
-            RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(.47f, .58f, .67f); RenderSettings.ambientEquatorColor = new Color(.3f, .4f, .49f); RenderSettings.ambientGroundColor = new Color(.17f, .25f, .32f);
+            RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(.7f, .79f, .86f); RenderSettings.ambientEquatorColor = new Color(.55f, .64f, .72f); RenderSettings.ambientGroundColor = new Color(.35f, .44f, .53f);
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = .0009f; RenderSettings.fogColor = new Color(.67f, .77f, .82f);
             EditorSceneManager.SaveScene(scene, Scene); EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Scene, true) };
         }
@@ -159,6 +174,7 @@ namespace SnowSense.Editor
         }
         static void AddDeviceTest(PresentationRoot root)
         {
+            if (root.screens.Any(s => s.key == "device_test")) return;
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(P + "/Fonts/NotoSansSC-Dynamic.asset");
             var panel = UiRect(root.transform, "device_test", 50, 70, 1500, 760); panel.gameObject.AddComponent<Image>().color = new Color(.063f, .141f, .212f, .99f);
             Label(panel, "Title", "外设自检", 40, 15, 1200, 100, 53, font);

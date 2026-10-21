@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-10-21T11:00:51.855054+00:00",
+  "version": "v004",
+  "runtime_qa": "passed",
+  "required_screenshots": 66,
+  "unitypackage_assets": 233,
+  "production_asset_identity": "verified",
+  "independent_import_validation": "passed; Unity AssetDatabase.ImportPackage in a separate project",
+  "scope": "ten integrated pages, three HUD modes, all coach/microphone/button states, geometry and LOD gallery",
+  "physical_acceptance": "separate user confirmation from integrated APK/PCVR; new runtime and hardware checks are recorded separately",
+  "limits": "No CPU/GPU frame-time or sustained-refresh certification; real poles require per-launch calibration; no measured lower-body tracking"
+}

@@ -1,18 +1,18 @@
 {
-    "contract": "0.2.0-frozen",
+    "contract": "0.4.0-additive",
     "prefabs": [
         {
             "path": "Assets/Presentation/Prefabs/Alpine01Visual.prefab",
             "guid": "7da81868214d65c4aaabe69a0d21f5e1",
-            "renderers": 445,
-            "materials": 4,
-            "allLodTriangles": 305804,
+            "renderers": 613,
+            "materials": 11,
+            "allLodTriangles": 1784996,
             "colliders": 0,
             "lodGroups": 128,
             "boundsSizeMetres": {
-                "x": 2681.0,
-                "y": 411.493896484375,
-                "z": 1868.0
+                "x": 3844.800048828125,
+                "y": 527.19091796875,
+                "z": 2486.199951171875
             }
         },
         {
@@ -32,14 +32,14 @@
         {
             "path": "Assets/Presentation/Prefabs/MainMenuVisual.prefab",
             "guid": "8a6a9e9ef24482d46b071ab17a752bed",
-            "renderers": 89,
-            "materials": 2,
-            "allLodTriangles": 129856,
+            "renderers": 165,
+            "materials": 9,
+            "allLodTriangles": 417364,
             "colliders": 0,
             "lodGroups": 28,
             "boundsSizeMetres": {
                 "x": 1965.0,
-                "y": 389.7140197753906,
+                "y": 398.080078125,
                 "z": 1725.0
             }
         },
@@ -48,27 +48,69 @@
             "guid": "3772e24cd2f9f684f96b05917236a428",
             "renderers": 3,
             "materials": 1,
-            "allLodTriangles": 1488,
+            "allLodTriangles": 6784,
             "colliders": 0,
             "lodGroups": 1,
             "boundsSizeMetres": {
-                "x": 4.032414436340332,
-                "y": 7.699999809265137,
-                "z": 4.196296691894531
+                "x": 4.678896903991699,
+                "y": 8.0,
+                "z": 4.6280035972595219
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Pole-all_mountain.prefab",
+            "guid": "0242a9a375893a2429a8b5f5abb54db3",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Pole-carving.prefab",
+            "guid": "199efa66decee714aaab1ed58dba4d9a",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Pole-racing.prefab",
+            "guid": "0d1fe1d2bfe9efa4d89f93bd5b0c96b6",
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
             }
         },
         {
             "path": "Assets/Presentation/Prefabs/PoleVisual.prefab",
             "guid": "40f388edcfdee9d4f866e74df32d9198",
-            "renderers": 4,
-            "materials": 4,
-            "allLodTriangles": 320,
+            "renderers": 3,
+            "materials": 3,
+            "allLodTriangles": 3088,
             "colliders": 0,
             "lodGroups": 0,
             "boundsSizeMetres": {
-                "x": 0.09000001102685929,
-                "y": 1.279999852180481,
-                "z": 0.09000002592802048
+                "x": 0.09600000083446503,
+                "y": 1.2549999952316285,
+                "z": 0.09600000083446503
             }
         },
         {
@@ -114,17 +156,59 @@
             }
         },
         {
-            "path": "Assets/Presentation/Prefabs/SkiVisual.prefab",
-            "guid": "85bb216ed71c1cb419b4d0347e4bf336",
-            "renderers": 5,
+            "path": "Assets/Presentation/Prefabs/Ski-all_mountain.prefab",
+            "guid": "d333b9988584a6147a47e1886f82ee8d",
+            "renderers": 4,
             "materials": 4,
-            "allLodTriangles": 212,
+            "allLodTriangles": 4012,
             "colliders": 0,
             "lodGroups": 0,
             "boundsSizeMetres": {
-                "x": 0.11804240196943283,
-                "y": 0.10700002312660217,
-                "z": 1.7200000286102296
+                "x": 0.12736859917640687,
+                "y": 0.3043510317802429,
+                "z": 1.7599999904632569
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Ski-carving.prefab",
+            "guid": "a9e4b42705c8fe14da1debb1e5857d45",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.14392651617527009,
+                "y": 0.3043510317802429,
+                "z": 1.6799999475479127
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/Ski-racing.prefab",
+            "guid": "21759078e3302be46859a0e863a980a4",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.11463173478841782,
+                "y": 0.3043510317802429,
+                "z": 1.8799999952316285
+            }
+        },
+        {
+            "path": "Assets/Presentation/Prefabs/SkiVisual.prefab",
+            "guid": "85bb216ed71c1cb419b4d0347e4bf336",
+            "renderers": 4,
+            "materials": 4,
+            "allLodTriangles": 4012,
+            "colliders": 0,
+            "lodGroups": 0,
+            "boundsSizeMetres": {
+                "x": 0.12736859917640687,
+                "y": 0.3043510317802429,
+                "z": 1.7599999904632569
             }
         }
     ]

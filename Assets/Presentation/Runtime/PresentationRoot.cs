@@ -19,9 +19,10 @@ namespace SnowSense.Presentation
         [SerializeField] public GameObject subtitlePanel;
         [SerializeField] public TMP_Text inputError;
         [SerializeField] public GameObject statusToast;
-        [SerializeField] public Slider steering, haptics, volume;
+        [SerializeField] public Slider steering, haptics, volume, poleStrength;
         [SerializeField] public SelectionMark[] selectionMarks = Array.Empty<SelectionMark>();
         [SerializeField] public Image coachIndicator;
+        [SerializeField] public Button calibrationConfirm;
         private ViewState state = new ViewState();
         public string LastStateJson { get; private set; } = "{}";
         public string CurrentScreen => state.screen;
@@ -67,6 +68,7 @@ namespace SnowSense.Presentation
             SetVisible(competitionDetail, state.mode == "competition");
             SetVisible(subtitlePanel, !string.IsNullOrWhiteSpace(state.subtitle));
             SetVisible(statusToast, active != "skiing" && active != "device_test" && !string.IsNullOrWhiteSpace(state.subtitle));
+            if (calibrationConfirm) calibrationConfirm.interactable = state.calibrationReady;
             foreach (var binding in bindings)
             {
                 if (!binding.label) continue;
@@ -76,6 +78,7 @@ namespace SnowSense.Presentation
             if (steering) steering.SetValueWithoutNotify(Safe01(state.settings.steerSensitivity));
             if (haptics) haptics.SetValueWithoutNotify(Safe01(state.settings.hapticIntensity));
             if (volume) volume.SetValueWithoutNotify(Safe01(state.settings.masterVolume));
+            if (poleStrength) poleStrength.SetValueWithoutNotify(SafeStrength(state.settings.poleStrength));
             foreach (var mark in selectionMarks)
                 if (mark) mark.SetSelected(mark.key switch
                 {
@@ -83,6 +86,8 @@ namespace SnowSense.Presentation
                     "posture" => mark.value == state.settings.posture,
                     "comfort" => mark.value == Mathf.Clamp(state.settings.comfortLevel, 0, 2).ToString(),
                     "voice" => mark.value == (state.settings.voiceEnabled ? "true" : "false"),
+                    "body" => mark.value == state.settings.bodyControl,
+                    "equipment" => mark.value == state.settings.equipmentId,
                     _ => false
                 });
             if (coachIndicator) coachIndicator.color = state.coachState is "error" or "offline" ? Hex("C9A66B") : Hex("8AC8E0");
@@ -103,10 +108,20 @@ namespace SnowSense.Presentation
                 "microphone" => MicrophoneName(state.microphoneStatus),
                 "subtitle" => state.subtitle ?? "",
                 "hint" => state.hint ?? "",
+                "calibration_message" => state.calibrationMessage ?? "请按顺序记录方向和触地高度",
+                "direction_status" => state.directionReady ? "方向已记录" : "等待记录方向",
+                "height_status" => state.heightReady ? "左右杆长已测量" : "等待双杆触地测量",
+                "calibration_metrics" => state.heightReady ? $"左杆 {state.leftPoleLength:0.00} m   右杆 {state.rightPoleLength:0.00} m   眼高 {state.measuredEyeHeight:0.00} m" : "左右杆长分别测量，不采用固定人体高度",
+                "body_source" => "身体倾角 · " + (state.settings.bodyControl == "headset" ? "头显姿态" : state.settings.bodyControl == "none" ? "无" : "摇杆"),
+                "body_angles" => $"左右倾角 {state.bodyRoll:0}°   前后倾角 {state.bodyPitch:0}°",
+                "pole_contact" => $"左杖 {(state.leftPoleContact ? "触雪" : "悬空")}   /   右杖 {(state.rightPoleContact ? "触雪" : "悬空")}",
+                "pole_force" => $"{(state.poleLongitudinal < 0 ? "后" : "前")} {Mathf.RoundToInt(Mathf.Abs(state.poleLongitudinal)/3*100)}%  {(state.poleLateral < 0 ? "左" : "右")} {Mathf.RoundToInt(Mathf.Abs(state.poleLateral)/3*100)}%  阻 {Mathf.RoundToInt(state.poleBrake*100)}%",
+                "equipment" => EquipmentName(state.settings.equipmentId),
                 "comfort" => new[] { "低 · 保留周边视野", "中 · 转向时收窄视野", "高 · 更强舒适辅助" }[Mathf.Clamp(state.settings.comfortLevel, 0, 2)],
                 "steer" => Mathf.RoundToInt(Safe01(state.settings.steerSensitivity) * 100) + "%",
                 "haptics" => Mathf.RoundToInt(Safe01(state.settings.hapticIntensity) * 100) + "%",
                 "volume" => Mathf.RoundToInt(Safe01(state.settings.masterVolume) * 100) + "%",
+                "pole_strength" => SafeStrength(state.settings.poleStrength).ToString("0.00",System.Globalization.CultureInfo.InvariantCulture) + "×",
                 "voice" => state.settings.voiceEnabled ? "AI 语音已开启" : "AI 语音已关闭",
                 "result_title" => result == null ? "等待本次成绩" : result.completed ? "抵达终点" : "本次滑行已结束",
                 "result_time" => result == null ? "—" : FormatTime(result.elapsedSeconds + result.penaltySeconds),
@@ -127,6 +142,7 @@ namespace SnowSense.Presentation
             return $"{(int)seconds / 60:00}:{(int)seconds % 60:00}.{(int)(seconds * 10) % 10}";
         }
         public static string ModeName(string mode) => mode == "tutorial" ? "教学辅助模式" : mode == "competition" ? "竞技模式" : "运动模式";
+        public static string EquipmentName(string id) => id == "carving" ? "弧线刻滑套装" : id == "racing" ? "雪线竞速套装" : "全山巡航套装";
         public static string CoachName(string value) => value switch
         {
             "connecting" => "AI 教练 · 连接中", "listening" => "AI 教练 · 监听中",
@@ -143,6 +159,7 @@ namespace SnowSense.Presentation
         };
         private static bool Valid(float value) => value >= 0 && !float.IsNaN(value) && !float.IsInfinity(value);
         private static float Safe01(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0 : Mathf.Clamp01(value);
+        private static float SafeStrength(float value) => float.IsFinite(value) && value > 0 ? Mathf.Clamp(value,.5f,2) : 1;
         private static void SetVisible(GameObject go, bool active) { if (go && go.activeSelf != active) go.SetActive(active); }
         private static Color Hex(string value) { ColorUtility.TryParseHtmlString("#" + value, out var c); return c; }
     }
@@ -156,13 +173,20 @@ namespace SnowSense.Presentation
         public bool isPreview;
         public SettingsState settings = new SettingsState();
         public ResultState result;
+        public bool calibrationReady, directionReady, heightReady, leftPoleContact, rightPoleContact;
+        public float leftPoleLength, rightPoleLength, measuredEyeHeight, bodyRoll, bodyPitch;
+        public float polePower,poleBrake;
+        public float poleLateral,poleLongitudinal;
+        public string calibrationMessage = "请依次记录方向和触地高度";
     }
     [Serializable] public sealed class SettingsState
     {
         public int comfortLevel = 1;
         public float steerSensitivity = .5f, hapticIntensity = .7f, masterVolume = .8f;
+        public float poleStrength=1;
         public bool voiceEnabled = true;
         public string posture = "standing";
+        public string bodyControl = "joystick", equipmentId = "all_mountain";
     }
     [Serializable] public sealed class ResultState
     {

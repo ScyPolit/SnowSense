@@ -7,6 +7,7 @@ using UnityEngine.Networking;
 
 namespace SnowSense.Coach
 {
+    [Serializable] public sealed class AppUiAction { public string name, mode, screen, equipmentId; }
     public enum CoachState { Idle, Connecting, Listening, Transcribing, Thinking, Speaking, Cancelled, Offline, Error }
     public interface ICoachClient
     {
@@ -30,9 +31,10 @@ namespace SnowSense.Coach
         public long LastResponseCode { get; private set; }
         public event Action<CoachState, string> StateChanged;
         public event Action<string> MicrophoneStatusChanged;
-        [Serializable] private sealed class RequestBody { public string text, session_id; }
+        public Func<AppUiAction, string> ExecuteAppAction;
+        [Serializable] private sealed class RequestBody { public string text, session_id, context; public bool app_actions; }
         [Serializable] private sealed class AudioBody { public string audio_base64, context, session_id; }
-        [Serializable] private sealed class ResponseBody { public string state, reply, text; public ErrorBody error; }
+        [Serializable] private sealed class ResponseBody { public string state, reply, text; public ErrorBody error; public AppUiAction action; }
         [Serializable] private sealed class ErrorBody { public string code, message; }
         [Serializable] private sealed class ClientConfig { public string bridgeUrl; }
         private string BaseUrl => bridgeUrl.TrimEnd('/').EndsWith("/coach") ? bridgeUrl.TrimEnd('/').Substring(0, bridgeUrl.TrimEnd('/').Length - 6) : bridgeUrl.TrimEnd('/');
@@ -133,12 +135,14 @@ namespace SnowSense.Coach
         private IEnumerator TextAndSpeech(string utterance, string context)
         {
             SetState(CoachState.Thinking, "教练思考中…");
-            activeWeb = JsonPost("/coach", new RequestBody { text = utterance + "\n滑雪上下文(JSON)：" + (context ?? "{}"), session_id = sessionId });
+            activeWeb = JsonPost("/coach", new RequestBody { text = utterance, context = context ?? "{}", app_actions = true, session_id = sessionId });
             yield return activeWeb.SendWebRequest();
             if (!TryResponse(activeWeb, out var response)) { activeWeb.Dispose(); activeWeb = null; request = null; yield break; }
             activeWeb.Dispose(); activeWeb = null;
             string reply = response.reply;
             if (string.IsNullOrWhiteSpace(reply)) { SetState(CoachState.Error, "教练返回了空回答"); request = null; yield break; }
+            if (response.action != null)
+                reply = ExecuteAppAction != null ? ExecuteAppAction(response.action) : "当前客户端不支持此操作，请使用界面按钮。";
             SetState(CoachState.Thinking, reply);
             activeWeb = UnityWebRequestMultimedia.GetAudioClip(BaseUrl + "/tts", AudioType.WAV);
             activeWeb.method = UnityWebRequest.kHttpVerbPOST;

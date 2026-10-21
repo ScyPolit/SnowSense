@@ -1,0 +1,53 @@
+{
+  "version": "0.4.0",
+  "overall_status": "User-confirmed PCVR and native PICO APK acceptance completed",
+  "checks": [
+    {
+      "target": "PCVR initial calibration",
+      "confirmed": [
+        "direction and floor-height calibration can complete",
+        "left and right measured lengths fit real poles",
+        "virtual tips near ground"
+      ],
+      "user_feedback": "都没问题，就是在滑雪杖触地后无法体现真实情况下滑雪杖触地对运动轨迹及状态影响的模拟；B语音不要暂停；有时雪板不着地，需要扬雪与显示优化。",
+      "revision": "Physical Floor input separated from character-controller skin; planted drag and differential steering; grounded skis; B no auto-pause; animated powder strengthened.",
+      "revised_result": "User confirmed no issues with planted propulsion/drag/steering, no false airborne HUD contact, uninterrupted B voice and interruption, grounded skis/powder, both sticks and headset body sources."
+    },
+    {
+      "target": "PCVR four-direction extension",
+      "status": "confirmed by user",
+      "user_request": "根据滑雪杖前后左右动作，前后左右均可移动",
+      "revision": "Signed forward/reverse and side-slip velocity, reaction opposite the grounded tracked stroke; airborne recovery remains inactive; powder follows actual travel.",
+      "user_feedback": "合适，最好在设置界面给我可调节选项",
+      "result": "Four travel directions and their strength accepted; requested a persisted strength setting."
+    },
+    {
+      "target": "Adjustable pole strength",
+      "status": "Automated 6 strength checks passed; user-confirmed native APK adjustment/display/clicks normal",
+      "range": "0.50x to 2.00x, default 1.00x",
+      "behavior": "Scales active four-direction pole reactions with existing force/speed caps; independent of passive planted drag and body sensitivity. Saved across launches, reset button provided.",
+      "user_feedback": "正常"
+    },
+    {
+      "target": "PICO 4 native APK final",
+      "version": "0.4.0 / 400",
+      "graphics": "OpenGLES3 MultiPass, MSAA4, renderScale1",
+      "status": "confirmed by user",
+      "user_feedback": "正常",
+      "covered": [
+        "direction and physical pole-height calibration",
+        "strength adjustment 0.50x/2.00x and default reset",
+        "display, Chinese text and controller ray clicks",
+        "four-direction pole travel",
+        "grounded skis and powder",
+        "B voice during travel, speech and interruption",
+        "finish/results, restart and menu return",
+        "left/right vibration"
+      ],
+      "limits": "User reply confirms the requested checklist; latest telemetry/log snapshot is supporting evidence only. No multi-hour endurance or display-refresh certification claimed."
+    }
+  ],
+  "confirmed_utc": "2026-10-21T10:54:28.542924+00:00",
+  "native_version_reconfirmation": "User explicitly reconfirmed: 测试的是原生 APK",
+  "telemetry_limit": "Latest native snapshot remained on startup calibration with userPresent=false; runtime paused after startup. This sample cannot corroborate the full native checklist. Native functional results are user-reported and explicitly reconfirmed; no active native timing or refresh-rate claim is made."
+}

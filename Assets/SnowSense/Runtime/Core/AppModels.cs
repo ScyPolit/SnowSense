@@ -1,9 +1,10 @@
 using System;
 using UnityEngine;
+using SnowSense.Input;
 
 namespace SnowSense.Core
 {
-    public enum AppScreen { MainMenu, ModeSelect, TrackSelect, Settings, Calibration, Skiing, Paused, Results, DeviceTest }
+    public enum AppScreen { MainMenu, ModeSelect, TrackSelect, Settings, Calibration, Skiing, Paused, Results, DeviceTest, Equipment }
     public enum SkiMode { Sport, Tutorial, Competition }
     public enum Posture { Standing, Seated }
 
@@ -14,8 +15,11 @@ namespace SnowSense.Core
         [Range(0f, 1f)] public float steerSensitivity = 0.5f;
         [Range(0f, 1f)] public float hapticIntensity = 0.7f;
         [Range(0f, 1f)] public float masterVolume = 0.8f;
+        [Range(.5f, 2f)] public float poleStrength = 1f;
         public bool voiceEnabled = true;
         public Posture posture = Posture.Standing;
+        public BodyControlSource bodyControl = BodyControlSource.Joystick;
+        public string equipmentId = "all_mountain";
 
         public void Clamp()
         {
@@ -23,6 +27,7 @@ namespace SnowSense.Core
             steerSensitivity = Mathf.Clamp01(steerSensitivity);
             hapticIntensity = Mathf.Clamp01(hapticIntensity);
             masterVolume = Mathf.Clamp01(masterVolume);
+            poleStrength = float.IsFinite(poleStrength) ? Mathf.Clamp(poleStrength, .5f, 2) : 1;
         }
     }
 
@@ -58,6 +63,11 @@ namespace SnowSense.Core
         public bool isPreview;
         public AppSettings settings = new AppSettings();
         public SessionResult result;
+        public bool calibrationReady, directionReady, heightReady, leftPoleContact, rightPoleContact;
+        public float leftPoleLength, rightPoleLength, measuredEyeHeight, bodyRoll, bodyPitch;
+        public float polePower,poleBrake;
+        public float poleLateral, poleLongitudinal;
+        public string calibrationMessage = "每次启动需要校准方向和实体雪杖高度";
     }
 
     internal static class ContractNames
@@ -67,7 +77,7 @@ namespace SnowSense.Core
             AppScreen.MainMenu => "main_menu", AppScreen.ModeSelect => "mode_select",
             AppScreen.TrackSelect => "track_select", AppScreen.Settings => "settings",
             AppScreen.Calibration => "calibration", AppScreen.Skiing => "skiing",
-            AppScreen.Paused => "paused", AppScreen.Results => "results", AppScreen.DeviceTest => "device_test", _ => "main_menu"
+            AppScreen.Paused => "paused", AppScreen.Results => "results", AppScreen.DeviceTest => "device_test", AppScreen.Equipment => "equipment", _ => "main_menu"
         };
 
         public static string Mode(SkiMode value) => value switch

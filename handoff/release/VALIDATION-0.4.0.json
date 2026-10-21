@@ -1,0 +1,44 @@
+{
+  "version": "0.4.0",
+  "created_utc": "2026-10-21T11:03:04.842012+00:00",
+  "passed": true,
+  "checks": {
+    "automated-gameplay.json": true,
+    "calibration-math.json": true,
+    "backend_45": true,
+    "design_66": true,
+    "independent_import": true,
+    "all_screenshots_1920x1080": true,
+    "four_archives_integrity": true,
+    "user_confirmations_recorded": true
+  },
+  "archives": [
+    {
+      "name": "SnowSense-0.4.0-Design-v004.zip",
+      "entries": 87,
+      "integrity": "passed"
+    },
+    {
+      "name": "SnowSense-0.4.0-source.zip",
+      "entries": 1389,
+      "integrity": "passed"
+    },
+    {
+      "name": "SnowSense-0.4.0-verification.zip",
+      "entries": 21,
+      "integrity": "passed"
+    },
+    {
+      "name": "SnowSense-0.4.0-Windows.zip",
+      "entries": 294,
+      "integrity": "passed"
+    }
+  ],
+  "physical_acceptance": "User-confirmed PCVR and native APK; native latest telemetry was paused startup only and does not corroborate the full functional checklist.",
+  "limits": [
+    "Development demonstration build",
+    "No sustained display/GPU performance certification",
+    "AI requires local PC services, network and USB8787 forwarding",
+    "No tracked lower-body or pressure sensor data"
+  ]
+}

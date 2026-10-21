@@ -1,0 +1,14 @@
+Standalone Unity runtime capture. isPreview=true.
+PASS: World-space GraphicRaycaster -> Button -> CommandRequested exactly once
+PASS: Four signed pole-force directions captured without text overflow
+PASS: All 9 contract coach states + unknown fallback
+PASS: Three body sources, three calibration stages and three equipment selections
+PASS: Pole strength 0.50x/1.00x/2.00x states; slider accepts >1 without feedback loops
+PASS: All 6 microphone states; no-result/no-history view
+PASS: Slider sends a single settings patch; ApplyState emits no command
+PASS: All 5 button states captured; disabled button emits no command
+PASS: Unknown field and absent/null optional state do not crash
+PASS: 2 environment views, 11 production asset views and pine LOD1/LOD2 captured from actual meshes
+PASS: No visible text overflow or missing glyphs in tested states
+Command event count: 3
+Desktop captures do not constitute physical headset tests. See separate integration acceptance.

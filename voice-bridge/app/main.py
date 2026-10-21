@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from .config import Settings, get_settings
 from .models import BridgeState, CoachRequest, CoachResponse, ErrorDetail, HealthResponse
 from .openclaw import OpenClawClient, OpenClawError, OpenClawTimeout
+from .actions import decode_reply
 
 logger = logging.getLogger("voice_bridge")
 
@@ -75,7 +76,7 @@ async def coach(
         )
 
     try:
-        reply, model = await client.coach(text, body.session_id)
+        reply, model = await client.coach(text, body.session_id, context=body.context, app_actions=body.app_actions)
     except OpenClawTimeout as exc:
         logger.warning("OpenClaw timeout request_id=%s", request_id)
         return JSONResponse(
@@ -100,11 +101,13 @@ async def coach(
             ).model_dump(mode="json"),
         )
 
+    reply, action = decode_reply(reply, text, body.app_actions)
     return CoachResponse(
         state=BridgeState.online,
         reply=reply,
         request_id=request_id,
         model=model or settings.openclaw_model,
+        action=action,
     )
 
 

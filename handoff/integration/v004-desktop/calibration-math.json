@@ -1,0 +1,57 @@
+{
+    "kind": "Synthetic calibration math and validation; physical rod alignment requires headset acceptance",
+    "checks": [
+        {
+            "name": "height_requires_direction_first",
+            "passed": true
+        },
+        {
+            "name": "direction_capture",
+            "passed": true
+        },
+        {
+            "name": "implausible_side_difference_rejected",
+            "passed": true
+        },
+        {
+            "name": "independent_measured_lengths",
+            "passed": true
+        },
+        {
+            "name": "controller_mount_angles_calibrated",
+            "passed": true
+        },
+        {
+            "name": "forward_and_horizontal_center_rebased",
+            "passed": true
+        },
+        {
+            "name": "measured_eye_height_preserved",
+            "passed": true
+        },
+        {
+            "name": "direction_recapture_invalidates_height",
+            "passed": true
+        },
+        {
+            "name": "missing_floor_never_guesses_height",
+            "passed": true
+        },
+        {
+            "name": "new_physical_length_adapts",
+            "passed": true
+        },
+        {
+            "name": "controller_skin_clearance_does_not_raise_physical_floor",
+            "passed": true
+        },
+        {
+            "name": "untracked_controller_rejected",
+            "passed": true
+        },
+        {
+            "name": "invalid_measurement_rejected",
+            "passed": true
+        }
+    ]
+}

@@ -18,13 +18,18 @@ namespace SnowSense.Input
         private InputAction fallbackPause;
         private InputAction fallbackCoach;
         private XRDeviceBridge xr;
+        private PoleSkiController poles;
         internal bool probeEnabled;
         internal float probeSteer, probeBrake;
         internal bool probePole;
+        internal Vector2 probeDrive;
 
-        public float Steer => probeEnabled ? probeSteer : xr && xr.Left.tracked ? xr.Left.stick.x : ReadFloat(steer, fallbackSteer);
-        public float Brake => probeEnabled ? probeBrake : Mathf.Clamp01(Mathf.Max(xr ? Mathf.Max(xr.Left.trigger, xr.Right.trigger) : 0, ReadFloat(brake, fallbackBrake)));
-        public bool PolePushPressed => probeEnabled ? probePole : (xr && xr.PoleStroke) || WasPressed(polePush, fallbackPole);
+        public float Steer => probeEnabled ? probeSteer : xr && xr.HmdEverSeen ? poles ? poles.Steering : 0 : ReadFloat(steer, fallbackSteer);
+        public float Brake => probeEnabled ? probeBrake : Mathf.Clamp01(Mathf.Max(poles ? poles.Braking : 0, Mathf.Max(xr ? Mathf.Max(xr.Left.trigger, xr.Right.trigger) : 0, ReadFloat(brake, fallbackBrake))));
+        public float PolePower => probeEnabled ? 0 : poles ? poles.Propulsion : 0;
+        public Vector2 PoleDrive => probeEnabled ? probeDrive : poles ? poles.Drive : Vector2.zero;
+        public float ForwardLean => poles ? poles.PitchDegrees / 22 : 0;
+        public bool PolePushPressed => probeEnabled ? probePole : (poles ? poles.StrokeStarted : xr && xr.PoleStroke) || WasPressed(polePush, fallbackPole);
         public bool PausePressed => (xr && xr.PausePressed) || WasPressed(pause, fallbackPause);
         public bool CoachPressed => (xr && xr.CoachPressed) || WasPressed(coach, fallbackCoach);
         public bool RecalibratePressed => xr && xr.RecalibratePressed;
@@ -32,6 +37,7 @@ namespace SnowSense.Input
         private void OnEnable()
         {
             xr = GetComponent<XRDeviceBridge>();
+            poles = GetComponent<PoleSkiController>();
             if (fallbackSteer == null) { fallbackSteer = new InputAction("Steer", InputActionType.Value, "<Gamepad>/leftStick/x"); fallbackSteer.AddCompositeBinding("1DAxis").With("Negative", "<Keyboard>/a").With("Positive", "<Keyboard>/d"); }
             if (fallbackBrake == null) { fallbackBrake = new InputAction("Brake", InputActionType.Value, "<Gamepad>/leftTrigger"); fallbackBrake.AddBinding("<Gamepad>/rightTrigger"); fallbackBrake.AddBinding("<Keyboard>/s"); }
             if (fallbackPole == null) { fallbackPole = new InputAction("PolePush", InputActionType.Button, "<Gamepad>/rightShoulder"); fallbackPole.AddBinding("<Keyboard>/space"); }

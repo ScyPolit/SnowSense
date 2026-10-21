@@ -1,0 +1,7 @@
+{
+    "equipmentSets": 3,
+    "mountainGrid": 161,
+    "treeLods": 3,
+    "textureResolution": 4096,
+    "note": "Locally authored smooth geometry; Poly Haven CC0 snow. Native 4K enabled only after verified assets are available; Android texture cap 2K."
+}

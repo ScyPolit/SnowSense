@@ -1,104 +1,79 @@
-# 雪境智感 0.3.0 交付与运行
+# 雪境智感 0.4.0 · 运行与交付
 
-本工程提供 Windows PCVR 与 PICO 4 APK，包含雪岭初航雪道、三种模式、中文世界空间界面、双手柄、振动及 OpenClaw 中文语音教练。APK 在头显独立渲染，AI 通过 USB 连接电脑桥接服务，需联网。
+Windows PCVR 与 PICO 4 原生 APK，包含雪岭初航雪道、运动/教学/竞技、实体双杆校准与运动、中文UI、振动、语音问答和受限界面操作。0.3.0发行保持不变，本页仅说明0.4改版。
 
-## 当前机器启动
+## 本机启动
 
-工程位于 `D:\scyDevelop\project`。在 PowerShell 7 中执行：
+工程：D:/scyDevelop/project。PowerShell7：
 
 ```powershell
 cd D:\scyDevelop\project
-# Windows：先在 PICO Connect 中连接头显并进入 SteamVR
+# PICO互联连接电脑“学习专用”，进入SteamVR后启动PCVR
 .\scripts\Start-Demo.ps1
-# PICO APK：安装、启动并保持 USB 语音转发
+# 完成PCVR验收后，再安装并启动APK
 .\scripts\Deploy-Pico.ps1
 ```
 
-PICO 应用名“雪境智感”，包名 `com.snowsense.ski`。首次语音使用需允许麦克风。`Keep-UsbBridge.ps1` 会恢复构建、ADB 重启或 USB 重连后丢失的 8787 端口转发；设备断开超过十分钟后退出。
+应用名“雪境智感”，包名com.snowsense.ski，versionName0.4.0 / versionCode400。首次语音需允许麦克风。USB转发看门狗会恢复8787映射；APK画面独立渲染，但AI仍依赖电脑与联网服务。
 
 ## 操作
 
-| 操作 | 输入 |
-| --- | --- |
-| 点击菜单 | 手柄射线指向按钮，扣扳机；A 可提交当前指向 |
-| 转向 | 左摇杆左右 |
-| 刹车 | 左右扳机，按得越深减速越快 |
-| 撑杖加速 | 握紧手柄，杖尖触雪后轻轻向后撑；无需移动双脚 |
-| 暂停 | 左手 X，或 HUD 的暂停按钮 |
-| 重新校准 | 暂停后按 Y；菜单中 Y 将界面移回面前 |
-| 语音教练 | 右手 B；播报中再按 B 打断并重新监听 |
-| 外设检查 | 设置 → 外设自检，分别测试左右振动 |
+1. 每次启动平视前方按右手A记录方向；双杆竖直、真实杆尖触地，再按A测量左右杆长与安装方向；按A完成。没有有效Floor地面、追踪缺失或高度不合理时不能开始。校准页A为逐步提交；其他页A提交当前射线选项，扳机始终可点击UI。
+2. 触地后向后撑杖前移、向前推杖后移、向左撑杖右移、向右撑杖左移，可斜向组合；回杆前先抬杖。倒滑上限3m/s、侧滑上限3.5m/s，侧滑有阻力。静止植杖有阻力，左右撑杖/阻力差影响转向。无需按握持键，握持键可加强模拟杆压；扳机紧急刹车。
+3. 设置的身体来源恰为“摇杆 / 头显姿态 / 无”。左右任一摇杆均控制前后、左右倾角；头显模式使用俯仰、侧倾和横向位移代理身体姿态；“无”保留双杆控制。相机跟随真实头显，地平线不随模拟侧倾。撑杖力度滑块范围0.50×～2.00×，默认1.00×，立即生效并保存；“恢复撑杖力度1.00×”可恢复刚刚验收的基准手感。
+4. X暂停；暂停后Y重校准；菜单Y将UI移回面前。B边滑边唤醒/打断语音，不自动暂停。明确请求“打开设置”等页面操作仍会切换界面并停止滑行。
+5. 装备页可切换全山巡航、弧线刻滑、雪线竞速；外观切换保留本次测得的实体杆长。设置→外设自检可试左右振动。
 
-教学辅助模式分步骤引导撑杖、转向、刹车与旗门。竞技模式按实际通过旗门计数，漏门每个罚五秒；重复或倒序过门不重复计分。暂停、重新校准或对话暂停后的竞技成绩标为练习，不进入排行榜。排行榜按雪道和模式分别保存在本机。
+漏门每个罚5秒；重复/倒序过门不重复计分。暂停或重校准使竞技记录标为练习。正常语音问答不再因自动暂停而改变成绩性质。追踪丢失或应用进入后台仍暂停。
 
-舒适设置会改变转向时的周边遮罩；坐姿设置会在下一次校准时调整眼高。开始或重开滑行有短暂黑场过渡。头显追踪丢失、应用进入后台时暂停。
+详见 docs/POLE-CONTROLS-v004.md。没有真实脚位/膝关节/全身重心数据，不输出未采集的全身动作诊断。
 
 ## 服务配置
 
-链路：Unity 麦克风 → `127.0.0.1:8787/asr` → OpenClaw `127.0.0.1:18789` → 大语言模型 → 百炼 TTS → Unity 字幕与声音。
+Unity麦克风→本机8787/asr→OpenClaw18789→LLM→百炼TTS→Unity。LLM为用户指定的 http://ddns.trdyun.xyz:10003/v1、qwen3.8-flash；中国站百炼ASR qwen3-asr-flash、TTS qwen3-tts-flash / Cherry。
 
-- LLM 地址已按用户要求改为 `http://ddns.trdyun.xyz:10003/v1`，模型 `qwen3.8-flash`。
-- 语音：中国站百炼，ASR `qwen3-asr-flash`，TTS `qwen3-tts-flash`、Cherry。
-- 密钥保存在本机 `.secrets/provider-credentials.json`、`voice-bridge/.env` 和工作目录内的 OpenClaw 配置，不进入客户端和交付压缩包。
-- 本机服务只监听回环地址；USB 转发供 APK 使用。桥接服务关闭时滑雪和本地教学仍可用，AI 显示离线/错误，不生成替代答案。
-
-在另一台机器先将依赖安装到工作目录的 `tools`，为 `voice-bridge` 建立 `.venv` 并安装 `requirements.txt`。本地凭据 JSON 包含 `llm_base_url`、`llm_api_key`、`dashscope_api_key` 三项，再运行：
+密钥仅在本机 .secrets/provider-credentials.json、voice-bridge/.env 与工作目录OpenClaw配置。服务只监听回环。新机器按 .env.example 安装 voice-bridge/.venv 依赖，并将工具装在工作目录 tools；凭据JSON字段为llm_base_url、llm_api_key、dashscope_api_key：
 
 ```powershell
-.\scripts\Configure-Services.ps1 -CredentialsFile <本机凭据JSON绝对路径>
+.\scripts\Configure-Services.ps1 -CredentialsFile <凭据JSON绝对路径>
 .\scripts\Start-Demo.ps1 -ServicesOnly
 ```
 
-配置脚本适配本工程验证过的 OpenClaw 2026.10.5 配置格式。新安装的 OpenClaw、Node、Unity 路径应与 `scripts` 中的工作目录结构一致。服务商模型列表改变时，需要选择实际可用模型并更新配置。
+OpenClaw2026.10.5配置格式已在本机使用。教练返回有限动作，明确常用命令有有限意图兜底；Unity依据当前校准与界面状态验证、执行，再播报实际结果。未开放任意系统工具。
 
-## 工程与构建
+## 构建
 
-Unity `6000.0.30f1`，URP `17.0.3`，Input System `1.11.2`，XRI `3.0.7`，XR Management `4.5.0`，OpenXR `1.14.3`。PICO OpenXR SDK 已内嵌在 `Packages/com.unity.xr.openxr.picoxr`；下载标签为 release_1.4.0，但包自身版本为 1.4.1。
-
-正式场景 `Assets/SnowSense/Scenes/SnowSenseIntegrated.unity`；可编辑视觉资源在 `Assets/Presentation`。`SnowSense.Editor.IntegratedBuild` 可重建集成场景与 XR/渲染配置。构建前关闭 Unity 编辑器：
+Unity6000.0.30f1 / URP17.0.3 / InputSystem1.11.2 / XRI3.0.7 / XRManagement4.5.0 / OpenXR1.14.3。PICO SDK内嵌，包自报1.4.1（下载标签release_1.4.0）。Android NDK23.1.7779620，SDK/NDK/JDK、Gradle缓存及临时目录位于工作目录tools。
 
 ```powershell
 .\scripts\Build-Project.ps1 -Target Windows
 .\scripts\Build-Project.ps1 -Target Android
 ```
 
-Android 使用 ARM64、IL2CPP、OpenGL ES 3、MultiPass、Linear、标准 Activity、minSdk 29；URP 兼容渲染、MSAA 1、renderScale 1，关闭 optimizedFramePacing。Windows 使用 Single Pass Instanced、MSAA 4、renderScale 0.9。两端交付的是本次实测的 Development 演示构建，保留诊断能力。
+正式场景 Assets/SnowSense/Scenes/SnowSenseIntegrated.unity；IntegratedBuild重建配置与场景。ResortArtBuilder可重建平滑雪场和三套雪具，RenderEquipmentPreviews生成实际模型缩略图。独立设计工程用PresentationBuilder.BuildFinal004保留资产并生成预览/导入包。
 
-NDK 23.1.7779620；Gradle 缓存和临时文件放在工作目录内的 ASCII 路径，避免中文用户目录导致原生构建失败。
+PCVR为SinglePassInstanced、MSAA4、renderScale1.1；Android为ARM64/IL2CPP、GLES3/MultiPass、Linear、标准Activity、minSdk29、URP兼容模式、MSAA4、renderScale1，关闭optimizedFramePacing。PC贴图4K，Android导入上限2K/ASTC6×6。Vulkan此前出现驱动崩溃，本版保持GLES3。
 
-## 验证与证据
+当前均为Development构建，保留验收探针；不将模拟输入当作真实用户运动。原始遥测与运行日志留在Logs，公开交付只整理必要证据。平均/P95为应用主循环帧时，不是串流显示帧率或GPU专项认证。
 
-- 服务单元测试：11 项通过。
-- Windows 自动滑行验收：35 项通过，三种模式均通过真实 CharacterController、雪道 MeshCollider 和旗门/终点触发器到达结算，各通过 12/12 旗门。另测漏门罚时、重复/倒序、暂停恢复、刹车与撑杖输入。此测试使用模拟输入并加速时间，不代表真实用户成绩或外设体感。
-- AI 服务不可达时的本地玩法回归：36 项通过；单独网络错误检查 2 项通过。服务不可用会显示明确错误，仍可完成本地滑行。
-- PICO 真机：用户已确认画面、射线点击、左右振动正常；USB 语音转发修复后，用户确认语音教练恢复正常。服务记录证明真机的 ASR、OpenClaw 和 TTS 请求均成功。
-- PCVR 真机：用户确认双手柄/射线、左右振动、语音教练与 B 键打断、完整滑行和结算重开均正常。确认记录在 `physical-acceptance.json`。
-- 最终 APK：用户回复“最终 APK 正常”，确认菜单显示、手柄点击和教练声音。最终安装配置以构建设置为准，为 OpenGL ES 3 MultiPass。
-- Android 渲染日志观察：40 秒内取得 31 个新遥测样本，未发现 GL/Vulkan、运行时异常或着色器错误行。瞬时 FPS 样本中位数 89.6；期间有 ADB 唤醒及低于 1 FPS 的样本。该短时菜单观察不代表持续 90 Hz、滑行性能或 CPU/GPU 帧时间认证。
-- 合成语音端到端回归：3 次请求均成功，耗时约 8.6–12.3 秒，尚未达到 2–5 秒响应目标。此项与用户实际头显麦克风验收分别记录。
-- 真实截图、自动报告与设备遥测位于 `handoff/integration/evidence`；视觉独立预览位于 `handoff/design/v002/Screenshots`。截图不替代头显体感验收。
+## 本版验证状态
 
-未实现脚部/全身追踪、压力传感器、运动平台或风机；不输出未采集的真实重心诊断。当前项目是普通 PICO 4 和双手柄的单人滑雪应用。
+- 后台45项通过；校准合成检查13项通过，包含左右不同长度、安装角度、无地面拒绝，以及碰撞体根节点高12cm仍映射真实地面。
+- Windows整合101项通过，含三模式、四向触地位移、力度滑块/范围/保存/运行时生效、倒滑/侧滑限速与制动、权威雪面贴地、内部暂停立即显示、计分、真实服务动作与取消旧请求。
+- PCVR用户已确认校准、触地推进/阻力/转向、不中断滑行的B语音、雪板贴地/扬雪、三种身体来源及四向移动手感正常；新增可调力度、原生APK显示/操作/完整滑行/语音与左右振动也已由用户确认正常。
+- 本版APK已安装到PICO 4，用户回复两项检查均“正常”；含可调力度、校准、四向位移、贴雪/扬雪、边滑语音、结算/重开、左右振动。完整反馈记录见handoff/integration/v004/physical-acceptance.json。
+- 设计套件独立导入、字体/布局/状态截图与资源GUID比对另行记录在handoff/design/v004。
+- 用户再次明确确认上述测试为原生APK；本机最近一次原生遥测停在休眠前的校准页，不能据此佐证完整滑行，也不用于持续性能结论。功能体感依据用户确认，自动检查与日志范围分别保留。
 
-## 许可与导出
+## 交付与产品入口
 
-素材来源、许可证、模型统计在 `Assets/Presentation/Documentation`，字体 OFL 在 `Assets/Presentation/Fonts`。Snow 02 使用 Poly Haven CC0 贴图；其余山体、树木、装备和 UI 由工程生成。保留对应 `.meta`、许可证及改动说明。
+源码含EquipmentDefinition、EquipmentCatalog、EquipmentRig与IEquipmentEntitlements，可接商品SKU、内容版本和使用权。当前仅三套本地Demo外观，未实现支付、账号或在线库存。
 
-运行 `python scripts/package_delivery.py` 可重建项目源码、Windows、APK 和验收包，并生成目录内各包的校验清单。设计套件按 v003 README 构建预览后，通过 `python scripts/package_design.py` 单独导出。目前 `handoff/release` 包含：
+```text
+python scripts/package_delivery.py --version 0.4.0 --evidence handoff/integration/v004
+python scripts/package_design_v004.py
+```
 
-| 文件 | 内容 |
-| --- | --- |
-| `SnowSense-0.3.0-source.zip` | 可编辑 Unity 工程、内嵌 PICO SDK、语音桥接源码和启动/部署/构建脚本 |
-| `SnowSense-0.3.0-Windows.zip` | 本次实测 Windows PCVR 程序及运行数据 |
-| `SnowSense-0.3.0-PICO4.apk` | 已部署到 PICO 的最终 APK |
-| `SnowSense-0.3.0-verification.zip` | 验收报告、截图和设备遥测 |
-| `SnowSense-0.3.0-Design-v003.zip` | 设计专用套件：Unity 导入包、独立设计源工程、预览程序、43 张截图和完整设计文档 |
-| `SHA256.json` | 各交付文件的字节数与 SHA-256 校验值 |
+发行文件为SnowSense-0.4.0-source.zip、Windows.zip、PICO4.apk、verification.zip及Design-v004.zip；源码/文档/截图提交Git，生成包经Releases分发。打包器用目录白名单并拒绝已知本机密钥，排除缓存、私有配置、虚拟环境和第三方工具安装目录。
 
-导出器使用目录白名单，并检查当前本机已知密钥；不包含 Unity 缓存、虚拟环境、私有配置或运行日志。Unity、OpenClaw、Node、Android 工具链及 Python 环境保留在当前工作目录，不复制进压缩包。
-
-在新机器解压源码后，将 Windows 包的 `Windows` 文件夹放入 `SnowSense/Builds/`；把 APK 复制为 `SnowSense/Builds/Android/SnowSense.apk`，即可使用上述脚本。仅运行 Windows 包时，先在已配置的源码工程执行 `Start-Demo.ps1 -ServicesOnly`，再连接 PICO Connect/SteamVR 并运行 `Windows/SnowSense.exe`。当前机器无需重新配置凭据。
-
-## 设计专用交付
-
-`handoff/design/v003/REVIEW.html` 提供按页面、状态及模型分类的真实截图浏览；`README.md` 说明查看、导入和重建。v003 补齐设计交接物并与当前主工程的运行资产保持一致，保留原 GUID。独立导入验证记录在 `Documentation/import-validation.json`，设计职责对照在 `DELIVERABLE-CHECKLIST.md`。现有 APK 和 Windows 产品无需因文档、预览与设计导出更新而重新安装。
+新机器将Windows包的Windows文件夹放到源码Builds/下，APK复制为Builds/Android/SnowSense.apk，配置服务后即可使用脚本。设计REVIEW.html可本地浏览实际Unity截图；设计预览明确标记样例数据，不连接AI/外设。来源、许可和实际面数/材质/贴图统计见Assets/Presentation/Documentation。

@@ -23,6 +23,7 @@ namespace SnowSense.Core
         private SkiMotor motor;
         private SkiInputReader input;
         private ProceduralTrackBuilder track;
+        private string settingsBeforeAcceptance;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
         {
@@ -57,8 +58,31 @@ namespace SnowSense.Core
             app = FindFirstObjectByType<AppController>(); ui = FindFirstObjectByType<PresentationRoot>(); motor = FindFirstObjectByType<SkiMotor>(); input = FindFirstObjectByType<SkiInputReader>(); track = FindFirstObjectByType<ProceduralTrackBuilder>(FindObjectsInactive.Include);
             CheckThat("integrated_scene_references", app && ui && motor && input && track);
             if (!app || !ui || !motor || !input || !track) { Finish(); yield break; }
+            settingsBeforeAcceptance=JsonUtility.ToJson(app.State.settings);
             input.probeEnabled = true;
-            Capture("integrated-main-menu");
+            CheckThat("launch_requires_new_calibration",app.State.screen==AppScreen.Calibration && !app.State.calibrationReady);
+            CheckVisibleScreen("calibration");
+            Capture("integrated-startup-calibration");
+            TestPoleRules();
+            ui.RequestCommand("navigate","{\"screen\":\"settings\"}"); CheckVisibleScreen("settings"); Capture("integrated-body-settings");
+            foreach(var source in new[]{"joystick","headset","none"}) {
+                ui.RequestCommand("update_settings","{\"bodyControl\":\""+source+"\"}");
+                CheckThat("body_source_"+source,app.State.settings.bodyControl.ToString().Equals(source,StringComparison.OrdinalIgnoreCase));
+            }
+            TestPoleStrengthSettings();
+            ui.RequestCommand("navigate","{\"screen\":\"equipment\"}");
+            CheckVisibleScreen("equipment");
+            var equipment=FindFirstObjectByType<EquipmentRig>();
+            foreach(var id in new[]{"all_mountain","carving","racing"}) { ui.RequestCommand("select_equipment","{\"equipmentId\":\""+id+"\"}"); CheckThat("equipment_"+id,equipment && equipment.SelectedId==id && equipment.leftSki && equipment.poles.leftVisual); }
+            Capture("integrated-equipment");
+            ui.RequestCommand("return_to_menu"); CheckVisibleScreen("main_menu"); Capture("integrated-main-menu");
+            var actionCoach=FindFirstObjectByType<SnowSense.Coach.CoachClient>();
+            string acknowledgement=actionCoach.ExecuteAppAction?.Invoke(new SnowSense.Coach.AppUiAction{name="navigate",screen="equipment"});
+            CheckThat("coach_executes_equipment_navigation",app.State.screen==AppScreen.Equipment && !string.IsNullOrEmpty(acknowledgement));
+            actionCoach.ExecuteAppAction?.Invoke(new SnowSense.Coach.AppUiAction{name="start_mode",mode="shell"});
+            CheckThat("coach_rejects_unknown_mode",app.State.screen==AppScreen.Equipment);
+            ui.RequestCommand("return_to_menu");
+            if (Array.IndexOf(args,"--coach-action-probe") >= 0) yield return TestLiveCoachActions(actionCoach);
             if (Array.IndexOf(args,"--network-only") >= 0) { Finish(); yield break; }
             var initialSettings = JsonUtility.ToJson(app.State.settings);
             ui.RequestCommand("update_settings", "{\"masterVolume\":2,\"hapticIntensity\":-1,\"steerSensitivity\":2,\"comfortLevel\":9}");
@@ -74,11 +98,19 @@ namespace SnowSense.Core
                 CheckThat(mode + "_calibration", app.State.screen == AppScreen.Calibration);
                 ui.RequestCommand("confirm_calibration");
                 yield return new WaitForSecondsRealtime(.8f);
-                ui.RequestCommand("pause_session");
+                app.SendMessage("Pause");
+                CheckThat(mode+"_internal_pause_renders_immediately",ui.CurrentScreen=="paused");
                 var beforePause = motor.transform.position;
                 yield return new WaitForSecondsRealtime(.15f);
                 CheckThat(mode + "_pause_stops_motion", app.State.screen == AppScreen.Paused && Vector3.Distance(beforePause, motor.transform.position) < .001f);
-                ui.RequestCommand("resume_session");
+                app.SendMessage("Resume");
+                CheckThat(mode+"_internal_resume_renders_immediately",ui.CurrentScreen=="skiing");
+                if(mode=="sport") {
+                    yield return TestFourDirectionMovement();
+                    if(Array.IndexOf(args,"--directions-only")>=0) {input.probeEnabled=false;Finish();yield break;}
+                }
+                input.probePole=true;yield return null;input.probePole=false;
+                CheckThat(mode+"_planted_stroke_starts_from_rest",motor.SpeedMetresPerSecond>1);
                 Time.timeScale = 5;
                 float start = Time.realtimeSinceStartup;
                 bool captured = false, brakeTested = false, poleTested = false;
@@ -110,7 +142,7 @@ namespace SnowSense.Core
                     }
                     var center = TrackSampler.Center(track.Layout, position.z, out var width);
                     if (position.y < center.y - 1.5f) { CheckThat(mode + "_continuous_ground", false, "fell below surface at z=" + position.z); break; }
-                    if (!captured && position.z > 150) { Capture("integrated-" + mode); captured = true; }
+                    if (!captured && position.z > 150) { CheckGroundedEquipment(mode); Capture("integrated-" + mode); captured = true; }
                     yield return null;
                 }
                 Time.timeScale = 1; input.probeBrake = input.probeSteer = 0;
@@ -137,8 +169,109 @@ namespace SnowSense.Core
             race.Cancel(); CheckThat("cancelled_gate_ignored", !race.TryPassGate(2));
             Destroy(owner);
         }
+        private void TestPoleRules()
+        {
+            CheckThat("both_sticks_independently_control_body",PoleSkiController.CombineSticks(new Vector2(.7f,-.4f),Vector2.zero)==new Vector2(.7f,-.4f) && PoleSkiController.CombineSticks(Vector2.zero,new Vector2(-.7f,.4f))==new Vector2(-.7f,.4f));
+            CheckThat("opposing_sticks_balance",PoleSkiController.CombineSticks(Vector2.one,-Vector2.one)==Vector2.zero);
+            CheckThat("pole_length_not_fixed",PoleSkiController.ValidLength(.55f) && PoleSkiController.ValidLength(1.43f) && !PoleSkiController.ValidLength(float.NaN));
+            float Stroke(Vector3 velocity,float grip=1,float height=0,float angle=20)=>PoleSkiController.StrokePower(velocity,Vector3.forward,grip,height,angle);
+            CheckThat("backward_planted_stroke_produces_force",Stroke(Vector3.back)>.25f);
+            CheckThat("stationary_or_virtual_motion_no_force",Stroke(Vector3.zero)==0);
+            CheckThat("airborne_pole_no_force",Stroke(Vector3.back,1,.2f)==0);
+            CheckThat("forward_recovery_no_propulsion",Stroke(Vector3.forward)==0);
+            CheckThat("tracking_jump_no_impulse",Stroke(Vector3.back*10)==0);
+            CheckThat("zero_load_no_force",Stroke(Vector3.back,0)==0);
+            CheckThat("flat_pole_no_force",Stroke(Vector3.back,1,0,85)==0);
+            CheckThat("real_tip_clearance_independent_of_virtual_slope",Mathf.Abs(PoleSkiController.PhysicalTipClearance(new Vector3(.2f,1.1f,.8f),Quaternion.identity,Vector3.down,1.1f))<.001f);
+            CheckThat("planted_pole_has_drag_without_grip_button",PoleSkiController.ContactResistance(0,0,.65f,0,0)>.15f);
+            CheckThat("forward_plant_increases_drag",PoleSkiController.ContactResistance(30,.5f,.65f,0,0)>PoleSkiController.ContactResistance(0,0,.65f,0,0));
+            CheckThat("left_drag_turns_left_and_left_stroke_turns_right",PoleSkiController.ContactSteering(0,0,0,.3f,0)<0&&PoleSkiController.ContactSteering(0,.7f,0,0,0)>0);
+            CheckThat("balanced_poles_do_not_turn",PoleSkiController.ContactSteering(0,.5f,.5f,.2f,.2f)==0);
+            Vector2 Drive(Vector3 velocity,float height=0)=>PoleSkiController.StrokeDrive(velocity,Vector3.forward,1,height,20);
+            CheckThat("backward_stroke_reacts_forward",Drive(Vector3.back).y>.25f);
+            CheckThat("forward_grounded_stroke_reacts_backward",Drive(Vector3.forward).y<-.25f);
+            CheckThat("left_stroke_reacts_right",Drive(Vector3.left).x>.25f);
+            CheckThat("right_stroke_reacts_left",Drive(Vector3.right).x<-.25f);
+            CheckThat("airborne_four_direction_recovery_no_force",Drive(Vector3.right,.2f)==Vector2.zero&&Drive(Vector3.forward,.2f)==Vector2.zero);
+            CheckThat("diagonal_force_preserves_both_axes",Drive(new Vector3(-1,0,-1)).x>.25f&&Drive(new Vector3(-1,0,-1)).y>.25f);
+            CheckThat("vertical_motion_and_jitter_no_planar_force",Drive(Vector3.up)==Vector2.zero&&Drive(Vector3.right*.05f)==Vector2.zero);
+            CheckThat("calibrated_forward_rotates_force_axes",PoleSkiController.StrokeDrive(Vector3.left,Vector3.right,1,0,20).y>.25f);
+            var reverse=SkiMotor.AdvancePlanarVelocity(Vector2.zero,Vector2.down,0,.12f,0,9,.5f);
+            CheckThat("motor_accepts_signed_reverse_speed",reverse.y<-.5f);
+            CheckThat("brake_stops_reverse_and_lateral_motion",SkiMotor.AdvancePlanarVelocity(new Vector2(-1,-1),Vector2.zero,0,.12f,1,9,.1f)==Vector2.zero);
+            CheckThat("flat_stationary_motor_does_not_creep",SkiMotor.AdvancePlanarVelocity(Vector2.zero,Vector2.zero,0,.12f,0,9,1)==Vector2.zero);
+            CheckThat("reverse_stroke_overcomes_downhill_slope",SkiMotor.AdvancePlanarVelocity(Vector2.zero,Vector2.down*1.5f,3.8f,.12f,0,9,.5f).y<-.5f);
+            CheckThat("reverse_and_side_speed_limits",SkiMotor.AdvancePlanarVelocity(new Vector2(9,-9),new Vector2(3,-3),0,.12f,0,9,.1f)==new Vector2(3.5f,-3));
+            var force=new Vector2(.3f,-.4f);
+            CheckThat("pole_strength_scales_both_axes",(PoleSkiController.ComposeDrive(force,Vector2.zero,2)-force*2).sqrMagnitude<.0001f&&(PoleSkiController.ComposeDrive(force,Vector2.zero,.5f)-force*.5f).sqrMagnitude<.0001f);
+            CheckThat("pole_strength_preserves_force_ceiling",PoleSkiController.ComposeDrive(Vector2.one*2,Vector2.one*2,2).magnitude<=3.001f);
+        }
+        private void TestPoleStrengthSettings()
+        {
+            ui.RequestCommand("update_settings","{\"poleStrength\":10}");
+            CheckThat("pole_strength_upper_limit",Mathf.Approximately(app.State.settings.poleStrength,2));
+            ui.RequestCommand("update_settings","{\"poleStrength\":0}");
+            CheckThat("pole_strength_lower_limit",Mathf.Approximately(app.State.settings.poleStrength,.5f));
+            ui.poleStrength.value=1.6f;
+            var poles=FindFirstObjectByType<PoleSkiController>();
+            CheckThat("pole_strength_slider_updates_runtime",poles&&Mathf.Approximately(poles.Strength,1.6f)&&Mathf.Approximately(app.State.settings.poleStrength,1.6f));
+            var saved=JsonUtility.FromJson<AppSettings>(File.ReadAllText(Path.Combine(Application.persistentDataPath,"settings.json")));
+            CheckThat("pole_strength_persisted",Mathf.Approximately(saved.poleStrength,1.6f));
+            ui.RequestCommand("update_settings","{\"poleStrength\":1}");
+        }
+        private IEnumerator TestFourDirectionMovement()
+        {
+            var origin=motor.transform.position;var rotation=motor.transform.rotation;
+            var controller=motor.GetComponent<CharacterController>();
+            var directions=new[]{Vector2.up,Vector2.down,Vector2.left,Vector2.right};
+            var names=new[]{"forward","backward","left","right"};
+            for(int i=0;i<directions.Length;i++) {
+                controller.enabled=false;motor.transform.SetPositionAndRotation(origin,rotation);motor.ResetMotion();controller.enabled=true;
+                input.probeDrive=directions[i]*1.5f; input.probeSteer=input.probeBrake=0;
+                float simulated=0,maxDelta=0;Vector2 integrated=Vector2.zero;int frames=0;
+                while(simulated<.7f) { yield return null; simulated+=Time.deltaTime;maxDelta=Mathf.Max(maxDelta,Time.deltaTime);integrated+=motor.LocalPlanarVelocity*Time.deltaTime;frames++; }
+                var delta=Quaternion.Inverse(rotation)*(motor.transform.position-origin);
+                float moved=Vector2.Dot(new Vector2(delta.x,delta.z),directions[i]);
+                CheckThat("grounded_pole_moves_"+names[i],moved>.2f,"signed displacement="+moved.ToString("0.000")+"m in "+simulated.ToString("0.000")+" game seconds; velocity="+motor.LocalPlanarVelocity+"; integrated="+integrated+"; frames="+frames+"; maxDt="+maxDelta.ToString("0.000")+"; origin="+origin+"; end="+motor.transform.position);
+            }
+            input.probeDrive=Vector2.zero;
+            controller.enabled=false;motor.transform.SetPositionAndRotation(origin,rotation);motor.ResetMotion();controller.enabled=true;
+            yield return null;
+        }
+        private void CheckGroundedEquipment(string mode)
+        {
+            var rig=FindFirstObjectByType<EquipmentRig>(); bool okay=rig;
+            if(rig) foreach(var ski in new[]{rig.leftSki,rig.rightSki}) {
+                if(!ski || !Physics.Raycast(ski.position+Vector3.up*.6f,Vector3.down,out var hit,1.8f,~0,QueryTriggerInteraction.Ignore)) {okay=false;continue;}
+                float clearance=Vector3.Dot(ski.position-hit.point,hit.normal);okay&=clearance>=-.01f&&clearance<.055f;
+            }
+            CheckThat(mode+"_skis_grounded_on_authoritative_surface",okay);
+        }
+        private void CheckVisibleScreen(string expected)
+        {
+            bool okay=true; int active=0;
+            foreach(var screen in ui.screens) { if(!screen.view) {okay=false;continue;} if(screen.view.activeSelf) {active++;okay&=screen.key==expected;} int count=0; foreach(Transform child in ui.transform) if(child.name==screen.key) count++; okay&=count==1; }
+            CheckThat("only_expected_screen_"+expected,okay&&active==1);
+        }
+        private IEnumerator TestLiveCoachActions(SnowSense.Coach.CoachClient coach)
+        {
+            input.probeEnabled=false;
+            coach.Ask("帮我开一场竞技模式",StateJson.Serialize(app.State)); float until=Time.realtimeSinceStartup+30;
+            while(app.State.screen!=AppScreen.Calibration && Time.realtimeSinceStartup<until) yield return null;
+            CheckThat("live_coach_queues_competition_until_calibrated",coach.LastResponseCode==200 && app.State.mode==SkiMode.Competition && app.State.screen==AppScreen.Calibration && !app.State.calibrationReady,"HTTP="+coach.LastResponseCode+", state="+coach.State+", screen="+app.State.screen+", reply="+app.State.subtitle);
+            coach.Cancel(); ui.RequestCommand("return_to_menu");
+            coach.Ask("帮我打开滑雪装备",StateJson.Serialize(app.State)); until=Time.realtimeSinceStartup+30;
+            while(app.State.screen!=AppScreen.Equipment && Time.realtimeSinceStartup<until) yield return null;
+            CheckThat("live_coach_changes_real_screen",coach.LastResponseCode==200 && app.State.screen==AppScreen.Equipment,"HTTP="+coach.LastResponseCode+", state="+coach.State+", screen="+app.State.screen+", reply="+app.State.subtitle);
+            coach.Cancel(); ui.RequestCommand("return_to_menu");
+            coach.Ask("帮我开一场竞技模式",StateJson.Serialize(app.State));
+            ui.RequestCommand("navigate","{\"screen\":\"settings\"}"); yield return new WaitForSecondsRealtime(8);
+            CheckThat("manual_navigation_cancels_pending_action",app.State.screen==AppScreen.Settings);
+            ui.RequestCommand("return_to_menu"); input.probeEnabled=true;
+        }
         private void Capture(string name)
         {
+            Canvas.ForceUpdateCanvases();
             var camera = Camera.main; if (!camera) return;
             var rt = RenderTexture.GetTemporary(1600, 900, 24); var previous = camera.targetTexture; var active = RenderTexture.active;
             try
@@ -150,6 +283,7 @@ namespace SnowSense.Core
         }
         private void Finish()
         {
+            if(app && ui && !string.IsNullOrEmpty(settingsBeforeAcceptance)) { app.State.settings=JsonUtility.FromJson<AppSettings>(settingsBeforeAcceptance); ui.RequestCommand("update_settings","{}"); }
             Time.timeScale = 1; File.WriteAllText(Path.Combine(directory,"automated-gameplay.json"),JsonUtility.ToJson(report,true));
             bool pass = report.checks.TrueForAll(c => c.passed); Debug.Log("[Acceptance] Complete: " + pass); Application.Quit(pass ? 0 : 1);
         }

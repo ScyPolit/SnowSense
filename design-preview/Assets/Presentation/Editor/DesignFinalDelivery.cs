@@ -10,6 +10,16 @@ namespace SnowSense.Presentation.Editor
 {
     public static partial class PresentationBuilder
     {
+        static string deliveryVersion="v004";
+        [MenuItem("SnowSense/Build Presentation/04 Current v004 Delivery")]
+        public static void BuildFinal004() { deliveryVersion="v004"; BuildFinal(); }
+        public static void ExportCurrent004()
+        {
+            Guard(); Verify(); WriteFinalAssetMap(); AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
+            var output=Path.GetFullPath("../handoff/design/v004"); Directory.CreateDirectory(output);
+            AssetDatabase.ExportPackage(Root,output+"/SnowSense-Presentation-v004.unitypackage",ExportPackageOptions.Recurse);
+            Debug.Log("[Presentation] Exported current v004 assets; runtime captures remain unchanged.");
+        }
         [MenuItem("SnowSense/Build Presentation/03 Final Design Delivery")]
         public static void BuildFinal()
         {
@@ -25,16 +35,16 @@ namespace SnowSense.Presentation.Editor
             driver.root = ui;
             driver.menuVisual = GameObject.Find("PREVIEW ONLY - MainMenuVisual");
             driver.trackVisual = GameObject.Find("PREVIEW ONLY - Track visual and surface proxy");
-            driver.galleryPrefabs = new[] { "SkiVisual", "PoleVisual", "GateVisual", "SafetyFenceVisual", "PineTreeVisual", "RockVisual" }
+            driver.galleryPrefabs = new[] { "SkiVisual", "PoleVisual", "GateVisual", "SafetyFenceVisual", "PineTreeVisual", "RockVisual", "Ski-all_mountain", "Ski-carving", "Ski-racing", "Pole-carving", "Pole-racing" }
                 .Select(n => AssetDatabase.LoadAssetAtPath<GameObject>(Root + "/Prefabs/" + n + ".prefab")).ToArray();
             EditorSceneManager.SaveScene(scene, Root + "/Scenes/DesignPreview.unity");
             AssetDatabase.SaveAssets();
             Verify();
             WriteFinalAssetMap();
-            var output = Path.GetFullPath("../handoff/design/v003");
+            var output = Path.GetFullPath("../handoff/design/"+deliveryVersion);
             Directory.CreateDirectory(output);
             AssetDatabase.Refresh();
-            AssetDatabase.ExportPackage(Root, output + "/SnowSense-Presentation-v003.unitypackage", ExportPackageOptions.Recurse);
+            AssetDatabase.ExportPackage(Root, output + "/SnowSense-Presentation-"+deliveryVersion+".unitypackage", ExportPackageOptions.Recurse);
             var settingsType = Type.GetType("UnityEditor.XR.OpenXR.OpenXRPackageSettings, Unity.XR.OpenXR.Editor");
             var settings = settingsType?.GetMethod("GetOrCreateInstance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.Invoke(null, null) as UnityEngine.Object;
             if (settings) EditorBuildSettings.AddConfigObject("com.unity.xr.openxr.settings4", settings, true);
@@ -47,10 +57,10 @@ namespace SnowSense.Presentation.Editor
             });
             if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
                 throw new InvalidOperationException("Final design preview build failed: " + report.summary.result);
-            Debug.Log("[Presentation] v003 final delivery built without regenerating production meshes or prefabs.");
+            Debug.Log("[Presentation] "+deliveryVersion+" final delivery built without regenerating production meshes or prefabs.");
         }
 
-        [Serializable] sealed class AssetMap { public string contract = "0.2.0-frozen"; public Entry[] prefabs; }
+        [Serializable] sealed class AssetMap { public string contract = "0.4.0-additive"; public Entry[] prefabs; }
         [Serializable] sealed class Entry {
             public string path, guid;
             public int renderers, materials, allLodTriangles, colliders, lodGroups;
