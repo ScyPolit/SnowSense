@@ -23,7 +23,7 @@ namespace SnowSense.Core
             bool moving = app.State.screen == AppScreen.Skiing;
             int level = app.State.settings.comfortLevel;
             float target = moving && level > 0 ? Mathf.Clamp01(Mathf.Abs(input.Steer) * 1.4f) * (level == 2 ? 1 : .6f) : 0;
-            vignette = Mathf.MoveTowards(vignette, target, Time.unscaledDeltaTime * 3);
+            vignette = moving?Mathf.MoveTowards(vignette, target, Time.unscaledDeltaTime * 3):0;
             material.SetFloat("_Vignette", vignette);
             material.SetFloat("_Fade", fade);
             overlay.enabled = fade > .001f || vignette > .001f;

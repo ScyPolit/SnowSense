@@ -17,6 +17,6 @@ namespace SnowSense.Presentation
             button.onClick.AddListener(Emit);
         }
         private void OnDestroy() { if (button) button.onClick.RemoveListener(Emit); }
-        public void Emit() { if (root && button && button.interactable) root.RequestCommand(command, payload); }
+        public void Emit() { if (root && button && button.interactable) {root.Feedback(command is "return_to_menu" or "back_from_settings"?"ui-back":"ui-confirm");root.RequestCommand(command, payload);} }
     }
 }

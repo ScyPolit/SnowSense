@@ -1,0 +1,22 @@
+{
+  "utc": "2026-10-21T18:45:33.6845460Z",
+  "screen": "calibration",
+  "xrActive": true,
+  "hmdTracked": true,
+  "userPresent": false,
+  "fps": 64.38200378417969,
+  "meanFrameMs": 0.0,
+  "p95FrameMs": 0.0,
+  "frameSamples": 0,
+  "coachTransport": "direct_cloud",
+  "coachConfigurationReady": true,
+  "coachAsrCode": 0,
+  "coachModelCode": 0,
+  "coachTtsCode": 0,
+  "coachWakeRequests": 0,
+  "installedVersion": "0.6.1",
+  "androidVersionCode": 601,
+  "applicationPid": "30701",
+  "usbReverseRoutes": "",
+  "physicalAcceptance": "Awaiting user verification of movement, separate page following, final round cursors, and voice"
+}

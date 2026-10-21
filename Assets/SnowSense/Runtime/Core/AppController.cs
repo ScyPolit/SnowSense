@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace SnowSense.Core
 {
-    public sealed class AppController : MonoBehaviour
+    public sealed partial class AppController : MonoBehaviour
     {
         [SerializeField] private PresentationRoot presentation;
         [SerializeField] private SkiMotor motor;
@@ -24,6 +24,8 @@ namespace SnowSense.Core
         private ComfortEffects comfort;
         private PoleSkiController poles;
         private EquipmentRig equipment;
+        private SnowAudioDirector audioDirector;
+        private AppScreen settingsReturn=AppScreen.MainMenu;
         private bool pendingStart, applyingCoachAction;
         private int tutorialStep;
         private float tutorialTurn, tutorialBrake;
@@ -46,16 +48,18 @@ namespace SnowSense.Core
             xr = FindFirstObjectByType<XRDeviceBridge>();
             comfort = FindFirstObjectByType<ComfortEffects>();
             poles = FindFirstObjectByType<PoleSkiController>(); equipment = FindFirstObjectByType<EquipmentRig>();
+            audioDirector=GetComponent<SnowAudioDirector>();
         }
         private void OnEnable()
         {
             if (presentation != null) presentation.CommandRequested += OnCommand;
+            if (presentation != null) presentation.FeedbackRequested += OnFeedback;
             if (race != null) { race.ProgressChanged += OnProgress; race.RaceFinished += OnFinished; }
             if (coach != null) { coach.StateChanged += OnCoachState; coach.MicrophoneStatusChanged += OnMicrophoneState; coach.ExecuteAppAction = ExecuteCoachAction; }
         }
         private void Start()
         {
-            try { var path = Path.Combine(Application.persistentDataPath, "settings.json"); if (File.Exists(path)) {var json=File.ReadAllText(path); state.settings = JsonUtility.FromJson<AppSettings>(json) ?? new AppSettings(); if(!json.Contains("\"poleStrength\"")) state.settings.poleStrength=1;} } catch (Exception ex) { Debug.LogWarning("Settings fallback: " + ex.GetType().Name); }
+            try { var path = Path.Combine(Application.persistentDataPath, "settings.json"); if (File.Exists(path)) state.settings=AppSettings.Read(File.ReadAllText(path)); } catch (Exception ex) { Debug.LogWarning("Settings fallback: " + ex.GetType().Name); }
             state.coachState = "offline";
             state.microphoneStatus = Microphone.devices.Length > 0 ? "ready" : "unavailable";
             state.screen = AppScreen.Calibration;
@@ -64,6 +68,7 @@ namespace SnowSense.Core
         private void OnDisable()
         {
             if (presentation != null) presentation.CommandRequested -= OnCommand;
+            if (presentation != null) presentation.FeedbackRequested -= OnFeedback;
             if (race != null) { race.ProgressChanged -= OnProgress; race.RaceFinished -= OnFinished; }
             if (coach != null) { coach.StateChanged -= OnCoachState; coach.MicrophoneStatusChanged -= OnMicrophoneState; coach.ExecuteAppAction = null; }
         }
@@ -106,11 +111,12 @@ namespace SnowSense.Core
 
         private void OnCommand(string command, string payload)
         {
-            if (!applyingCoachAction && command is "navigate" or "select_mode" or "select_track" or "return_to_menu" or "recalibrate" or "select_equipment" or "start_session" or "restart_session" or "pause_session" or "resume_session" or "run_device_test") coach?.Cancel();
+            if (!applyingCoachAction && command is "navigate" or "preview_mode" or "back_from_settings" or "select_mode" or "select_track" or "return_to_menu" or "recalibrate" or "select_equipment" or "start_session" or "restart_session" or "pause_session" or "resume_session" or "run_device_test") coach?.Cancel();
             switch (command)
             {
                 case "navigate": Navigate(ReadString(payload, "screen")); break;
                 case "select_mode": state.mode = ParseMode(ReadString(payload, "mode")); state.screen = AppScreen.TrackSelect; break;
+                case "preview_mode":state.mode=ParseMode(ReadString(payload,"mode"));break;
                 case "select_track": state.trackId = ReadString(payload, "trackId", "alpine_01"); pendingStart = true; state.screen = AppScreen.Calibration; break;
                 case "start_session": pendingStart = true; BeginSession(); break;
                 case "confirm_calibration": CompleteCalibration(); break;
@@ -121,6 +127,11 @@ namespace SnowSense.Core
                 case "restart_session": BeginSession(); break;
                 case "return_to_menu": ReturnToMenu(); break;
                 case "update_settings": UpdateSettings(payload); break;
+                case "set_preference": SetPreference(payload); break;
+                case "reset_preferences": ResetPreferences(ReadString(payload,"field")); break;
+                case "hud_preset": SetHudPreset(ReadString(payload,"field")); break;
+                case "preview_audio": audioDirector?.Preview(ReadString(payload,"field")); break;
+                case "back_from_settings": state.screen=settingsReturn;break;
                 case "recalibrate": Recalibrate(); break;
                 case "select_equipment":
                     var id = ReadString(payload, "equipmentId");
@@ -166,15 +177,17 @@ namespace SnowSense.Core
         }
         private void Pause() { if (state.screen != AppScreen.Skiing) return; state.screen = AppScreen.Paused; motor?.SetMovementEnabled(false); race?.MarkPractice(); race?.Pause(); Time.timeScale = 0f; Publish(); }
         private void Resume() { if (state.screen != AppScreen.Paused) return; Time.timeScale = 1f; race?.Resume(); state.screen = AppScreen.Skiing; motor?.SetMovementEnabled(true); Publish(); }
-        private void ReturnToMenu() { coach?.Cancel(); Time.timeScale = 1f; started = false; race?.Cancel(); state.screen = AppScreen.MainMenu; state.subtitle = ""; motor?.SetMovementEnabled(false); }
+        private void ReturnToMenu() { if(!applyingCoachAction)coach?.Cancel(); Time.timeScale = 1f; started = false; race?.Cancel(); state.screen = AppScreen.MainMenu; state.subtitle = ""; motor?.SetMovementEnabled(false); }
         private void ToggleCoach()
         {
             if (coach == null) return;
+            if(coach.State is CoachState.Listening or CoachState.Transcribing or CoachState.Thinking or CoachState.Speaking or CoachState.Connecting){coach.Cancel();return;}
             if (!state.settings.voiceEnabled)
             {
                 coach.Cancel(); state.coachState = "offline"; state.subtitle = "AI 教练已在设置中关闭"; return;
             }
             haptics?.Submit(HapticCue.CoachListening, HapticHand.Right);
+            audioDirector?.PlayCue("coach-alert");
             coach.BeginListening(StateJson.Serialize(state));
         }
         private void UpdateTutorial()
@@ -199,11 +212,17 @@ namespace SnowSense.Core
         private void OnFinished(SessionResult result) { started = false; state.result = result; result.rank = LocalRanking.Record(state.trackId, state.mode, result); result.coachSummary = $"本地记录：通过 {result.gatesPassed}/{result.gatesTotal} 个旗门，漏门罚时 {result.penaltySeconds:0} 秒。按右手 B 可向 AI 教练询问本次滑行。"; state.screen = AppScreen.Results; motor?.SetMovementEnabled(false); Publish(); }
         private void OnCoachState(CoachState value, string text) { state.coachState = value.ToString().ToLowerInvariant(); state.subtitle = text; Publish(); }
         private void OnMicrophoneState(string value) { state.microphoneStatus = value; Publish(); }
-        private void Publish() { if (presentation != null) presentation.ApplyState(StateJson.Serialize(state)); }
+        private void Publish() {if(xr){state.headTracking=xr.HeadTracked?"追踪正常":"未追踪";state.leftTracking=xr.Left.tracked?"追踪正常":"未追踪";state.rightTracking=xr.Right.tracked?"追踪正常":"未追踪";}if (presentation != null) presentation.ApplyState(StateJson.Serialize(state)); }
         private void PublishThrottled() { if (Time.unscaledTime < nextUiUpdate) return; nextUiUpdate=Time.unscaledTime+.05f; Publish(); }
         private void ApplySettings() { state.settings.Clamp(); AudioListener.volume = state.settings.masterVolume; motor?.SetSteerSensitivity(poles ? .5f : state.settings.steerSensitivity); haptics?.SetIntensity(state.settings.hapticIntensity); if (poles) {poles.BodySource = state.settings.bodyControl;poles.BodySensitivity=state.settings.steerSensitivity;poles.Strength=state.settings.poleStrength;} if (equipment) equipment.Select(state.settings.equipmentId); }
 
-        private void Navigate(string value) { state.screen = value switch { "mode_select" => AppScreen.ModeSelect, "track_select" => AppScreen.TrackSelect, "settings" => AppScreen.Settings, "equipment" => AppScreen.Equipment, "calibration" => AppScreen.Calibration, _ => AppScreen.MainMenu }; }
+        private void Navigate(string value)
+        {
+            if(value=="main_menu"){ReturnToMenu();return;}
+            if(state.screen==AppScreen.Skiing)Pause();
+            if(value=="settings"&&state.screen!=AppScreen.Settings)settingsReturn=started?AppScreen.Paused:AppScreen.MainMenu;
+            state.screen = value switch { "mode_select" => AppScreen.ModeSelect, "track_select" => AppScreen.TrackSelect, "settings" => AppScreen.Settings, "equipment" => AppScreen.Equipment, "calibration" => AppScreen.Calibration, _ => AppScreen.MainMenu };
+        }
         private static SkiMode ParseMode(string value) => value == "tutorial" ? SkiMode.Tutorial : value == "competition" ? SkiMode.Competition : SkiMode.Sport;
         [Serializable] private sealed class SettingsPatch { public int comfortLevel = -1; public float steerSensitivity = -1f; public float hapticIntensity = -1f; public float masterVolume = -1f; public float poleStrength=-1; public bool voiceEnabled; public string posture, bodyControl; }
         private void UpdateSettings(string json)
@@ -218,8 +237,8 @@ namespace SnowSense.Core
             SaveSettings();
         }
         private void SaveSettings() { try { File.WriteAllText(Path.Combine(Application.persistentDataPath, "settings.json"), JsonUtility.ToJson(state.settings, true)); } catch (IOException) { } }
-        [Serializable] private sealed class StringPayload { public string screen; public string mode; public string trackId, equipmentId; }
-        private static string ReadString(string json, string field, string fallback = "") { StringPayload payload = JsonUtility.FromJson<StringPayload>(string.IsNullOrWhiteSpace(json) ? "{}" : json); if (payload == null) return fallback; string value = field == "screen" ? payload.screen : field == "mode" ? payload.mode : field == "equipmentId" ? payload.equipmentId : payload.trackId; return string.IsNullOrEmpty(value) ? fallback : value; }
+        [Serializable] private sealed class StringPayload { public string screen; public string mode; public string trackId, equipmentId,field; }
+        private static string ReadString(string json, string field, string fallback = "") { StringPayload payload = JsonUtility.FromJson<StringPayload>(string.IsNullOrWhiteSpace(json) ? "{}" : json); if (payload == null) return fallback; string value = field == "screen" ? payload.screen : field == "mode" ? payload.mode : field == "equipmentId" ? payload.equipmentId : field=="field"?payload.field:payload.trackId; return string.IsNullOrEmpty(value) ? fallback : value; }
 
         private void UpdatePoseState()
         {
@@ -259,8 +278,6 @@ namespace SnowSense.Core
                         state.mode = ParseMode(action.mode); pendingStart = true; BeginSession(false);
                         Publish(); return state.screen == AppScreen.Calibration ? "已选择目标模式，请先完成本次方向和高度校准。" : "已开始" + PresentationRoot.ModeName(action.mode) + "，请控制身体倾角并按需撑杖。";
                     case "navigate" when action.screen is "main_menu" or "mode_select" or "track_select" or "settings" or "equipment" or "calibration":
-                        if (state.screen == AppScreen.Skiing) Pause();
-                        if (action.screen == "main_menu") { Time.timeScale = 1; started = false; race?.Cancel(); motor?.SetMovementEnabled(false); }
                         Navigate(action.screen); Publish(); return "已打开" + (action.screen == "equipment" ? "滑雪装备" : action.screen == "settings" ? "设置" : action.screen == "calibration" ? "校准" : action.screen == "main_menu" ? "主菜单" : "模式与雪道页面") + "。";
                     case "pause": Pause(); Publish(); return state.screen == AppScreen.Paused ? "滑行已暂停。" : "当前没有正在进行的滑行。";
                     case "resume": Resume(); Publish(); return state.screen == AppScreen.Skiing ? "已继续滑行。" : "当前没有可继续的暂停滑行。";

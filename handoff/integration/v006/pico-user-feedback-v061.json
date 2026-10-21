@@ -1,0 +1,15 @@
+{
+  "accepted": [
+    "四向撑杖与姿态控制",
+    "逐页独立跟随及默认关闭",
+    "射线点击及教练声音"
+  ],
+  "reportedIssues": [
+    "滑行中语音请求返回主菜单未执行",
+    "暂停时出现黑色半透明层",
+    "光标显示方形像素"
+  ],
+  "followUpVersion": "0.6.2",
+  "followUpPhysicalAcceptance": "accepted by user in v0.6.2",
+  "followUpEvidence": "pico-user-acceptance-v062.json"
+}

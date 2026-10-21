@@ -1,0 +1,98 @@
+{
+  "version": "0.6.2",
+  "androidVersionCode": 602,
+  "generatedUtc": "2026-10-21T19:06:44.073425+00:00",
+  "files": [
+    {
+      "path": "Builds/Android/SnowSense.apk",
+      "bytes": 98152278,
+      "sha256": "9b8d69d47127af193a8f7cb4fd084de47713b3ab94d3946103a9f8dbfb47f521"
+    },
+    {
+      "path": "Builds/Windows/SnowSense.exe",
+      "bytes": 672256,
+      "sha256": "5708b42a4eb77784bdab9c168f9422a288f838196c16315699df4020a19dcafe"
+    },
+    {
+      "path": "Builds/Windows/SnowSense_Data/Managed/SnowSense.Runtime.dll",
+      "bytes": 187392,
+      "sha256": "b1e9710d9e5340fa108aa452c43af6c61927b682dc79e17e779d45caa5bbedaa"
+    },
+    {
+      "path": "Builds/Windows/SnowSense_Data/Managed/SnowSense.Presentation.dll",
+      "bytes": 62464,
+      "sha256": "df839b50e906cf11061c93203d219121fb7cebe5a068dd83703f3a8db3cf8069"
+    },
+    {
+      "path": "Builds/Windows/SnowSense_Data/sharedassets0.assets",
+      "bytes": 53523064,
+      "sha256": "f23cda1cec611d2a8fa9cd9b11debcbe9a03e5840bd168a4a283460b78067ac0"
+    },
+    {
+      "path": "Builds/Windows/SnowSense_Data/sharedassets0.assets.resS",
+      "bytes": 612902144,
+      "sha256": "a08ed59d3db5b1b36ce2e6ac2f890e1a62c829b9c2b51b7f1e50abb89f507382"
+    },
+    {
+      "path": "handoff/integration/v006/approved-ui/property-audit.json",
+      "bytes": 1262,
+      "sha256": "e626db8eadc1acf6b3ccb3499599479ef929eb791f62c5b4333d321c84986b12"
+    },
+    {
+      "path": "handoff/integration/v006/approved-ui/comparison.json",
+      "bytes": 28389,
+      "sha256": "a2a7f45cda9d8fb745bf8a50d45dd946a7a56fd0cbb1e6722741953488398ec9"
+    },
+    {
+      "path": "handoff/integration/v006/approved-ui/switch-endpoints.json",
+      "bytes": 977,
+      "sha256": "3491e64d068e637cf27340740e875d1e1930675b5107542a38e6970a15026b95"
+    },
+    {
+      "path": "handoff/integration/v006/ui-audio/ui-audio.json",
+      "bytes": 15216,
+      "sha256": "2280d41d08ede0626223820e45f27cfb226b70f112400951dc974f74a8499ab3"
+    },
+    {
+      "path": "handoff/integration/v006/gameplay/automated-gameplay.json",
+      "bytes": 14440,
+      "sha256": "0ae8ce26e9e050937130fa3104dd0b0e7f51d813db983839ba8e5c7368b18fba"
+    },
+    {
+      "path": "handoff/integration/v006/DELIVERY.txt",
+      "bytes": 2746,
+      "sha256": "c486c8e08ab73538e753504d65931541ffb6d2d699b2bdede7a98b90b1ba20bc"
+    },
+    {
+      "path": "handoff/integration/v006/policy-codec.json",
+      "bytes": 3548,
+      "sha256": "4e52c9de23308d65081938d5f1faa141b9f89cb4b55176bed24d5fe01e35ae73"
+    },
+    {
+      "path": "handoff/integration/v006/coach-navigation/automated-gameplay.json",
+      "bytes": 7335,
+      "sha256": "b015d869e0dad8e458b612a59204a14bdca103f437d7d7d76044750ccb7b40e9"
+    },
+    {
+      "path": "handoff/integration/v006/pico-v062-smoke.json",
+      "bytes": 924,
+      "sha256": "aad053d44e5cbd2bc45adc590f5f68c6dbbd4e97278d9a56243df34aaffbc00e"
+    },
+    {
+      "path": "handoff/integration/v006/pico-v062-errors.json",
+      "bytes": 61,
+      "sha256": "aeb76cd57f559fbfba24c99d22c7169e6a81f09f45ee1100e5f6f233816d675e"
+    },
+    {
+      "path": "handoff/integration/v006/pico-user-feedback-v061.json",
+      "bytes": 447,
+      "sha256": "5a1571218c667bff2bf35847d893cb1248a58b885d04ac647d6c0ab7f5c90960"
+    },
+    {
+      "path": "handoff/integration/v006/pico-user-acceptance-v062.json",
+      "bytes": 649,
+      "sha256": "c25db5ecfa064a26b00ef5c9dc60cd18902947c623b48e0034d2dacd5667638a"
+    }
+  ],
+  "physicalAcceptance": "passed"
+}

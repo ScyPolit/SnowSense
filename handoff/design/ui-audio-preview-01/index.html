@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>雪境智感 · 全界面与声音预览</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <main class="review-shell">
+    <header class="review-header">
+      <div><span class="review-eyebrow">SNOWSENSE / DESIGN REVIEW 01</span><h1>雪境智感 <span>界面与声音</span></h1></div>
+      <div class="review-actions"><button id="sound-switch" type="button">开启声音试听</button><button id="fullscreen" type="button">全屏查看</button></div>
+    </header>
+    <nav id="review-nav" class="review-nav" aria-label="预览页面"></nav>
+    <section id="viewport" class="viewport" aria-label="头显视野界面预览">
+      <div id="scene" class="scene"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+    <div class="review-caption"><span id="view-caption">主菜单</span><span>概念预览 · 数值与外设为演示 · 未修改正式工程</span></div>
+    <section class="sound-lab" aria-labelledby="sound-title">
+      <div class="sound-heading"><div><span class="review-eyebrow">SOUND DIRECTION</span><h2 id="sound-title">听见雪场，也听清教练</h2><p>轻柔氛围音乐、细碎雪声与克制的交互反馈。可逐项试听，也可播放一段完整场景。</p></div><button id="sound-sequence" type="button">播放 20 秒场景</button></div>
+      <div id="sound-samples" class="sound-samples"></div>
+      <div class="sound-foot"><span id="audio-status" role="status" aria-live="polite">声音未开启；点击任一试听按钮即可播放样例。</span><button id="stop-sounds" type="button">停止全部声音</button></div>
+    </section>
+    <footer class="review-footer">音乐与音效为本次预览制作的合成样例；教练示例沿用百炼 Cherry 音色。页面可离线浏览与试听，无需服务凭据。</footer>
+  </main>
+</body>
+</html>

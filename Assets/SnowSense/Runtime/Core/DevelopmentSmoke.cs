@@ -208,6 +208,7 @@ namespace SnowSense.Core
         }
         private void TestPoleStrengthSettings()
         {
+            ui.SelectLocalTab("settings","controls");
             ui.RequestCommand("update_settings","{\"poleStrength\":10}");
             CheckThat("pole_strength_upper_limit",Mathf.Approximately(app.State.settings.poleStrength,2));
             ui.RequestCommand("update_settings","{\"poleStrength\":0}");
@@ -258,12 +259,20 @@ namespace SnowSense.Core
             input.probeEnabled=false;
             coach.Ask("帮我开一场竞技模式",StateJson.Serialize(app.State)); float until=Time.realtimeSinceStartup+30;
             while(app.State.screen!=AppScreen.Calibration && Time.realtimeSinceStartup<until) yield return null;
-            CheckThat("live_coach_queues_competition_until_calibrated",coach.LastResponseCode==200 && app.State.mode==SkiMode.Competition && app.State.screen==AppScreen.Calibration && !app.State.calibrationReady,"HTTP="+coach.LastResponseCode+", state="+coach.State+", screen="+app.State.screen+", reply="+app.State.subtitle);
+            CheckThat("live_coach_queues_competition_until_calibrated",coach.LastAppAction=="start_mode/competition" && app.State.mode==SkiMode.Competition && app.State.screen==AppScreen.Calibration && !app.State.calibrationReady,"action="+coach.LastAppAction+", state="+coach.State+", screen="+app.State.screen);
             coach.Cancel(); ui.RequestCommand("return_to_menu");
             coach.Ask("帮我打开滑雪装备",StateJson.Serialize(app.State)); until=Time.realtimeSinceStartup+30;
             while(app.State.screen!=AppScreen.Equipment && Time.realtimeSinceStartup<until) yield return null;
-            CheckThat("live_coach_changes_real_screen",coach.LastResponseCode==200 && app.State.screen==AppScreen.Equipment,"HTTP="+coach.LastResponseCode+", state="+coach.State+", screen="+app.State.screen+", reply="+app.State.subtitle);
+            CheckThat("live_coach_changes_real_screen",coach.LastAppAction=="navigate/equipment" && app.State.screen==AppScreen.Equipment,"action="+coach.LastAppAction+", state="+coach.State+", screen="+app.State.screen);
             coach.Cancel(); ui.RequestCommand("return_to_menu");
+            input.probeEnabled=true;ui.RequestCommand("start_session");yield return new WaitForSecondsRealtime(.7f);input.probePole=true;yield return null;input.probePole=false;
+            CheckThat("voice_return_probe_starts_while_skiing",app.State.screen==AppScreen.Skiing&&motor.SpeedMetresPerSecond>1);
+            coach.Ask("返回主菜单",StateJson.Serialize(app.State));yield return null;
+            CheckThat("voice_return_reaches_real_main_menu",app.State.screen==AppScreen.MainMenu&&ui.CurrentScreen=="main_menu"&&Time.timeScale==1&&coach.LastAppAction=="navigate/main_menu");
+            var position=motor.transform.position;yield return new WaitForSecondsRealtime(.2f);CheckThat("voice_return_stops_motion",Vector3.Distance(position,motor.transform.position)<.001f);
+            until=Time.realtimeSinceStartup+35;while(coach.State is not (SnowSense.Coach.CoachState.Speaking or SnowSense.Coach.CoachState.Idle or SnowSense.Coach.CoachState.Error or SnowSense.Coach.CoachState.Offline)&&Time.realtimeSinceStartup<until)yield return null;
+            CheckThat("voice_return_acknowledgement_not_self_cancelled",coach.LastTtsCode==200&&coach.LastAudioCode==200&&coach.State is SnowSense.Coach.CoachState.Speaking or SnowSense.Coach.CoachState.Idle,"state="+coach.State+", TTS="+coach.LastTtsCode+", audio="+coach.LastAudioCode);
+            coach.Cancel();input.probeEnabled=false;
             coach.Ask("帮我开一场竞技模式",StateJson.Serialize(app.State));
             ui.RequestCommand("navigate","{\"screen\":\"settings\"}"); yield return new WaitForSecondsRealtime(8);
             CheckThat("manual_navigation_cancels_pending_action",app.State.screen==AppScreen.Settings);

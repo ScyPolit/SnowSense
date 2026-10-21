@@ -17,7 +17,8 @@ namespace SnowSense.Editor
             var report=new Report();
             void Check(string name,bool okay){report.checks.Add(new(){name=name,passed=okay});Debug.Log("[Standalone AI] "+name+": "+okay);}
             CoachActionPolicy.Decode("not-json","帮我开一场竞技模式",out var action);Check("explicit_competition_survives_bad_model_format",action?.mode=="competition"&&action.name=="start_mode");
-            foreach(string text in new[]{"怎么打开装备？","不要开始竞技模式","打开装备？","取消比赛"}) {CoachActionPolicy.Decode("{\"reply\":\"收到\",\"action\":{\"name\":\"start_mode\",\"mode\":\"competition\"}}",text,out action);Check("no_action_for_"+text,action==null);}
+            foreach(string text in new[]{"返回主菜单","请你帮我回到主界面。","退出到主页","带我回首页吧"}){CoachActionPolicy.Decode("{\"reply\":\"可以返回\",\"action\":null}",text,out action);Check("explicit_menu_return_"+text,action?.name=="navigate"&&action.screen=="main_menu");}
+            foreach(string text in new[]{"怎么打开装备？","不要开始竞技模式","打开装备？","取消比赛","别返回主菜单","不要退出到主页","如何回到主页？"}) {CoachActionPolicy.Decode("{\"reply\":\"收到\",\"action\":{\"name\":\"start_mode\",\"mode\":\"competition\"}}",text,out action);Check("no_action_for_"+text,action==null);}
             Check("compound_not_an_exact_action",CoachActionPolicy.Exact("帮我打开装备然后删除文件")==null);
             foreach(var unsupported in new[]{new AppUiAction{name="run_shell"},new AppUiAction{name="start_mode",mode="unknown"},new AppUiAction{name="navigate",screen="billing"},new AppUiAction{name="select_equipment",equipmentId="unowned"}}) Check("invalid_action_"+unsupported.name,!CoachActionPolicy.Valid(unsupported));
             Check("local_finite_equipment_intent",CoachActionPolicy.Exact("请帮我打开滑雪装备界面。").screen=="equipment");

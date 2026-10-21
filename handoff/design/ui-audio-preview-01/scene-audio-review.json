@@ -1,0 +1,16 @@
+{
+  "kind": "Fixed review mix, not a captured gameplay recording",
+  "seconds": 20.5,
+  "format": "PCM16 stereo 44100Hz",
+  "events": [
+    "countdown",
+    "pole plant",
+    "ski glide",
+    "carve",
+    "gate pass",
+    "coach with music ducking",
+    "finish"
+  ],
+  "peak": 0.3409,
+  "sha256": "03037f0c6d39ecbb8fcf79e71ed30e5f00e5b3f278b57692aec4c460b3945a2a"
+}

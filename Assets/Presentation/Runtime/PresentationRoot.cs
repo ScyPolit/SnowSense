@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace SnowSense.Presentation
 {
     /// <summary>Contract 0.2.0. Displays snapshots; commands have no gameplay side effects.</summary>
-    public sealed class PresentationRoot : MonoBehaviour
+    public sealed partial class PresentationRoot : MonoBehaviour
     {
         public event Action<string, string> CommandRequested;
         [Serializable] public sealed class Screen { public string key; public GameObject view; }
@@ -26,6 +26,10 @@ namespace SnowSense.Presentation
         private ViewState state = new ViewState();
         public string LastStateJson { get; private set; } = "{}";
         public string CurrentScreen => state.screen;
+        public SettingsState Preferences => state.settings;
+        public ApprovedPresentation approved;
+        public event Action<string> FeedbackRequested;
+        public void Feedback(string cue)=>FeedbackRequested?.Invoke(cue);
 
         private void Awake() { Render(); }
 
@@ -91,6 +95,7 @@ namespace SnowSense.Presentation
                     _ => false
                 });
             if (coachIndicator) coachIndicator.color = state.coachState is "error" or "offline" ? Hex("C9A66B") : Hex("8AC8E0");
+            RenderUnifiedLayout();
         }
 
         private string Value(string key)
@@ -123,6 +128,9 @@ namespace SnowSense.Presentation
                 "volume" => Mathf.RoundToInt(Safe01(state.settings.masterVolume) * 100) + "%",
                 "pole_strength" => SafeStrength(state.settings.poleStrength).ToString("0.00",System.Globalization.CultureInfo.InvariantCulture) + "×",
                 "voice" => state.settings.voiceEnabled ? "AI 语音已开启" : "AI 语音已关闭",
+                "settings_title" => settingsCategory switch {"audio"=>"声音与音乐","controls"=>"操作与姿态","comfort"=>"舒适与画面","coach"=>"AI 教练","devices"=>"校准与外设",_=>"滑行显示"},
+                "musicVolume" => Percent(state.settings.musicVolume),"ambienceVolume" => Percent(state.settings.ambienceVolume),"sfxVolume" => Percent(state.settings.sfxVolume),"coachVolume" => Percent(state.settings.coachVolume),
+                "uiScale" => state.settings.uiScale.ToString("0")+"%","edgeMargin" => state.settings.edgeMargin.ToString("0")+"%",
                 "result_title" => result == null ? "等待本次成绩" : result.completed ? "抵达终点" : "本次滑行已结束",
                 "result_time" => result == null ? "—" : FormatTime(result.elapsedSeconds + result.penaltySeconds),
                 "result_base" => result == null ? "滑行用时  —" : "滑行用时  " + FormatTime(result.elapsedSeconds),
@@ -158,6 +166,7 @@ namespace SnowSense.Presentation
             _ => "麦克风状态待检测"
         };
         private static bool Valid(float value) => value >= 0 && !float.IsNaN(value) && !float.IsInfinity(value);
+        private static string Percent(float value)=>Mathf.RoundToInt(Safe01(value)*100)+"%";
         private static float Safe01(float value) => float.IsNaN(value) || float.IsInfinity(value) ? 0 : Mathf.Clamp01(value);
         private static float SafeStrength(float value) => float.IsFinite(value) && value > 0 ? Mathf.Clamp(value,.5f,2) : 1;
         private static void SetVisible(GameObject go, bool active) { if (go && go.activeSelf != active) go.SetActive(active); }
@@ -170,6 +179,7 @@ namespace SnowSense.Presentation
         public float speedKmh = -1, elapsedSeconds = -1;
         public int gatesPassed, gatesTotal, nextGateOrder;
         public string coachState = "offline", microphoneStatus = "unknown", subtitle = "", hint = "";
+        public string headTracking="等待追踪",leftTracking="等待追踪",rightTracking="等待追踪";
         public bool isPreview;
         public SettingsState settings = new SettingsState();
         public ResultState result;
@@ -179,14 +189,10 @@ namespace SnowSense.Presentation
         public float poleLateral,poleLongitudinal;
         public string calibrationMessage = "请依次记录方向和触地高度";
     }
-    [Serializable] public sealed class SettingsState
+    [Serializable] public sealed class SettingsState : PreferenceValues
     {
-        public int comfortLevel = 1;
-        public float steerSensitivity = .5f, hapticIntensity = .7f, masterVolume = .8f;
-        public float poleStrength=1;
-        public bool voiceEnabled = true;
         public string posture = "standing";
-        public string bodyControl = "joystick", equipmentId = "all_mountain";
+        public string bodyControl = "joystick";
     }
     [Serializable] public sealed class ResultState
     {

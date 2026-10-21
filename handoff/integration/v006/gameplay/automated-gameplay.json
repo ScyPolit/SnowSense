@@ -1,0 +1,530 @@
+{
+    "kind": "automated desktop gameplay, not physical XR acceptance",
+    "checks": [
+        {
+            "name": "integrated_scene_references",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "launch_requires_new_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "both_sticks_independently_control_body",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "opposing_sticks_balance",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_length_not_fixed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "backward_planted_stroke_produces_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "stationary_or_virtual_motion_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "airborne_pole_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "forward_recovery_no_propulsion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tracking_jump_no_impulse",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "zero_load_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "flat_pole_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "real_tip_clearance_independent_of_virtual_slope",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "planted_pole_has_drag_without_grip_button",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "forward_plant_increases_drag",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_drag_turns_left_and_left_stroke_turns_right",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "balanced_poles_do_not_turn",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "backward_stroke_reacts_forward",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "forward_grounded_stroke_reacts_backward",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_stroke_reacts_right",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "right_stroke_reacts_left",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "airborne_four_direction_recovery_no_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "diagonal_force_preserves_both_axes",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "vertical_motion_and_jitter_no_planar_force",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "calibrated_forward_rotates_force_axes",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "motor_accepts_signed_reverse_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "brake_stops_reverse_and_lateral_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "flat_stationary_motor_does_not_creep",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "reverse_stroke_overcomes_downhill_slope",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "reverse_and_side_speed_limits",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_strength_scales_both_axes",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_strength_preserves_force_ceiling",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_settings",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "body_source_joystick",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "body_source_headset",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "body_source_none",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_strength_upper_limit",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_strength_lower_limit",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_strength_slider_updates_runtime",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pole_strength_persisted",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_equipment",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "equipment_all_mountain",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "equipment_carving",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "equipment_racing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "only_expected_screen_main_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "coach_executes_equipment_navigation",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "coach_rejects_unknown_mode",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "live_coach_queues_competition_until_calibrated",
+            "passed": true,
+            "detail": "action=start_mode/competition, state=Thinking, screen=Calibration"
+        },
+        {
+            "name": "live_coach_changes_real_screen",
+            "passed": true,
+            "detail": "action=navigate/equipment, state=Thinking, screen=Equipment"
+        },
+        {
+            "name": "voice_return_probe_starts_while_skiing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "voice_return_reaches_real_main_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "voice_return_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "voice_return_acknowledgement_not_self_cancelled",
+            "passed": true,
+            "detail": "state=Speaking, TTS=200, audio=200"
+        },
+        {
+            "name": "manual_navigation_cancels_pending_action",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "settings_clamped",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "skipped_gate_later_passes",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "duplicates_and_reverse_rejected",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "missed_gates_count_once",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "paused_gate_ignored",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "resumed_gate_accepted",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "cancelled_gate_ignored",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_mode_selection",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_internal_pause_renders_immediately",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_pause_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_internal_resume_renders_immediately",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "grounded_pole_moves_forward",
+            "passed": true,
+            "detail": "signed displacement=1.289m in 0.700 game seconds; velocity=(0.00, 3.73); integrated=(0.00, 1.30); frames=2450; maxDt=0.008; origin=(0.00, 0.08, 0.00); end=(0.00, -0.09, 1.29)"
+        },
+        {
+            "name": "grounded_pole_moves_backward",
+            "passed": true,
+            "detail": "signed displacement=1.335m in 0.700 game seconds; velocity=(0.00, -3.00); integrated=(0.00, -1.33); frames=2533; maxDt=0.002; origin=(0.00, 0.08, 0.00); end=(0.00, 0.08, -1.33)"
+        },
+        {
+            "name": "grounded_pole_moves_left",
+            "passed": true,
+            "detail": "signed displacement=1.248m in 0.700 game seconds; velocity=(-3.37, 0.00); integrated=(-1.25, 0.00); frames=2573; maxDt=0.001; origin=(0.00, 0.08, 0.00); end=(-1.25, 0.08, 0.00)"
+        },
+        {
+            "name": "grounded_pole_moves_right",
+            "passed": true,
+            "detail": "signed displacement=1.247m in 0.700 game seconds; velocity=(3.37, 0.00); integrated=(1.25, 0.00); frames=2561; maxDt=0.001; origin=(0.00, 0.08, 0.00); end=(1.25, 0.08, 0.00)"
+        },
+        {
+            "name": "sport_planted_stroke_starts_from_rest",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_brakes_reduce_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_pole_input_accelerates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_skis_grounded_on_authoritative_surface",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_collision_finish",
+            "passed": true,
+            "detail": "z=598.9"
+        },
+        {
+            "name": "sport_gates_detected",
+            "passed": true,
+            "detail": "12/12"
+        },
+        {
+            "name": "sport_penalty_and_practice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "sport_return_to_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_mode_selection",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_internal_pause_renders_immediately",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_pause_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_internal_resume_renders_immediately",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_planted_stroke_starts_from_rest",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_brakes_reduce_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_pole_input_accelerates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_skis_grounded_on_authoritative_surface",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_collision_finish",
+            "passed": true,
+            "detail": "z=598.9"
+        },
+        {
+            "name": "tutorial_gates_detected",
+            "passed": true,
+            "detail": "12/12"
+        },
+        {
+            "name": "tutorial_penalty_and_practice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "tutorial_return_to_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_mode_selection",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_internal_pause_renders_immediately",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_pause_stops_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_internal_resume_renders_immediately",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_planted_stroke_starts_from_rest",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_brakes_reduce_speed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_pole_input_accelerates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_skis_grounded_on_authoritative_surface",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_collision_finish",
+            "passed": true,
+            "detail": "z=599.1"
+        },
+        {
+            "name": "competition_gates_detected",
+            "passed": true,
+            "detail": "12/12"
+        },
+        {
+            "name": "competition_penalty_and_practice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "competition_return_to_menu",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

@@ -30,6 +30,10 @@ namespace SnowSense.Coach
         public string ActiveMicrophone => microphone ?? "";
         public long LastResponseCode { get; private set; }
         public string LastTranscript {get;private set;}="";
+        public string LastAppAction {get;private set;}="";
+        public string LastAppActionResult {get;private set;}="";
+        public int ExecutedAppActions {get;private set;}
+        public void SetPlaybackVolume(float volume){if(speaker)speaker.volume=Mathf.Clamp01(volume);}
         public event Action<CoachState, string> StateChanged;
         public event Action<string> MicrophoneStatusChanged;
         public Func<AppUiAction, string> ExecuteAppAction;
@@ -145,6 +149,13 @@ namespace SnowSense.Coach
         }
         private IEnumerator TextAndSpeech(string utterance, string context)
         {
+            // Explicit finite UI commands execute locally; prose from the model cannot replace the action.
+            var exact=CoachActionPolicy.IsTextOnly(utterance)?null:CoachActionPolicy.Exact(utterance);
+            if(exact!=null){
+                string acknowledgement=ApplyAppAction(exact);SetState(CoachState.Thinking,acknowledgement);
+                if(directSelected){if(DirectReady())yield return DirectSpeak(acknowledgement);}else yield return BridgeSpeak(acknowledgement);
+                request=null;yield break;
+            }
             if(directSelected) {yield return DirectTextAndSpeech(utterance,context);yield break;}
             SetState(CoachState.Thinking, "教练思考中…");
             activeWeb = JsonPost("/coach", new RequestBody { text = utterance, context = context ?? "{}", app_actions = true, session_id = sessionId });
@@ -154,8 +165,18 @@ namespace SnowSense.Coach
             string reply = response.reply;
             if (string.IsNullOrWhiteSpace(reply)) { SetState(CoachState.Error, "教练返回了空回答"); request = null; yield break; }
             if (response.action != null)
-                reply = ExecuteAppAction != null ? ExecuteAppAction(response.action) : "当前客户端不支持此操作，请使用界面按钮。";
+                reply = ApplyAppAction(response.action);
             SetState(CoachState.Thinking, reply);
+            yield return BridgeSpeak(reply);request=null;
+        }
+        private string ApplyAppAction(AppUiAction action)
+        {
+            if(!CoachActionPolicy.Valid(action)||ExecuteAppAction==null)return "当前客户端不支持此操作，请使用界面按钮。";
+            LastAppAction=action.name+"/"+(action.screen??action.mode??action.equipmentId??"");
+            LastAppActionResult=ExecuteAppAction(action);ExecutedAppActions++;return LastAppActionResult;
+        }
+        private IEnumerator BridgeSpeak(string reply)
+        {
             activeWeb = UnityWebRequestMultimedia.GetAudioClip(BaseUrl + "/tts", AudioType.WAV);
             activeWeb.method = UnityWebRequest.kHttpVerbPOST;
             activeWeb.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JsonUtility.ToJson(new RequestBody { text = reply.Length > 600 ? reply.Substring(0, 600) : reply })));

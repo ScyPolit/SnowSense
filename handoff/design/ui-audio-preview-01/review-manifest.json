@@ -1,0 +1,290 @@
+{
+  "title": "SnowSense UI and Audio Preview 01",
+  "status": "Awaiting user design approval; formal Unity, APK and PCVR unchanged",
+  "pages": 10,
+  "settings_categories": 6,
+  "hud_toggles": 12,
+  "individual_audio_samples": 17,
+  "portable_mix_seconds": 20.5,
+  "browser_interaction_checks": 37,
+  "browser_interaction_passed": true,
+  "rendered_screenshots": 20,
+  "known_provider_secret_hits": 0,
+  "files": [
+    {
+      "file": "audio/ambience-wind.wav",
+      "bytes": 2116844,
+      "sha256": "7df42f111ba4a7f589471c8cc943b6a69032fcf0f94f58880eb21482d4d11374"
+    },
+    {
+      "file": "audio/bgm-alpine.wav",
+      "bytes": 4233644,
+      "sha256": "3a08942821359f6bd1d4da453960d55e39ba1ceb23479451877203524ee925d1"
+    },
+    {
+      "file": "audio/calibrated.wav",
+      "bytes": 123520,
+      "sha256": "911d2712cdd5822fd68f70ae7af3ee89c548265a266e1fb7beaccf218b71c24d"
+    },
+    {
+      "file": "audio/coach-alert.wav",
+      "bytes": 74132,
+      "sha256": "9d67b072eef732d8e0b1b614a1e26efd61fb05a888209c051e9fe8d93c63f2c7"
+    },
+    {
+      "file": "audio/coach-voice.wav",
+      "bytes": 184364,
+      "sha256": "f91cb54604492c7065c417116804ad64ff06f0e004fe593ccf090dfe068aced9"
+    },
+    {
+      "file": "audio/countdown.wav",
+      "bytes": 599804,
+      "sha256": "67c130bf9f194b459937a72ca5593025c162cef3c45c28adcc464a7fdbbc059d"
+    },
+    {
+      "file": "audio/error.wav",
+      "bytes": 56492,
+      "sha256": "63c5902f646873872fece58160b64ad9c48b62f32b5d6f11fd547e00b416af17"
+    },
+    {
+      "file": "audio/finish.wav",
+      "bytes": 405760,
+      "sha256": "9f20e41f3cb62e4132b8a8b4ef94d88b24e807db0dccb83958102a068188bd32"
+    },
+    {
+      "file": "audio/gate-pass.wav",
+      "bytes": 91772,
+      "sha256": "9a98079cfb0d9c7a7e1189a6107ef43ea32588e329cc1e6c5c8018f9b9c28e9a"
+    },
+    {
+      "file": "audio/pause.wav",
+      "bytes": 56492,
+      "sha256": "29475cb5214be5fa82d8f4fdb013f8433c87a6e705fec299929cf1c84f1807d0"
+    },
+    {
+      "file": "audio/pole-plant.wav",
+      "bytes": 67076,
+      "sha256": "bda6381c2f91a1ed882b3413867e33320dde9daaeb1a79e78588f25aeb5b1b3c"
+    },
+    {
+      "file": "audio/scene-preview.wav",
+      "bytes": 3616244,
+      "sha256": "03037f0c6d39ecbb8fcf79e71ed30e5f00e5b3f278b57692aec4c460b3945a2a"
+    },
+    {
+      "file": "audio/ski-carve.wav",
+      "bytes": 264644,
+      "sha256": "9a4e6a8c225adc7a832994c01f33a267469c958747e9cf5914871990daf2ce20"
+    },
+    {
+      "file": "audio/ski-glide.wav",
+      "bytes": 564524,
+      "sha256": "3b4be0c5d715f4e4223d8b3f678507e00ebc08d0a8433c4db759bbea8cd82fc5"
+    },
+    {
+      "file": "audio/ui-back.wav",
+      "bytes": 45908,
+      "sha256": "e0c0fc175cec5c881bde48fcb5ee0ba37ee292497ab751f862ac6daa0f238766"
+    },
+    {
+      "file": "audio/ui-confirm.wav",
+      "bytes": 52964,
+      "sha256": "48482723c9a051a111f5e01c06845b45699db98e4d9e08d9036f43173d668d32"
+    },
+    {
+      "file": "audio/ui-focus.wav",
+      "bytes": 15036,
+      "sha256": "083c563748b3f8a6be6d0ba2efc8aa0366309e39e9f11829450465579af3a5bc"
+    },
+    {
+      "file": "audio/ui-toggle.wav",
+      "bytes": 20328,
+      "sha256": "7512a835ab3f52e48542a8b20569248b6c4dbc8b9e192f1fbfe8e7de0825b987"
+    },
+    {
+      "file": "audio-manifest.json",
+      "bytes": 8203,
+      "sha256": "7c5c98cb0a2278d7d9ba3f162cd6a0972b93d8de1dfc1aa58ba9f6a1efd34c2d"
+    },
+    {
+      "file": "generation-prompts.txt",
+      "bytes": 921,
+      "sha256": "f707679f9589b0812949db429d59d09bb750665d86673313d47eda99e20ce909"
+    },
+    {
+      "file": "images/alpine-background.png",
+      "bytes": 1838872,
+      "sha256": "7b10ab6f0dd2ef45d5debe54c723c330efef5fd557ee8c7e679b4be7c6052c96"
+    },
+    {
+      "file": "images/Equipment-all_mountain.png",
+      "bytes": 51728,
+      "sha256": "e20db78601c4ee8d3af7410340d152a2cb7d873957d3774f18ab4062dfaa5658"
+    },
+    {
+      "file": "images/Equipment-carving.png",
+      "bytes": 52442,
+      "sha256": "4c7255c087fe45f511bb0bfa83d2bedeaa29193e6797ba011b12694284db2edd"
+    },
+    {
+      "file": "images/Equipment-racing.png",
+      "bytes": 50309,
+      "sha256": "9bcb1777173e27e4ab10b32cf866fb6c857bce18152a5abf65eb397524adbb01"
+    },
+    {
+      "file": "images/NotoSansSC-VF.ttf",
+      "bytes": 17773244,
+      "sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a"
+    },
+    {
+      "file": "images/OFL-NotoSansSC.txt",
+      "bytes": 3567,
+      "sha256": "b8c74c9096ef12ab3275969141ad69e8dd5fd3c44d4bf879a6566686d223171b"
+    },
+    {
+      "file": "index.html",
+      "bytes": 2104,
+      "sha256": "683b1a815e5ba8217b699e8ce33ba795ffc004f617fbf4fac10eda6ff3565df4"
+    },
+    {
+      "file": "interaction-review.json",
+      "bytes": 5972,
+      "sha256": "d92c4610c102b695475fa6b919858cc26ccde7198c680d98c77679966b1c6a12"
+    },
+    {
+      "file": "layout-review.json",
+      "bytes": 133,
+      "sha256": "de37262297ee591d2f4735c9c4b3b43f931536e25f5ff666b5c71d6096bc97f2"
+    },
+    {
+      "file": "make_audio.py",
+      "bytes": 5485,
+      "sha256": "b2573485401a01eb927e0e575745fc28d5bca161cf0c3550fc2663938ca11faf"
+    },
+    {
+      "file": "make_mix.py",
+      "bytes": 2347,
+      "sha256": "c7ab72b7330f141791b230f011bb5688de6331984208a5cd2f9f520bdba9b771"
+    },
+    {
+      "file": "preview.css",
+      "bytes": 20828,
+      "sha256": "78a5d6615261f3e1651fbdda4d9be9bfe0e30fed637119a6e0f699cfcc948f05"
+    },
+    {
+      "file": "preview.js",
+      "bytes": 34379,
+      "sha256": "45d332bb4870f26d292a0b86fc55bb98d4a1a675a1b76e7866ad66f278336bbe"
+    },
+    {
+      "file": "REVIEW.txt",
+      "bytes": 2427,
+      "sha256": "9b908f7b2559ff3c1013d8e217f75adc6d06676f5b83a52cbec56e18a2251659"
+    },
+    {
+      "file": "scene-audio-review.json",
+      "bytes": 366,
+      "sha256": "89050566702adb098ddba06363300196a620ae880a29ffd9640a6fda6eff90ed"
+    },
+    {
+      "file": "screenshots/calibration-height.png",
+      "bytes": 1428083,
+      "sha256": "30191380e24ad613fe67408357e69d2359b17ae265610e6638b4727a807aaff6"
+    },
+    {
+      "file": "screenshots/calibration-ready.png",
+      "bytes": 1394007,
+      "sha256": "f92df98b8f66cd3e0460a3c74d2d5fdf5fba7a927f60197ed28c66ccdc7cd49c"
+    },
+    {
+      "file": "screenshots/calibration.png",
+      "bytes": 1450791,
+      "sha256": "6c6084c08da52f7ce47cbe166239fc65f63f19f9002f5f35ac32a190333d9e66"
+    },
+    {
+      "file": "screenshots/device_test.png",
+      "bytes": 1408877,
+      "sha256": "7e11bb2fc13d79a80943d5f3103340459c47c67a19311a80f1847fcf51e657ca"
+    },
+    {
+      "file": "screenshots/equipment.png",
+      "bytes": 1365020,
+      "sha256": "01df9d2941bd66d9fa0323e57f2b6d29e78a07edbbb9913830e74fbdf077a6b3"
+    },
+    {
+      "file": "screenshots/main_menu.png",
+      "bytes": 1451297,
+      "sha256": "4d83e30ab9cc338f876853b8db72bb145f1617aaa2f1463b3b32b48a2317663f"
+    },
+    {
+      "file": "screenshots/mode_select.png",
+      "bytes": 1421111,
+      "sha256": "66a03e18b04a08b8ee5e2333fa43ddb5efa06de7576a602c23f7f360465e2ea4"
+    },
+    {
+      "file": "screenshots/paused.png",
+      "bytes": 1398857,
+      "sha256": "1fb3d88262ec4ecd4b32b3869ca131970786caf7b016ef53afcbf840f120b4d3"
+    },
+    {
+      "file": "screenshots/results.png",
+      "bytes": 1394701,
+      "sha256": "da8850f4d5b999b62a56d0fb1b39ce4e4bef1edc004ed90cadd5ee7b00ee81a3"
+    },
+    {
+      "file": "screenshots/settings-audio.png",
+      "bytes": 1269581,
+      "sha256": "010080309604153573a556ba209de9e36b0827c562f5ff8e5b4bb5f50e325bd0"
+    },
+    {
+      "file": "screenshots/settings-coach.png",
+      "bytes": 1289360,
+      "sha256": "2655af26c5a713b29d0515805f3ee7da968dd77e867b91edfd4cf4b064dddb50"
+    },
+    {
+      "file": "screenshots/settings-comfort.png",
+      "bytes": 1273131,
+      "sha256": "81b3faf4f14bda5563d546ce0850a3cebfa087d55fa5becf88802792f09ca7d2"
+    },
+    {
+      "file": "screenshots/settings-controls.png",
+      "bytes": 1273156,
+      "sha256": "20632d65f021730a9bdae131fcdbfee24c0b6b44396838959c2c547909c99729"
+    },
+    {
+      "file": "screenshots/settings-devices.png",
+      "bytes": 1282780,
+      "sha256": "080ca1bb0a09896f38bec1447ffb075058bddcab4bc648dad7ad212e0ee564fe"
+    },
+    {
+      "file": "screenshots/settings-display-help.png",
+      "bytes": 1290802,
+      "sha256": "83b0504a79ab755650700c6c86b8d29652c017427cd8527516b147eabe92e2f6"
+    },
+    {
+      "file": "screenshots/settings-display.png",
+      "bytes": 1284899,
+      "sha256": "4a48e9fd5eb98f4a69d26cc29d8eb08156ea939864d6c3d1d08f53d1fb5339bf"
+    },
+    {
+      "file": "screenshots/skiing-coach.png",
+      "bytes": 1529556,
+      "sha256": "85c6cd8865ffca938c4a8692e364df394f5514d47a1393d70b04fd1ff0acfa17"
+    },
+    {
+      "file": "screenshots/skiing-tutorial.png",
+      "bytes": 1536550,
+      "sha256": "175b47ba2d4ced649a8aecfe6f35485d585dff574baac9be4b5e47d6385982e7"
+    },
+    {
+      "file": "screenshots/skiing.png",
+      "bytes": 1554475,
+      "sha256": "8ea9df4fcd6e03a08f0950d13e9c347f7828cbb89f194b916496b31f23f895f3"
+    },
+    {
+      "file": "screenshots/track_select.png",
+      "bytes": 1418033,
+      "sha256": "4fca2efb94268891743ab085c5a788fa2950a9cac4c80a99d6c757e8e5ea5547"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# 雪境智感 0.5.0 · 独立在线 AI 交付
+# 雪境智感 0.6.2 · PICO 独立运行交付
 
 PICO 原生 APK 通过头显 Wi-Fi 直接使用在线语音识别、语言模型和语音合成。应用内完成录音、问答编排、有限界面动作、音频解码、播放与打断，不需要运行电脑桥接或 USB 端口转发。本版不是断网大模型推理方案。
 
@@ -12,7 +12,7 @@ cd D:\scyDevelop\project
 .\scripts\Deploy-Pico.ps1 -Serial PA8210MGGA102582G
 ```
 
-应用名“雪境智感”，包名 `com.snowsense.ski`，versionName `0.5.0` / versionCode `500`。部署脚本默认独立模式，不启动旧服务，关闭旧 USB 转发看门狗并移除 8787 映射。安装和一次性配置完成后，直接在 PICO 应用列表打开应用，USB 可以拔掉。AI 需要 Wi-Fi 和有效在线服务；麦克风首次使用需授权。
+应用名“雪境智感”，包名 `com.snowsense.ski`，versionName `0.6.2` / versionCode `602`。部署脚本默认独立模式，不启动旧服务，关闭旧 USB 转发看门狗并移除 8787 映射。安装和一次性配置完成后，直接在 PICO 应用列表打开应用，USB 可以拔掉。AI 需要 Wi-Fi 和有效在线服务；麦克风首次使用需授权。
 
 当前设备沿用用户提供的凭据。个人密钥不编入共享 APK。新设备需提供 `.secrets/provider-credentials.json`，包含 `llm_base_url`、`llm_api_key`、`dashscope_api_key`；默认部署脚本自动私有导入，也可单独运行：
 
@@ -60,24 +60,35 @@ Unity6000.0.30f1 / URP17.0.3 / InputSystem1.11.2 / XRI3.0.7 / XRManagement4.5.0 
 
 Android 为 ARM64/IL2CPP、GLES3 MultiPass、Linear、MSAA4、renderScale1、minSdk29、标准Activity；关闭 optimizedFramePacing。PCVR 为 SinglePassInstanced、MSAA4、renderScale1.1。视觉资源沿用v004：PC4K、Android2K/ASTC6×6，三LOD树、平滑雪场与雪具、缆车和有界扬雪效果。
 
+## UI 与声音设置
+
+全部页面沿用确认稿的面板形状、Noto Sans SC 字体、冰蓝颜色和透明度；设置采用分类菜单。滑行的 12 类 HUD 信息可以分别开关。背景音乐、环境风声、交互与滑行动作音效、教练语音有独立开关或音量，播报时可降低音乐。
+
+设置 → 界面跟随分为“菜单页面”和“滑行与辅助”，10 个页面分别保存开关，默认关闭。关闭时菜单保持场景方向，滑行 HUD 随滑雪者移动；开启时固定于头显视野四周。左右射线各有透明圆形光标，点击不阻断撑杖和姿态输入。暂停页不再绘制全屏暗色背景。
+
+明确指令如“返回主菜单”“退出到主页”先由应用执行，再播报真实结果；询问和否定不会执行。B 唤醒仍可边滑边交流。
+
 ## 验证状态
 
-- 101项桌面玩法/设置/计分/真实界面动作回归通过。
-- 26项直连动作策略、配置边界、JSON与WAV检查通过。
-- 9项Windows真实直连检查通过，包含ASR、模型、TTS下载/解码/播放、打断、装备页、竞技校准和取消旧操作。
-- 本版PICO原生真实接口自动测试和实际拔线测试进行中，最终结果见 `handoff/integration/v005`。v0.4外设和运动人工验收保留为既有基线。
-- 设计v004的66张实际截图及15Prefab/10页独立导入审计保留；本版未改动美术与表现层接口。
+- 120 项 UI、音频、逐页锚定、保存与双射线检查通过。
+- 105 项玩法、四向撑杖、身体角度、模式、结算、装备与 AI 动作回归通过。
+- 33 项语音动作策略、JSON、配置和 WAV 边界检查通过。
+- 55 项最终语音导航专项检查通过，覆盖滑行中返回菜单、停止运动和成功播报。
+- 106 张实际 Unity 界面截图完成对照，15 组字体样式匹配；不同渲染器仍有抗锯齿边缘像素差异。
+- PICO 原生 v0.6.2（602）已安装，用户确认运动、姿态、逐页跟随、声音、语音返回、暂停背景及圆形光点全部正常，授权交付与发布。
 
-自动语音测试明确标为合成样本，真实麦克风与拔线体验分开记录。应用主循环帧时不等于持续显示刷新率认证。
+证据见 `handoff/integration/v006`；用户验收为 `pico-user-acceptance-v062.json`，对照入口为 `approved-ui/index.html`。既有 PCVR 与外设测试记录保留。
 
 ## 分发与产品接口
 
 当前为 Development 演示构建。发行打包：
 
 ```powershell
-.\voice-bridge\.venv\Scripts\python.exe scripts/package_delivery.py --version 0.5.0 --evidence handoff/integration/v005
+.\voice-bridge\.venv\Scripts\python.exe scripts/package_delivery.py --version 0.6.2 --evidence handoff/integration/v006 --output handoff/release/v0.6.2 --source-ref HEAD
 ```
 
-源码、Windows、PICO APK、验收包与 SHA-256 校验通过私有 GitHub Releases 分发；凭据、缓存、虚拟环境、运行日志和安装工具不上传。v0.4、v0.3及完整v004设计包保持历史版本。
+源码、Windows、PICO APK、验收包与 SHA-256 校验通过私有 GitHub Releases 分发；凭据、缓存、虚拟环境、运行日志和安装工具不上传。发行附件含 PICO APK、Windows ZIP、完整 Git 提交源码、UI/音频设计预览、验收 ZIP 和 SHA-256；历史版本保留。
+
+[GitHub Release v0.6.2](https://github.com/ScyPolit/SnowSense/releases/tag/v0.6.2)；变更与附件说明见 [RELEASE-v006.md](docs/RELEASE-v006.md)。
 
 装备产品接口为 EquipmentDefinition / EquipmentCatalog / EquipmentRig / IEquipmentEntitlements，可扩展SKU、内容版本和使用权；当前没有支付、账号或在线库存。资产许可、资源映射和真实几何统计见 `Assets/Presentation/Documentation`。

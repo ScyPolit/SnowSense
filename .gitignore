@@ -60,6 +60,7 @@ handoff/**/PreviewBuild/
 handoff/**/*.zip
 handoff/**/*.apk
 handoff/**/*.unitypackage
+/handoff/release/v*/
 /handoff/integration/WORKING-NOTES.txt
 *.dmp
 *.tmp

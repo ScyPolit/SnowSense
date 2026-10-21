@@ -1,0 +1,6 @@
+// Store premultiplied sRGB coverage so GPU filtering matches the browser compositor at UI edges.
+const fs=require('fs'),path=require('path');const sharp=require('C:/Users/刘艳芳/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+const root=path.resolve(__dirname,'../Assets/Presentation/Approved'),doc=JSON.parse(fs.readFileSync(root+'/approved-ui.json','utf8')),used=new Set();
+for(const v of doc.variants){if(v.baseLayers?.length)for(const layer of v.baseLayers)used.add(layer.paint);else used.add(v.base);for(const c of v.controls){for(const k of ['normal','hover','on','off','onHover','offHover'])if(c[k])used.add(c[k]);for(const frame of c.frames||[])used.add(frame);}}
+fs.mkdirSync(root+'/PaintPremultiplied',{recursive:true});
+(async()=>{for(const name of used){const output=root+'/PaintPremultiplied/'+name+'.png';if(fs.existsSync(output))continue;const {data,info}=await sharp(root+'/Paint/'+name+'.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});for(let i=0;i<data.length;i+=4)for(let c=0;c<3;c++)data[i+c]=Math.round(data[i+c]*data[i+3]/255);await sharp(data,{raw:{width:info.width,height:info.height,channels:4}}).png().toFile(output);}console.log('Baked '+used.size+' accepted UI paint assets.');})().catch(e=>{console.error(e);process.exit(1);});

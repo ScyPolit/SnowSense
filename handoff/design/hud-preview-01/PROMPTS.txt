@@ -1,0 +1,42 @@
+SnowSense HUD preview 01
+Status: Concept images for user review; no runtime implementation changes.
+Generator: Built-in image_gen tool. References are visual design material only.
+Confirmed behavior: HUD remains at fixed viewport positions when the user turns their head.
+
+IMAGE 01 / 01-skiing-hud.png
+References:
+1. D:/scyDevelop/project/handoff/integration/v005/gameplay/integrated-sport.png
+2. C:/Users/刘艳芳/AppData/Local/Temp/codex-clipboard-2862fc0a-3d85-4b40-a0eb-f84622c06e0d.png
+
+Prompt:
+Use case: ui-mockup. Create one high fidelity proposed UI revision for the Chinese PICO VR skiing application 雪境智感 / SnowSense. This is a PREVIEW ONLY, not an implemented screenshot. Image 1 is the actual existing application screenshot and the edit target. Preserve its 16:9 aspect ratio and actual 3D scene exactly: same blue sky, stylized snowy mountain geometry, snow trail, red-orange gate flags, trees and ski lift. Do not improve or replace the 3D art. Remove ALL old floating rectangular UI panels and replace ONLY the HUD. Image 2, the car racing screenshot, is a composition reference ONLY: information around the screen corners and a wide unobstructed center. Do not include cars, racing-game boost bars, coins, invented sensors or other game content.
+
+Primary request: a calm premium readable skiing HUD fixed to viewport positions, with compact UI islands in the FOUR CORNERS. No HUD object anywhere inside the central 60% width by 60% height rectangle. No main menu panel across the middle. No curved monitor, no headset border, no stereoscopic split, no arrows or annotations in the skiing image. Leave large open views of the trail, horizon and flag gates. Keep the UI inside a 6% safe inset from the image edges, never crop a corner element.
+
+Visual design: follow the existing SnowSense palette, warm white typography, ice blue accents, charcoal navy translucent compact backplates with restrained corner rounding, tiny dividers, clear hierarchy. No giant solid panels, no neon glow, no decorative sci-fi grids. Chinese type must be crisp and accurately written. Small type still legible; numeric speed is the most prominent HUD text. The old screenshot uses a central desktop-sized canvas; replace that with clear edge-positioned elements.
+
+Exact layout and exact text: TOP LEFT compact pause button showing 'Ⅱ', next to a small two-line location label '运动模式' and '雪岭初航'. TOP RIGHT right-aligned prominent '32' with small 'km/h', directly below a thin compact timer '00:07.8' with the label '滑行时间'. BOTTOM LEFT compact AI pill with a subtle circular mic icon: 'AI 教练 · 待命', and a small helper line 'B 唤醒教练   X 暂停'. BOTTOM RIGHT a compact optional telemetry stack, short and neatly aligned: '旗门 03 / 12', then '左杖 悬空 · 右杖 悬空', then a smaller muted line '身体倾角 · 无'. No other text. No central logo. No explanatory title. Focus on an accurate actual-scene UI-only before/after concept with the center completely clear.
+
+IMAGE 02 / 02-hud-settings.png
+Reference: generated IMAGE 01.
+
+Prompt:
+Use case: ui-mockup. Generate ONE matching second concept screen for the Chinese PICO VR skiing app SnowSense, showing the proposed SETTINGS for optional HUD elements. The supplied image is the just-approved-for-preview HUD visual style reference and exact snow-scene edit target. Preserve its snow scene, blue sky, low-poly smooth snowy mountains, trees, orange flag gates and lift geometry; no new art upgrades. Match its warm-white and ice-blue typography, translucent charcoal navy panels, subtle cyan border accents and clean restrained sporty design. Keep the same wide 16:9 view. This image is a concept proposal, not an implemented app screenshot.
+
+Screen is paused settings with a compact MENU dock at the LEFT EDGE and a narrow clear SETTINGS panel at the RIGHT EDGE. The trail in the middle stays unobstructed, no center dialog. Do not display the normal skiing speed, timer, gate-counter and coach cards over settings; replace those with these settings controls. No headset frame, no split-eye rendering, no annotations, no fake hardware metrics. Allow generous safe margins. Keep the central approximately 55% width entirely free of UI.
+
+TOP LEFT small SnowSense logo wordmark text '雪境智感', below '已暂停'. Under it, a compact left-edge menu in a short vertical dock, entirely within the leftmost 17% of the frame: '继续滑行', '模式选择', '滑雪装备', '设置'. Highlight '设置' in pale cyan. Bottom left a small rounded outlined button '返回'. These items are screen-fixed menu entries, with no floating world-space perspective.
+
+RIGHT EDGE a single narrow, elegant rounded rectangular translucent settings panel occupying about the rightmost 27% of frame, inset 4% from outer edge, from y=5% to y=95%. Header exact text '设置' then prominent '滑行显示'. Small subtext '固定于视野四周'. Then a tidy list of EXACTLY ELEVEN independent display toggles in one column, accurate Simplified Chinese labels and cyan on toggles or gray off toggles aligned right. All toggle rows equal height, label legible, no text overlap. Rows in this exact order:
+'模式与雪道' ON
+'速度' ON
+'滑行时间' ON
+'旗门进度' ON
+'下一旗门提示' OFF
+'AI 教练状态' ON
+'教练字幕' ON
+'按键提示' ON
+'身体倾角' ON
+'双杖触地状态' ON
+'撑杖力度数据' OFF
+Under the toggles one short quiet line '即时生效 · 自动保存'. At the bottom of this panel, one outlined button '恢复默认'. Make all eleven rows and the footer visible within the panel. No invented health sensors, payments, marketplace, online accounts, or new game controls. Focus on a clear realistic settings UI proposal that tells the user every HUD information group can be independently hidden while the scenic center remains open.

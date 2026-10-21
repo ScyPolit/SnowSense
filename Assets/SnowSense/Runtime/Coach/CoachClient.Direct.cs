@@ -89,7 +89,7 @@ namespace SnowSense.Coach
             var data=ReadJson<ChatResponse>(json);string raw=data?.choices?.Length>0?data.choices[0]?.message?.content:null;
             if(string.IsNullOrWhiteSpace(raw)) {SetState(CoachState.Error,"语言模型返回了空回答，请重试");request=null;yield break;}
             string reply=CoachActionPolicy.Decode(raw,utterance,out var action);
-            if(action!=null) reply=ExecuteAppAction!=null?ExecuteAppAction(action):"当前界面暂不支持此操作，请使用按钮。";
+            if(action!=null) reply=ApplyAppAction(action);
             history.Add(new ChatMessage{role="user",content=utterance});history.Add(new ChatMessage{role="assistant",content=reply});
             while(history.Count>6) history.RemoveRange(0,2);
             SetState(CoachState.Thinking,reply);

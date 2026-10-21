@@ -1,0 +1,82 @@
+{
+  "acceptedSource": "handoff/design/ui-audio-preview-01",
+  "sourceFiles": [
+    {
+      "file": "preview.js",
+      "unchanged": true
+    },
+    {
+      "file": "preview.css",
+      "unchanged": true
+    },
+    {
+      "file": "images/NotoSansSC-VF.ttf",
+      "unchanged": true
+    }
+  ],
+  "fontStyles": [
+    {
+      "id": "font0",
+      "matched": true
+    },
+    {
+      "id": "font1",
+      "matched": true
+    },
+    {
+      "id": "font2",
+      "matched": true
+    },
+    {
+      "id": "font3",
+      "matched": true
+    },
+    {
+      "id": "font14",
+      "matched": true
+    },
+    {
+      "id": "font5",
+      "matched": true
+    },
+    {
+      "id": "font6",
+      "matched": true
+    },
+    {
+      "id": "font15",
+      "matched": true
+    },
+    {
+      "id": "font16",
+      "matched": true
+    },
+    {
+      "id": "font8",
+      "matched": true
+    },
+    {
+      "id": "font9",
+      "matched": true
+    },
+    {
+      "id": "font10",
+      "matched": true
+    },
+    {
+      "id": "font11",
+      "matched": true
+    },
+    {
+      "id": "font12",
+      "matched": true
+    },
+    {
+      "id": "font13",
+      "matched": true
+    }
+  ],
+  "maxGeometryDriftInLogicalPixels": 0.0000017089844277506927,
+  "variants": 105,
+  "passed": true
+}

@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "checkedControls": 28,
+  "uniquePaintPairs": 6,
+  "checks": [
+    {
+      "field": "followDeviceTest",
+      "offCenter": 26.5,
+      "onCenter": 76.72677595628416,
+      "width": 102,
+      "passed": true
+    },
+    {
+      "field": "followCalibration",
+      "offCenter": 26.5,
+      "onCenter": 76.72677595628416,
+      "width": 102,
+      "passed": true
+    },
+    {
+      "field": "ambienceEnabled",
+      "offCenter": 25.5,
+      "onCenter": 75.72742759795571,
+      "width": 102,
+      "passed": true
+    },
+    {
+      "field": "sfxEnabled",
+      "offCenter": 25.5,
+      "onCenter": 75.72742759795571,
+      "width": 102,
+      "passed": true
+    },
+    {
+      "field": "duckMusic",
+      "offCenter": 26.5,
+      "onCenter": 76.74402730375427,
+      "width": 102,
+      "passed": true
+    },
+    {
+      "field": "hudSubtitles",
+      "offCenter": 26.5,
+      "onCenter": 76.72677595628416,
+      "width": 102,
+      "passed": true
+    }
+  ]
+}

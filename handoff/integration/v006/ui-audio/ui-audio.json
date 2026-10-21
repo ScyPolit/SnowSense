@@ -1,0 +1,607 @@
+{
+    "version": "0.6.2",
+    "kind": "Actual Unity desktop UI, preference, camera anchoring and audio integration; physical PICO acceptance is separate",
+    "passed": true,
+    "checks": [
+        {
+            "name": "all_ten_screens",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "twelve_independent_hud_groups",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "seventeen_audio_assets",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "old_settings_preserve_values_and_receive_defaults",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "inherited_preference_values_round_trip",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_main-menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_modes",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "mode_preview_stays_on_page",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_competition-choice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_track",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_equipment",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_display",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-display",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_audio",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-audio",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_controls",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-controls",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_comfort",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-comfort",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_coach",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-coach",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_devices",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-devices",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "ten_page_follow_options_default_off",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followMainMenu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followModeSelect",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followTrackSelect",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followEquipment",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followSettings",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-following-menus",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followSkiing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followPaused",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followResults",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followCalibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "independent_toggle_followDeviceTest",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-following-activity",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "page_follow_preferences_persist",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "page_follow_reset_defaults_off",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_settings-display-help",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudMode",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudMode",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudSpeed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudSpeed",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudTime",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudTime",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudGates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudGates",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudNext",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudNext",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudKeys",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudKeys",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudCoach",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudCoach",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudSubtitles",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudSubtitles",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudTutorial",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudTutorial",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudBody",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudBody",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudPoleContact",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudPoleContact",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "toggle_hudPoleForce",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "submit_hudPoleForce",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "minimal_preset_keeps_core",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "full_preset",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "new_volume_clamped",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "unknown_preference_ignored",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "category_reset_preserves_other_groups",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "new_settings_persist",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "shared_ui_contract_carries_new_preferences",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "music_channel_gain",
+            "passed": true,
+            "detail": "gain=0.35"
+        },
+        {
+            "name": "music_switch_mutes_channel",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "voice_sample_ducks_music",
+            "passed": true,
+            "detail": "gain=0.077"
+        },
+        {
+            "name": "music_restores_after_voice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "settings_back_returns_to_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "skiing_started",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_skiing-full",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "skiing_keeps_physical_pole_input_enabled",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "hud_remains_raycastable_while_pole_input_runs",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "hud_pause_click_opens_menu_and_suspends_poles",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pause_removes_motion_vignette",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "pause_has_no_fullscreen_dim_paint",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_paused-without-dim",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "resume_restores_physical_pole_input",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_main_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_main_menu",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_mode_select",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_mode_select",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_track_select",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_track_select",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_calibration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_skiing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_skiing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_paused",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_paused",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_results",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_results",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_equipment",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_equipment",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_settings",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_settings",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "world_anchoring_device_test",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "head_following_device_test",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "right_ray_cursor_hits_real_hud",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_right-ray-cursor",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "right_cursor_does_not_intercept_clicks",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "right_ray_click_pauses_session",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "right_cursor_hides_on_tracking_loss",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_ray_cursor_hits_real_hud",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_left-ray-cursor",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_cursor_does_not_intercept_clicks",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_ray_click_pauses_session",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "left_cursor_hides_on_tracking_loss",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "opening_settings_pauses_motion",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "settings_returns_to_paused_run",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_paused",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_skiing-minimal",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "visible_text_has_mesh_device-test",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

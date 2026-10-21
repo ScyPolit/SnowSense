@@ -1,0 +1,137 @@
+{
+    "kind": "Synthetic on-device action, payload and WAV boundary checks; live provider and headset tests are separate",
+    "checks": [
+        {
+            "name": "explicit_competition_survives_bad_model_format",
+            "passed": true
+        },
+        {
+            "name": "explicit_menu_return_返回主菜单",
+            "passed": true
+        },
+        {
+            "name": "explicit_menu_return_请你帮我回到主界面。",
+            "passed": true
+        },
+        {
+            "name": "explicit_menu_return_退出到主页",
+            "passed": true
+        },
+        {
+            "name": "explicit_menu_return_带我回首页吧",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_怎么打开装备？",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_不要开始竞技模式",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_打开装备？",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_取消比赛",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_别返回主菜单",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_不要退出到主页",
+            "passed": true
+        },
+        {
+            "name": "no_action_for_如何回到主页？",
+            "passed": true
+        },
+        {
+            "name": "compound_not_an_exact_action",
+            "passed": true
+        },
+        {
+            "name": "invalid_action_run_shell",
+            "passed": true
+        },
+        {
+            "name": "invalid_action_start_mode",
+            "passed": true
+        },
+        {
+            "name": "invalid_action_navigate",
+            "passed": true
+        },
+        {
+            "name": "invalid_action_select_equipment",
+            "passed": true
+        },
+        {
+            "name": "local_finite_equipment_intent",
+            "passed": true
+        },
+        {
+            "name": "plain_question_answer_without_action",
+            "passed": true
+        },
+        {
+            "name": "broken_json_not_read_as_speech",
+            "passed": true
+        },
+        {
+            "name": "json_escaping_round_trip",
+            "passed": true
+        },
+        {
+            "name": "media_https_provider_allowed",
+            "passed": true
+        },
+        {
+            "name": "unsafe_audio_url_rejected",
+            "passed": true
+        },
+        {
+            "name": "unsafe_audio_url_rejected",
+            "passed": true
+        },
+        {
+            "name": "unsafe_audio_url_rejected",
+            "passed": true
+        },
+        {
+            "name": "unsafe_audio_url_rejected",
+            "passed": true
+        },
+        {
+            "name": "config_has_no_pc_endpoint_dependency",
+            "passed": true
+        },
+        {
+            "name": "loopback_provider_not_standalone",
+            "passed": true
+        },
+        {
+            "name": "header_injection_config_rejected",
+            "passed": true
+        },
+        {
+            "name": "pcm16_speech_decode",
+            "passed": true
+        },
+        {
+            "name": "streaming_riff_lengths_use_actual_data",
+            "passed": true
+        },
+        {
+            "name": "invalid_wav_rejected",
+            "passed": true
+        },
+        {
+            "name": "unsupported_channel_count_rejected",
+            "passed": true
+        }
+    ]
+}

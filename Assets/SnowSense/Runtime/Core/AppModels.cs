@@ -9,26 +9,16 @@ namespace SnowSense.Core
     public enum Posture { Standing, Seated }
 
     [Serializable]
-    public sealed class AppSettings
+    public sealed class AppSettings : SnowSense.Presentation.PreferenceValues
     {
-        public int comfortLevel = 1;
-        [Range(0f, 1f)] public float steerSensitivity = 0.5f;
-        [Range(0f, 1f)] public float hapticIntensity = 0.7f;
-        [Range(0f, 1f)] public float masterVolume = 0.8f;
-        [Range(.5f, 2f)] public float poleStrength = 1f;
-        public bool voiceEnabled = true;
         public Posture posture = Posture.Standing;
         public BodyControlSource bodyControl = BodyControlSource.Joystick;
-        public string equipmentId = "all_mountain";
 
         public void Clamp()
         {
-            comfortLevel = Mathf.Clamp(comfortLevel, 0, 2);
-            steerSensitivity = Mathf.Clamp01(steerSensitivity);
-            hapticIntensity = Mathf.Clamp01(hapticIntensity);
-            masterVolume = Mathf.Clamp01(masterVolume);
-            poleStrength = float.IsFinite(poleStrength) ? Mathf.Clamp(poleStrength, .5f, 2) : 1;
+            ClampValues();
         }
+        public static AppSettings Read(string json){var result=new AppSettings();JsonUtility.FromJsonOverwrite(json,result);result.Clamp();return result;}
     }
 
     [Serializable]
@@ -60,6 +50,7 @@ namespace SnowSense.Core
         public string subtitle = string.Empty;
         public string hint = string.Empty;
         public string microphoneStatus = "unknown";
+        public string headTracking="等待追踪",leftTracking="等待追踪",rightTracking="等待追踪";
         public bool isPreview;
         public AppSettings settings = new AppSettings();
         public SessionResult result;

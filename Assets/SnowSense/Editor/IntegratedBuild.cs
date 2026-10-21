@@ -45,8 +45,8 @@ namespace SnowSense.Editor
             }
             if (!AssetDatabase.LoadAssetAtPath<EquipmentCatalog>("Assets/SnowSense/Settings/EquipmentCatalog.asset")) ResortArtBuilder.Build();
             ConfigureRendering(); ConfigureXR();
-            PlayerSettings.companyName = "SnowSense"; PlayerSettings.productName = "雪境智感"; PlayerSettings.bundleVersion = "0.5.0";
-            PlayerSettings.Android.bundleVersionCode = 500;
+            PlayerSettings.companyName = "SnowSense"; PlayerSettings.productName = "雪境智感"; PlayerSettings.bundleVersion = "0.6.2";
+            PlayerSettings.Android.bundleVersionCode = 602;
             PlayerSettings.Android.forceInternetPermission = true;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.snowsense.ski");
             PlayerSettings.runInBackground = true; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080;
@@ -119,8 +119,8 @@ namespace SnowSense.Editor
             var ui = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/PresentationRoot.prefab"))).GetComponent<PresentationRoot>();
             // Save plain objects: saving a connected instance back onto itself can retain orphaned added overrides.
             PrefabUtility.UnpackPrefabInstance(ui.gameObject, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-            AddDeviceTest(ui);
             AddProductUi(ui);
+            var audio=systems.AddComponent<SnowAudioDirector>();audio.clips=Directory.GetFiles("Assets/SnowSense/Audio","*.wav").Select(path=>AssetDatabase.LoadAssetAtPath<AudioClip>(path.Replace('\\','/'))).Where(clip=>clip).ToArray();
             var track = new GameObject("TrackRoot"); var builder = track.AddComponent<ProceduralTrackBuilder>();
             builder.SetMaterial(AssetDatabase.LoadAssetAtPath<Material>(P + "/Materials/Snow02-URP.mat")); builder.gateVisualPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/GateVisual.prefab");
             var alpine = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(P + "/Prefabs/Alpine01Visual.prefab")); alpine.transform.SetParent(track.transform, false);

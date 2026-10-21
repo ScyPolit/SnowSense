@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 namespace SnowSense.Presentation
 {
@@ -9,6 +10,7 @@ namespace SnowSense.Presentation
     {
         public TMP_Text label, index;
         public bool primary;
+        public override void OnPointerEnter(PointerEventData data){base.OnPointerEnter(data);if(IsInteractable())GetComponentInParent<PresentationRoot>()?.Feedback("ui-focus");}
         protected override void DoStateTransition(SelectionState state, bool instant)
         {
             base.DoStateTransition(state, instant);

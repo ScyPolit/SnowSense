@@ -1,0 +1,278 @@
+{
+  "kind": "Interactive offline UI and audio preview, not Unity or PICO runtime acceptance",
+  "checks": [
+    {
+      "name": "all_ten_app_screens_available",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "six_settings_categories",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop_settings_fit_without_hidden_rows",
+      "passed": true,
+      "detail": "[{\"category\":\"滑行显示\",\"visible\":490,\"content\":490},{\"category\":\"声音与音乐\",\"visible\":490,\"content\":490},{\"category\":\"操作与姿态\",\"visible\":490,\"content\":490},{\"category\":\"舒适与画面\",\"visible\":490,\"content\":490},{\"category\":\"AI 教练\",\"visible\":490,\"content\":490},{\"category\":\"校准与外设\",\"visible\":506,\"content\":506}]"
+    },
+    {
+      "name": "six_basic_display_toggles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "six_coach_and_action_display_toggles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "hiding_speed_removes_only_speed_ui",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "display_choice_survives_reload",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "minimal_preset_keeps_core_and_hides_telemetry",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "background_audio_plays_after_user_gesture",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "music_gain_follows_master_and_music_sliders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "music_mute_preserves_other_audio",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "coach_ducks_background_music",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "music_recovers_after_voice_ends",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "body_and_pole_settings_persist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "settings_back_returns_to_entry_page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "calibration_demo_reaches_skiing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "b_shows_coach_voice_without_pausing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "b_interrupt_stops_coach_and_recovers_music",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "stop_all_audio_stops_every_channel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_seventeen_audio_files_browser_decodable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1920_main_menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1920_settings",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1920_skiing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1920_equipment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1366_main_menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1366_settings",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1366_skiing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_1366_equipment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_768_main_menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_768_settings",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_768_skiing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_768_equipment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_390_main_menu",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_390_settings",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_390_skiing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_horizontal_page_overflow_390_equipment",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_browser_script_errors",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "audio_samples": [
+    {
+      "id": "bgm-alpine",
+      "seconds": 24,
+      "passed": true
+    },
+    {
+      "id": "ambience-wind",
+      "seconds": 12,
+      "passed": true
+    },
+    {
+      "id": "ui-focus",
+      "seconds": 0.084989,
+      "passed": true
+    },
+    {
+      "id": "ui-confirm",
+      "seconds": 0.3,
+      "passed": true
+    },
+    {
+      "id": "ui-back",
+      "seconds": 0.26,
+      "passed": true
+    },
+    {
+      "id": "ui-toggle",
+      "seconds": 0.114989,
+      "passed": true
+    },
+    {
+      "id": "ski-glide",
+      "seconds": 3.2,
+      "passed": true
+    },
+    {
+      "id": "ski-carve",
+      "seconds": 1.5,
+      "passed": true
+    },
+    {
+      "id": "pole-plant",
+      "seconds": 0.38,
+      "passed": true
+    },
+    {
+      "id": "gate-pass",
+      "seconds": 0.52,
+      "passed": true
+    },
+    {
+      "id": "countdown",
+      "seconds": 3.4,
+      "passed": true
+    },
+    {
+      "id": "finish",
+      "seconds": 2.299977,
+      "passed": true
+    },
+    {
+      "id": "coach-alert",
+      "seconds": 0.42,
+      "passed": true
+    },
+    {
+      "id": "coach-voice",
+      "seconds": 3.84,
+      "passed": true
+    },
+    {
+      "id": "calibrated",
+      "seconds": 0.699977,
+      "passed": true
+    },
+    {
+      "id": "pause",
+      "seconds": 0.32,
+      "passed": true
+    },
+    {
+      "id": "error",
+      "seconds": 0.32,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
