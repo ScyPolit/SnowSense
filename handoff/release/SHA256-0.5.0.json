@@ -1,0 +1,25 @@
+{
+  "version": "0.5.0",
+  "files": [
+    {
+      "name": "SnowSense-0.5.0-PICO4.apk",
+      "bytes": 77275037,
+      "sha256": "310990df983cbbc767b7ec3e4175b3ecc3a4433dd673b0822b061e05a15ccd1a"
+    },
+    {
+      "name": "SnowSense-0.5.0-source.zip",
+      "bytes": 120177144,
+      "sha256": "07cc97f6d428e72d053c25f18a6e46a37bc08b363d3b66490f5dc0c99b6348db"
+    },
+    {
+      "name": "SnowSense-0.5.0-verification.zip",
+      "bytes": 10528896,
+      "sha256": "18519b24e7c44500ca49175daea99caabd0937cc06b03f9935f06b26a9be8745"
+    },
+    {
+      "name": "SnowSense-0.5.0-Windows.zip",
+      "bytes": 145183284,
+      "sha256": "0844ff59e008fa580916ae3fb1d4493b0ccdd9a3fc1cc6524bb395ca3b0504e8"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": "0.5.0",
+  "created_utc": "2026-10-21T11:56:07.101764+00:00",
+  "passed": false,
+  "checks": {
+    "gameplay/automated-gameplay.json": true,
+    "policy-codec.json": true,
+    "windows-direct/direct-ai.json": true,
+    "distribution_integrity_and_secret_exclusion": true,
+    "manifest_hashes": true,
+    "native_microphone_and_unplugged_acceptance": false
+  },
+  "archives": [
+    {
+      "name": "SnowSense-0.5.0-PICO4.apk",
+      "entries": 255,
+      "integrity": "passed",
+      "known_secret_scan": "passed"
+    },
+    {
+      "name": "SnowSense-0.5.0-source.zip",
+      "entries": 1407,
+      "integrity": "passed",
+      "known_secret_scan": "passed"
+    },
+    {
+      "name": "SnowSense-0.5.0-verification.zip",
+      "entries": 19,
+      "integrity": "passed",
+      "known_secret_scan": "passed"
+    },
+    {
+      "name": "SnowSense-0.5.0-Windows.zip",
+      "entries": 294,
+      "integrity": "passed",
+      "known_secret_scan": "passed"
+    }
+  ],
+  "physical_acceptance": {
+    "version": "0.5.0",
+    "target": "No PC runtime or USB forwarding; online AI via headset Wi-Fi",
+    "status": "native automatic probe and unplugged user acceptance pending",
+    "windows_direct": "9 real-provider integration checks passed",
+    "limits": "Synthetic speech fixture tests are separate from physical microphone and unplugged operation."
+  },
+  "limits": [
+    "Development demonstration build",
+    "Online providers still require Wi-Fi and valid credentials",
+    "No sustained GPU/display performance certification"
+  ]
+}
